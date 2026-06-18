@@ -1,0 +1,81 @@
+004-005 @READ_PROGRAM_MEMORY8.P1
+004-005 @WRITE_PROGRAM_MEMORY8.P2
+015     CCP_1_LOW
+015     CCP_1
+016     CCP_1_HIGH
+01B     CCP_2
+01B     CCP_2_LOW
+01C     CCP_2_HIGH
+020-021 ND
+022     @TRIS_C
+023-026 @SFTOI.P1
+023-024 @DIV1616.P2
+023     MAIN.@SCRATCH1
+024     MAIN.@SCRATCH2
+025-028 @DIVFF.P1
+025-026 @ITOF.P2
+025-026 @DIV1616.P3
+025     MAIN.@SCRATCH3
+027     @DIV1616.@SCRATCH1
+029-02C @DIVFF.P1
+02D     @DIVFF.@SCRATCH1
+02E     @DIVFF.@SCRATCH2
+02F     @DIVFF.@SCRATCH3
+030     @DIVFF.@SCRATCH4
+031     @DIVFF.@SCRATCH5
+032     @DIVFF.@SCRATCH6
+077     @SCRATCH
+078     @SCRATCH
+078     _RETURN_
+079     @SCRATCH
+07A     @SCRATCH
+107.6   C1OUT
+108.6   C2OUT
+10D-10E @WRITE_PROGRAM_MEMORY8.P1
+10D-10E @READ_PROGRAM_MEMORY8.P2
+
+ROM Allocation:
+000004  MA7DOAN.call
+000008  MA7DOAN.data
+000012  @ITOF
+000031  @DIVFF
+0000FD  @SFTOI
+00011E  @DIV1616
+000143  MAIN
+000143  @cinit1
+000159  @cinit2
+
+Project Directory:
+    D:\CCS\VXL\GIAIDE\DE7\
+
+Project Files:
+    CAU2.c                                                  [12-Thg6-25 17:14  CRC=114E8F0E]
+    ..\..\..\..\Program\PICC\Devices\16F887.H               [07-Thg3-23 19:19  CRC=A824942D]
+
+Source signature=6197B768
+Program memory checksum=0000
+Hex file CRC=491B
+
+Units:
+    D:\CCS\VXL\GIAIDE\DE7\CAU2 (main)
+
+Compiler Settings:
+    Processor:      PIC16F887
+    Pointer Size:   16
+    ADC Range:      0-1023
+    Opt Level:      9
+    Short,Int,Long: UNSIGNED: 1,8,16
+    Float,Double:   32,32
+    Compile Mode:   CCS5
+
+Output Files:
+    XREF file:   CAU2.xsym
+    Errors:      CAU2.err
+    Ext Symbols: CAU2.esym
+    INHX8:       CAU2.hex
+    Symbols:     CAU2.sym
+    List:        CAU2.lst
+    Debug/COFF:  CAU2.cof
+    Project:     CAU2.ccspjt
+    Call Tree:   CAU2.tre
+    Statistics:  CAU2.STA

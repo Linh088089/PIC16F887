@@ -1,0 +1,65 @@
+#INCLUDE <16F887.H>
+#FUSES   HS,PUT
+#USE     DELAY(CLOCK=20M)
+#USE     RS232(BAUD=9600,BITS=8,STOP=1,PARITY=N,XMIT=PIN_C6,RCV=PIN_C7)
+
+/* ------- Ð?NH NGHIA CHÂN LCD 4-BIT ------- */
+#define LCD_ENABLE_PIN PIN_E0
+#define LCD_RS_PIN     PIN_E1
+#define LCD_RW_PIN     PIN_E2
+#define LCD_DATA4      PIN_D4
+#define LCD_DATA5      PIN_D5
+#define LCD_DATA6      PIN_D6
+#define LCD_DATA7      PIN_D7
+#INCLUDE <LCD.C>
+/* ----------------------------------------- */
+
+UNSIGNED INT8  DATA;        // D? li?u UART v?a nh?n
+UNSIGNED INT16 ND     = 0;  // Nhi?t d? hoàn ch?nh
+UNSIGNED INT16 ND_TMP = 0;  // Ðang ghép s?
+
+VOID MAIN()
+{
+   // C?u hình các c?ng
+   SET_TRIS_C(0x80);  // RC7 = RX (input), RC6 = TX (output)
+   SET_TRIS_D(0);     // D4–D7 output cho LCD
+   SET_TRIS_E(0);     // E, RS, RW output
+
+   LCD_INIT();        // Kh?i t?o LCD
+
+   WHILE(TRUE)
+   {
+      // --- Nh?n UART ---
+      IF (KBHIT())
+      {
+         DATA = GETC();  // Ð?c 1 byte
+
+         // N?u là ký t? s? '0' d?n '9'
+         IF (DATA >= 0x30 && DATA <= 0x39)
+         {
+            ND_TMP = ND_TMP * 10 + (DATA - 0x30);  // Ghép s?
+         }
+         // N?u g?p xu?ng dòng: ch?t ND
+         ELSE IF (DATA == 0x0A)
+         {
+            ND = ND_TMP;
+            ND_TMP = 0;
+         }
+         // G?p ký t? khác: reset ghép
+         ELSE
+         {
+            ND_TMP = 0;
+         }
+      }
+
+      // --- Hi?n th? ---
+      LCD_GOTOXY(1,1);
+      LCD_PUTC("Nhiet do:      "); // xoá dòng (ghi dè tr?ng)
+
+      LCD_GOTOXY(1,2);
+      PRINTF(LCD_PUTC, "%03LU", ND);  // luôn 3 ch? s?
+      LCD_PUTC(223);  // ký t? d? °
+      LCD_PUTC('C');
+   }
+}
+

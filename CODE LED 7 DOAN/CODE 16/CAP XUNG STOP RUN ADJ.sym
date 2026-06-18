@@ -1,0 +1,71 @@
+004-005 @WRITE_PROGRAM_MEMORY8.P1
+004-005 @READ_PROGRAM_MEMORY8.P2
+015     CCP_1
+015     CCP_1_LOW
+016     CCP_1_HIGH
+01B     CCP_2
+01B     CCP_2_LOW
+01C     CCP_2_HIGH
+020     L
+021.0   S
+022-023 I
+024     @TRIS_C
+025     @MUL88.P1
+025     MAIN.@SCRATCH1
+026     @MUL88.P1
+026-027 DELAY_MSX.T
+028     @delay_ms1.P1
+077     @SCRATCH
+078     @SCRATCH
+078     _RETURN_
+079     @SCRATCH
+07A     @SCRATCH
+107.6   C1OUT
+108.6   C2OUT
+10D-10E @WRITE_PROGRAM_MEMORY8.P1
+10D-10E @READ_PROGRAM_MEMORY8.P2
+
+ROM Allocation:
+000004  MA7DOAN.call
+000008  MA7DOAN.data
+000012  @MUL88
+000037  @delay_ms1
+00004B  DELAY_MSX
+000068  MAIN
+000068  @cinit1
+000081  @cinit2
+
+Project Directory:
+    D:\CCS\VXL\CODE 16\
+
+Project Files:
+    CAP XUNG STOP RUN ADJ.c                                 [20-Thg4-25 19:39  CRC=149471C0]
+    ..\..\..\Program\PICC\Devices\16F887.H                  [07-Thg3-23 19:19  CRC=A824942D]
+
+Source signature=64DD9A1A
+Program memory checksum=0000
+Hex file CRC=C492
+
+Units:
+    D:\CCS\VXL\CODE 16\CAP XUNG STOP RUN ADJ (main)
+
+Compiler Settings:
+    Processor:      PIC16F887
+    Pointer Size:   16
+    ADC Range:      0-255
+    Opt Level:      9
+    Short,Int,Long: UNSIGNED: 1,8,16
+    Float,Double:   32,32
+    Compile Mode:   CCS5
+
+Output Files:
+    XREF file:   CAP XUNG STOP RUN ADJ.xsym
+    Errors:      CAP XUNG STOP RUN ADJ.err
+    Ext Symbols: CAP XUNG STOP RUN ADJ.esym
+    INHX8:       CAP XUNG STOP RUN ADJ.hex
+    Symbols:     CAP XUNG STOP RUN ADJ.sym
+    List:        CAP XUNG STOP RUN ADJ.lst
+    Debug/COFF:  CAP XUNG STOP RUN ADJ.cof
+    Project:     CAP XUNG STOP RUN ADJ.ccspjt
+    Call Tree:   CAP XUNG STOP RUN ADJ.tre
+    Statistics:  CAP XUNG STOP RUN ADJ.STA

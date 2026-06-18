@@ -1,0 +1,222 @@
+CCS PCM C Compiler, Version 5.115, 43599               02-Thg6-25 14:09
+
+               Filename:   D:\CCS\VXL\CODE REVIEW C5\CODE 3\BAI3.lst
+
+               ROM used:   161 words (2%)
+                           Largest free fragment is 2048
+               RAM used:   9 (2%) at main() level
+                           11 (3%) worst case
+               Stack used: 0 locations
+               Stack size: 8
+
+*
+0000:  MOVLW  00
+0001:  MOVWF  0A
+0002:  GOTO   03D
+0003:  NOP
+.................... #INCLUDE<16F887.H>
+.................... //////////// Standard Header file for the PIC16F887 device ////////////////
+.................... ///////////////////////////////////////////////////////////////////////////
+.................... ////        (C) Copyright 1996, 2020 Custom Computer Services          ////
+.................... //// This source code may only be used by licensed users of the CCS C  ////
+.................... //// compiler.  This source code may only be distributed to other      ////
+.................... //// licensed users of the CCS C compiler.  No other use, reproduction ////
+.................... //// or distribution is permitted without written permission.          ////
+.................... //// Derivative programs created using this software in object code    ////
+.................... //// form are not restricted in any way.                               ////
+.................... ///////////////////////////////////////////////////////////////////////////
+.................... #device PIC16F887
+0004:  BCF    0A.0
+0005:  BCF    0A.1
+0006:  BCF    0A.2
+0007:  ADDWF  02,F
+0008:  RETLW  C0
+0009:  RETLW  F9
+000A:  RETLW  A4
+000B:  RETLW  B0
+000C:  RETLW  99
+000D:  RETLW  92
+000E:  RETLW  82
+000F:  RETLW  F8
+0010:  RETLW  80
+0011:  RETLW  90
+0012:  MOVF   24,W
+0013:  CLRF   78
+0014:  SUBWF  23,W
+0015:  BTFSC  03.0
+0016:  GOTO   01A
+0017:  MOVF   23,W
+0018:  MOVWF  77
+0019:  GOTO   026
+001A:  CLRF   77
+001B:  MOVLW  08
+001C:  MOVWF  25
+001D:  RLF    23,F
+001E:  RLF    77,F
+001F:  MOVF   24,W
+0020:  SUBWF  77,W
+0021:  BTFSC  03.0
+0022:  MOVWF  77
+0023:  RLF    78,F
+0024:  DECFSZ 25,F
+0025:  GOTO   01D
+0026:  RETURN
+.................... 
+.................... #list
+.................... 
+.................... #FUSES HS,PUT
+.................... #USE DELAY(CLOCK=20M)
+0027:  MOVLW  23
+0028:  MOVWF  04
+0029:  BCF    03.7
+002A:  MOVF   00,W
+002B:  BTFSC  03.2
+002C:  GOTO   03A
+002D:  MOVLW  06
+002E:  MOVWF  78
+002F:  CLRF   77
+0030:  DECFSZ 77,F
+0031:  GOTO   030
+0032:  DECFSZ 78,F
+0033:  GOTO   02F
+0034:  MOVLW  7B
+0035:  MOVWF  77
+0036:  DECFSZ 77,F
+0037:  GOTO   036
+0038:  DECFSZ 00,F
+0039:  GOTO   02D
+003A:  BCF    0A.3
+003B:  BCF    0A.4
+003C:  GOTO   09F (RETURN)
+.................... CONST UNSIGNED CHAR MA7DOAN[10]={0XC0,0XF9,0XA4,0XB0,0X99,0X92,0X82,0XF8,0X80,0X90};
+.................... #DEFINE START PIN_B0
+.................... #DEFINE STOP PIN_B1
+.................... UNSIGNED INT8 C=0;
+.................... INT1 S=1;
+.................... VOID MAIN()
+003D:  MOVF   03,W
+003E:  ANDLW  1F
+003F:  MOVWF  03
+0040:  CLRF   20
+0041:  BSF    21.0
+0042:  MOVLW  FF
+0043:  MOVWF  22
+0044:  BSF    03.5
+0045:  BSF    03.6
+0046:  MOVF   09,W
+0047:  ANDLW  C0
+0048:  MOVWF  09
+0049:  BCF    03.6
+004A:  BCF    1F.4
+004B:  BCF    1F.5
+004C:  MOVLW  00
+004D:  BSF    03.6
+004E:  MOVWF  08
+004F:  BCF    03.5
+0050:  CLRF   07
+0051:  CLRF   08
+0052:  CLRF   09
+0053:  BCF    03.7
+.................... {
+.................... SET_TRIS_D(0X00);
+0054:  MOVLW  00
+0055:  BSF    03.5
+0056:  BCF    03.6
+0057:  MOVWF  08
+.................... SET_TRIS_C(0X00);
+0058:  MOVWF  07
+0059:  BCF    03.5
+005A:  MOVWF  22
+.................... SET_TRIS_B(0X11);
+005B:  MOVLW  11
+005C:  BSF    03.5
+005D:  MOVWF  06
+.................... OUTPUT_D(MA7DOAN[0]);
+005E:  CLRF   08
+005F:  MOVLW  C0
+0060:  BCF    03.5
+0061:  MOVWF  08
+.................... OUTPUT_C(MA7DOAN[0]);
+0062:  MOVLW  00
+0063:  MOVWF  22
+0064:  BSF    03.5
+0065:  CLRF   07
+0066:  MOVLW  C0
+0067:  BCF    03.5
+0068:  MOVWF  07
+.................... WHILE(TRUE)
+.................... {
+.................... IF(!INPUT(START))  S=0;
+0069:  BSF    03.5
+006A:  BSF    06.0
+006B:  BCF    03.5
+006C:  BTFSS  06.0
+006D:  BCF    21.0
+.................... IF(!INPUT(STOP))  S=1;
+006E:  BSF    03.5
+006F:  BSF    06.1
+0070:  BCF    03.5
+0071:  BTFSS  06.1
+0072:  BSF    21.0
+.................... IF(S==0)
+0073:  BTFSC  21.0
+0074:  GOTO   07B
+.................... {
+.................... C++;
+0075:  INCF   20,F
+.................... IF(C>99) C=0;
+0076:  MOVF   20,W
+0077:  SUBLW  63
+0078:  BTFSS  03.0
+0079:  CLRF   20
+.................... }
+007A:  GOTO   080
+.................... ELSE
+.................... WHILE(!INPUT(START));
+007B:  BSF    03.5
+007C:  BSF    06.0
+007D:  BCF    03.5
+007E:  BTFSS  06.0
+007F:  GOTO   07B
+.................... OUTPUT_D(MA7DOAN[C/10]);
+0080:  MOVF   20,W
+0081:  MOVWF  23
+0082:  MOVLW  0A
+0083:  MOVWF  24
+0084:  CALL   012
+0085:  MOVF   78,W
+0086:  CALL   004
+0087:  MOVWF  23
+0088:  BSF    03.5
+0089:  CLRF   08
+008A:  BCF    03.5
+008B:  MOVF   23,W
+008C:  MOVWF  08
+.................... OUTPUT_C(MA7DOAN[C%10]);
+008D:  MOVF   20,W
+008E:  MOVWF  23
+008F:  MOVLW  0A
+0090:  MOVWF  24
+0091:  CALL   012
+0092:  MOVF   77,W
+0093:  CALL   004
+0094:  MOVWF  23
+0095:  MOVLW  00
+0096:  MOVWF  22
+0097:  BSF    03.5
+0098:  CLRF   07
+0099:  BCF    03.5
+009A:  MOVF   23,W
+009B:  MOVWF  07
+.................... DELAY_MS(100);
+009C:  MOVLW  64
+009D:  MOVWF  23
+009E:  GOTO   027
+009F:  GOTO   069
+.................... }
+.................... }
+00A0:  SLEEP
+
+Configuration Fuses:
+   Word  1: 2FE2   HS NOWDT PUT MCLR NOPROTECT NOCPD BROWNOUT IESO FCMEN NOLVP NODEBUG
+   Word  2: 3FFF   BORV40 NOWRT

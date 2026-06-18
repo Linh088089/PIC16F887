@@ -1,0 +1,51 @@
+
+ROM used:   398/8192 (5%)
+            398/8192 (5%) including unused fragments
+
+            0.4 Average locations per line
+            4.7 Average locations per statement
+
+RAM used:   14/368 (4%) at main() level
+            16/368 (4%) worst case
+
+Stack used: 1 worst case (1 in main + 0 for interrupts)
+Stack size: 8
+
+Lines Stmts  %   Files
+----- ----- ---  -----
+  107    85 100  CODO7.c
+  814     0   0  ..\..\..\..\..\Program Files\PICC\Devices\16F887.H
+----- -----
+  921    85 Total
+
+Page ROM  %  RAM    Vol Diff  Functions:
+---- --- --- ---    --- ----  ----------
+0     20   5    1             @delay_ms1
+0     15   4    1             @delay_us1
+0     20   5    0    383  4.2  @const708
+0    318  80    1   2507  7.9  MAIN
+0     21   5    3             @DIV88
+ Inline         0             @cinit1
+
+Program metrics:
+    Functions               2
+    Statements              85
+    Comments                135
+    Volume (V)              3181
+    Difficulty (D)          11.9
+    Effort to implement (E) 37977
+    Time to implement (T)   35 minutes
+    Est Delivered Bugs (B)  0
+    Cyclomatic Complexity   18
+    Maintainability (MI)    78
+
+ Segment     Used  Free
+-----------  ----  ----
+00000-00003     4  0  
+00004-007FF   394  1650  
+00800-00FFF     0  2048  
+01000-017FF     0  2048  
+01800-01FFF     0  2048  
+
+
+

@@ -1,0 +1,34 @@
+[PROJECT]
+Target=Buoi2.hex
+Processor_Text=PIC16F887
+CCSVersion=5.115
+Compiler=PCM
+[Target Data]
+FileList=Buoi2.c
+[Buoi2.c]
+Type=4
+[mru-list]
+1=Buoi2.c
+
+[defines]
+buildcount=2
+
+[ProjectLog]
+Days=1
+D1=27-03-2025
+D1_L=3
+D1_L1=[75391]Stopped Editing.
+D1_L2=[75469]Started Editing.
+D1_L3=[75892]Project Closed.
+
+[Opened Files]
+1=Buoi2.c
+t1=1
+Count=3
+2=..\LED CHOP TAT\Buoi1.c
+t2=1
+3=..\LED CHOP TAT\Buoi2.c
+t3=1
+[Units]
+Count=1
+1=Buoi2 (main)

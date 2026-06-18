@@ -1,0 +1,60 @@
+
+ROM used:   610/8192 (7%)
+            610/8192 (7%) including unused fragments
+
+            0.5 Average locations per line
+            4.8 Average locations per statement
+
+RAM used:   10/368 (3%) at main() level
+            24/368 (7%) worst case
+
+Stack used: 5 worst case (5 in main + 0 for interrupts)
+Stack size: 8
+
+Lines Stmts  %   Files
+----- ----- ---  -----
+   45    26  21  GIOPHUTGIAY.c
+  810     0   0  ..\..\..\Program\PICC\Devices\16F887.H
+  456   100  79  ..\..\..\Program\PICC\Drivers\LCD.C
+----- -----
+ 1311   126 Total
+
+Page ROM  %  RAM    Vol Diff  Functions:
+---- --- --- ---    --- ----  ----------
+0     20   3    1             @delay_ms1
+ Inline         3    760  4.5  lcd_read_byte
+0     49   8    2    262  3.7  lcd_read_nibble
+0     46   8    1    399  2.4  lcd_send_nibble
+0     94  15    3    415  3.7  lcd_send_byte
+0     70  11    6    852  6.2  lcd_init
+0     18   3    4    208  6.3  lcd_gotoxy
+0     44   7    1    354  4.7  lcd_putc
+0     98  16    0    664  4.2  MAIN
+0      5   1    0             @const749
+0     88  14    4             @PSTRINGC7_731
+0     21   3    3             @DIV88
+0     53   9    2             @PRINTF_U_731
+ Inline         0             @cinit1
+
+Program metrics:
+    Functions               8
+    Statements              126
+    Comments                238
+    Volume (V)              5911
+    Difficulty (D)          34.5
+    Effort to implement (E) 203783
+    Time to implement (T)   3 hours, 9 minutes
+    Est Delivered Bugs (B)  1
+    Cyclomatic Complexity   11
+    Maintainability (MI)    133
+
+ Segment     Used  Free
+-----------  ----  ----
+00000-00003     4  0  
+00004-007FF   606  1438  
+00800-00FFF     0  2048  
+01000-017FF     0  2048  
+01800-01FFF     0  2048  
+
+
+

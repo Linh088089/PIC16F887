@@ -1,0 +1,60 @@
+004-005 @WRITE_PROGRAM_MEMORY8.P1
+004-005 @READ_PROGRAM_MEMORY8.P2
+015     CCP_1
+015     CCP_1_LOW
+016     CCP_1_HIGH
+01B     CCP_2_LOW
+01B     CCP_2
+01C     CCP_2_HIGH
+021     MAIN.@SCRATCH1
+022     @delay_ms1.P1
+077     @SCRATCH
+078     @SCRATCH
+078     _RETURN_
+079     @SCRATCH
+07A     @SCRATCH
+107.6   C1OUT
+108.6   C2OUT
+10D-10E @WRITE_PROGRAM_MEMORY8.P1
+10D-10E @READ_PROGRAM_MEMORY8.P2
+
+ROM Allocation:
+000004  @delay_ms1
+000018  @cinit1
+000018  MAIN
+00002A  @cinit2
+
+Project Directory:
+    D:\Codevxl\
+
+Project Files:
+    LED CHOP TAT.c                                          [25-Thg3-25 08:07  CRC=FFEE996F]
+    ..\Program\PICC\Devices\16F887.H                        [07-Thg3-23 19:19  CRC=A824942D]
+
+Source signature=5037C1C9
+Program memory checksum=0000
+Hex file CRC=1515
+
+Units:
+    D:\Codevxl\LED CHOP TAT (main)
+
+Compiler Settings:
+    Processor:      PIC16F887
+    Pointer Size:   16
+    ADC Range:      0-255
+    Opt Level:      9
+    Short,Int,Long: UNSIGNED: 1,8,16
+    Float,Double:   32,32
+    Compile Mode:   CCS5
+
+Output Files:
+    XREF file:   LED CHOP TAT.xsym
+    Errors:      LED CHOP TAT.err
+    Ext Symbols: LED CHOP TAT.esym
+    INHX8:       LED CHOP TAT.hex
+    Symbols:     LED CHOP TAT.sym
+    List:        LED CHOP TAT.lst
+    Debug/COFF:  LED CHOP TAT.cof
+    Project:     LED CHOP TAT.ccspjt
+    Call Tree:   LED CHOP TAT.tre
+    Statistics:  LED CHOP TAT.STA

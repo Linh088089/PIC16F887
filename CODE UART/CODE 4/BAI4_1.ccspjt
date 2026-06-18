@@ -1,0 +1,47 @@
+[PROJECT]
+Target=BAI4_1.hex
+Processor_Text=PIC16F887
+CCSVersion=5.119
+Compiler=PCM
+[Target Data]
+FileList=BAI4_1.c
+[BAI4_1.c]
+Type=4
+[mru-list]
+1=BAI4_1.c
+
+[defines]
+buildcount=5
+
+[ProjectLog]
+Days=1
+D1=29-06-2025
+D1_L=11
+D1_L1=[30819]Started Editing.
+D1_L2=[30970]Stopped Editing.
+TotalEdit=6
+TotalDebug=0
+D1_E=6
+D1_D=0
+D1_L3=[30970]Project Closed.
+D1_L4=[31200]Project Opened.
+D1_L5=[31208]Started Editing.
+D1_L6=[31220]Stopped Editing.
+D1_L7=[31220]Project Closed.
+D1_L8=[31338]Project Opened.
+D1_L9=[31458]Started Editing.
+D1_L10=[31561]Stopped Editing.
+D1_L11=[31561]Project Closed.
+
+[Opened Files]
+1=BAI4.c
+t1=9
+2=BAI4_1.c
+t2=9
+Count=2
+
+[fileformats]
+forcecoff=0
+[Units]
+Count=1
+1=BAI4_1 (main)

@@ -1,0 +1,136 @@
+CCS PCM C Compiler, Version 5.119, 43599               23-Thg1-26 11:20
+
+               Filename:   D:\CCS\VXL\CODE 15\SW MACHGIAIMA.lst
+
+               ROM used:   86 words (1%)
+                           Largest free fragment is 2048
+               RAM used:   7 (2%) at main() level
+                           7 (2%) worst case
+               Stack used: 0 locations
+               Stack size: 8
+
+*
+0000:  MOVLW  00
+0001:  MOVWF  0A
+0002:  GOTO   004
+0003:  NOP
+.................... #INCLUDE<16F887.H>
+.................... //////////// Standard Header file for the PIC16F887 device ////////////////
+.................... ///////////////////////////////////////////////////////////////////////////
+.................... ////        (C) Copyright 1996, 2020 Custom Computer Services          ////
+.................... //// This source code may only be used by licensed users of the CCS C  ////
+.................... //// compiler.  This source code may only be distributed to other      ////
+.................... //// licensed users of the CCS C compiler.  No other use, reproduction ////
+.................... //// or distribution is permitted without written permission.          ////
+.................... //// Derivative programs created using this software in object code    ////
+.................... //// form are not restricted in any way.                               ////
+.................... ///////////////////////////////////////////////////////////////////////////
+.................... #device PIC16F887
+.................... 
+.................... #list
+.................... 
+.................... #FUSES PUT,HS
+.................... #USE DELAY(CLOCK=20M)
+.................... UNSIGNED INT8 A,B;
+.................... #DEFINE SW0 PIN_B0
+.................... #DEFINE SW1 PIN_B1
+.................... VOID MAIN()
+0004:  MOVF   03,W
+0005:  ANDLW  1F
+0006:  MOVWF  03
+0007:  BSF    03.5
+0008:  BSF    03.6
+0009:  MOVF   09,W
+000A:  ANDLW  C0
+000B:  MOVWF  09
+000C:  BCF    03.6
+000D:  BCF    1F.4
+000E:  BCF    1F.5
+000F:  MOVLW  00
+0010:  BSF    03.6
+0011:  MOVWF  08
+0012:  BCF    03.5
+0013:  CLRF   07
+0014:  CLRF   08
+0015:  CLRF   09
+0016:  BCF    03.7
+.................... {
+.................... SET_TRIS_B(0XFF);
+0017:  MOVLW  FF
+0018:  BSF    03.5
+0019:  BCF    03.6
+001A:  MOVWF  06
+.................... SET_TRIS_D(0X00);
+001B:  MOVLW  00
+001C:  MOVWF  08
+.................... WHILE(TRUE)
+.................... {
+.................... A=INPUT(SW0);
+001D:  BSF    06.0
+001E:  BCF    03.5
+001F:  CLRF   20
+0020:  BTFSC  06.0
+0021:  INCF   20,F
+.................... B=INPUT(SW1);
+0022:  BSF    03.5
+0023:  BSF    06.1
+0024:  BCF    03.5
+0025:  CLRF   21
+0026:  BTFSC  06.1
+0027:  INCF   21,F
+.................... IF(A==0&&B==0) OUTPUT_D(0X01);
+0028:  MOVF   20,F
+0029:  BTFSS  03.2
+002A:  GOTO   034
+002B:  MOVF   21,F
+002C:  BTFSS  03.2
+002D:  GOTO   034
+002E:  BSF    03.5
+002F:  CLRF   08
+0030:  MOVLW  01
+0031:  BCF    03.5
+0032:  MOVWF  08
+0033:  GOTO   053
+.................... ELSE IF(A==0&&B==1) OUTPUT_D(0X02);
+0034:  MOVF   20,F
+0035:  BTFSS  03.2
+0036:  GOTO   03F
+0037:  DECFSZ 21,W
+0038:  GOTO   03F
+0039:  BSF    03.5
+003A:  CLRF   08
+003B:  MOVLW  02
+003C:  BCF    03.5
+003D:  MOVWF  08
+003E:  GOTO   053
+.................... ELSE IF(A==1&&B==0) OUTPUT_D(0X04);
+003F:  DECFSZ 20,W
+0040:  GOTO   04A
+0041:  MOVF   21,F
+0042:  BTFSS  03.2
+0043:  GOTO   04A
+0044:  BSF    03.5
+0045:  CLRF   08
+0046:  MOVLW  04
+0047:  BCF    03.5
+0048:  MOVWF  08
+0049:  GOTO   053
+.................... ELSE IF(A==1&&B==1) OUTPUT_D(0X08);
+004A:  DECFSZ 20,W
+004B:  GOTO   053
+004C:  DECFSZ 21,W
+004D:  GOTO   053
+004E:  BSF    03.5
+004F:  CLRF   08
+0050:  MOVLW  08
+0051:  BCF    03.5
+0052:  MOVWF  08
+0053:  BSF    03.5
+0054:  GOTO   01D
+.................... }
+.................... }
+0055:  SLEEP
+
+Configuration Fuses:
+   Word  1: 2FE2   HS NOWDT PUT MCLR NOPROTECT NOCPD BROWNOUT IESO FCMEN NOLVP NODEBUG
+   Word  2: 3FFF   BORV40 NOWRT

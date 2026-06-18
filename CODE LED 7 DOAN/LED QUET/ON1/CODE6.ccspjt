@@ -1,0 +1,29 @@
+[PROJECT]
+Target=CODE6.hex
+Processor_Text=PIC16F887
+CCSVersion=5.119
+Compiler=PCM
+[Target Data]
+FileList=CODE6.c
+[CODE6.c]
+Type=4
+[mru-list]
+1=CODE6.c
+
+[defines]
+buildcount=11
+
+[Opened Files]
+1=CODE6.c
+t1=8
+Count=1
+[Units]
+Count=1
+1=CODE6 (main)
+
+[ProjectLog]
+Days=1
+D1=03-07-2025
+D1_L=2
+D1_L1=[77722]Stopped Editing.
+D1_L2=[77851]Project Closed.

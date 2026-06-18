@@ -1,0 +1,45 @@
+[PROJECT]
+Target=LED CHOP TAT.hex
+Processor_Text=PIC16F887
+CCSVersion=5.115
+Compiler=PCM
+[Target Data]
+FileList=LED CHOP TAT.c
+[LED CHOP TAT.c]
+Type=4
+[mru-list]
+1=LED CHOP TAT.c
+[Units]
+Count=1
+1=LED CHOP TAT (main)
+
+[defines]
+buildcount=1
+
+[ProjectLog]
+Days=2
+D1=25-03-2025
+D1_L=4
+D1_L1=[29365]Stopped Editing.
+TotalEdit=16
+TotalDebug=0
+D1_E=16
+D1_D=0
+D1_L2=[29365]Project Closed.
+D1_L3=[29712]Project Opened.
+D1_L4=[33516]Project Closed.
+D2=27-03-2025
+D2_L=3
+D2_L1=[73614]Project Opened.
+D2_L2=[73671]Started Editing.
+D2_L3=[75017]Project Closed.
+
+[fileformats]
+forcecoff=0
+
+[Opened Files]
+1=LED CHOP TAT.c
+t1=1
+Count=2
+2=Buoi2.c
+t2=1

@@ -1,0 +1,5 @@
+ÀÄNUT ON_OFF 8 LED
+   ÀÄMAIN  0/63  Ram=1
+      ÃÄ@cinit1  (Inline)  Ram=0
+      ÃÄ@cinit2  (Inline)  Ram=0
+      ÀÄ@delay_ms1  0/22  Ram=1

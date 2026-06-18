@@ -1,0 +1,17 @@
+юдCAU5
+   юдMAIN  0/181  Ram=1
+      цд@cinit1  (Inline)  Ram=0
+      цд@cinit2  (Inline)  Ram=0
+      цд@DIV88  0/21  Ram=3
+      цд@PRINTF_U_9600_62_63  0/56  Ram=2
+      Ё  цд@DIV88  0/21  Ram=3
+      Ё  юд@DIV88  0/21  Ram=3
+      цд@PSTRINGCN7_9600_62_63  0/89  Ram=5
+      цд@PRINTF_U_9600_62_63  0/56  Ram=2
+      Ё  юд*
+      цд@delay_ms1  0/22  Ram=1
+      цд@PRINTF_U_9600_62_63  0/56  Ram=2
+      Ё  юд*
+      цд@PSTRINGCN7_9600_62_63  0/89  Ram=5
+      юд@PRINTF_U_9600_62_63  0/56  Ram=2
+         юд*

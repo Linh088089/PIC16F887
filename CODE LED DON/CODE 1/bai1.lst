@@ -1,0 +1,157 @@
+CCS PCM C Compiler, Version 5.115, 43599               22-Thg5-25 21:03
+
+               Filename:   D:\CCS\VXL\C1\CODE 1\bai1.lst
+
+               ROM used:   107 words (1%)
+                           Largest free fragment is 2048
+               RAM used:   6 (2%) at main() level
+                           7 (2%) worst case
+               Stack used: 0 locations
+               Stack size: 8
+
+*
+0000:  MOVLW  00
+0001:  MOVWF  0A
+0002:  GOTO   018
+0003:  NOP
+.................... #INCLUDE<16F887.H>
+.................... //////////// Standard Header file for the PIC16F887 device ////////////////
+.................... ///////////////////////////////////////////////////////////////////////////
+.................... ////        (C) Copyright 1996, 2020 Custom Computer Services          ////
+.................... //// This source code may only be used by licensed users of the CCS C  ////
+.................... //// compiler.  This source code may only be distributed to other      ////
+.................... //// licensed users of the CCS C compiler.  No other use, reproduction ////
+.................... //// or distribution is permitted without written permission.          ////
+.................... //// Derivative programs created using this software in object code    ////
+.................... //// form are not restricted in any way.                               ////
+.................... ///////////////////////////////////////////////////////////////////////////
+.................... #device PIC16F887
+.................... 
+.................... #list
+.................... 
+.................... #FUSES HS,PUT
+.................... #USE DELAY(CLOCK=20M)
+0004:  MOVLW  22
+0005:  MOVWF  04
+0006:  BCF    03.7
+0007:  MOVF   00,W
+0008:  BTFSC  03.2
+0009:  GOTO   017
+000A:  MOVLW  06
+000B:  MOVWF  78
+000C:  CLRF   77
+000D:  DECFSZ 77,F
+000E:  GOTO   00D
+000F:  DECFSZ 78,F
+0010:  GOTO   00C
+0011:  MOVLW  7B
+0012:  MOVWF  77
+0013:  DECFSZ 77,F
+0014:  GOTO   013
+0015:  DECFSZ 00,F
+0016:  GOTO   00A
+0017:  RETURN
+.................... VOID MAIN()
+0018:  MOVF   03,W
+0019:  ANDLW  1F
+001A:  MOVWF  03
+001B:  BSF    03.5
+001C:  BSF    03.6
+001D:  MOVF   09,W
+001E:  ANDLW  C0
+001F:  MOVWF  09
+0020:  BCF    03.6
+0021:  BCF    1F.4
+0022:  BCF    1F.5
+0023:  MOVLW  00
+0024:  BSF    03.6
+0025:  MOVWF  08
+0026:  BCF    03.5
+0027:  CLRF   07
+0028:  CLRF   08
+0029:  CLRF   09
+002A:  BCF    03.7
+.................... {
+.................... SET_TRIS_D(0X00);
+002B:  MOVLW  00
+002C:  BSF    03.5
+002D:  BCF    03.6
+002E:  MOVWF  08
+.................... OUTPUT_D(0X81);
+002F:  CLRF   08
+0030:  MOVLW  81
+0031:  BCF    03.5
+0032:  MOVWF  08
+.................... DELAY_MS(500);
+0033:  MOVLW  02
+0034:  MOVWF  21
+0035:  MOVLW  FA
+0036:  MOVWF  22
+0037:  CALL   004
+0038:  DECFSZ 21,F
+0039:  GOTO   035
+.................... WHILE(TRUE)
+.................... {
+.................... OUTPUT_D(0XFF);
+003A:  BSF    03.5
+003B:  CLRF   08
+003C:  MOVLW  FF
+003D:  BCF    03.5
+003E:  MOVWF  08
+.................... DELAY_MS(500);
+003F:  MOVLW  02
+0040:  MOVWF  21
+0041:  MOVLW  FA
+0042:  MOVWF  22
+0043:  CALL   004
+0044:  DECFSZ 21,F
+0045:  GOTO   041
+.................... OUTPUT_D(0X00);
+0046:  BSF    03.5
+0047:  CLRF   08
+0048:  BCF    03.5
+0049:  CLRF   08
+.................... DELAY_MS(500);
+004A:  MOVLW  02
+004B:  MOVWF  21
+004C:  MOVLW  FA
+004D:  MOVWF  22
+004E:  CALL   004
+004F:  DECFSZ 21,F
+0050:  GOTO   04C
+.................... OUTPUT_D(0X0F);
+0051:  BSF    03.5
+0052:  CLRF   08
+0053:  MOVLW  0F
+0054:  BCF    03.5
+0055:  MOVWF  08
+.................... DELAY_MS(500);
+0056:  MOVLW  02
+0057:  MOVWF  21
+0058:  MOVLW  FA
+0059:  MOVWF  22
+005A:  CALL   004
+005B:  DECFSZ 21,F
+005C:  GOTO   058
+.................... OUTPUT_D(0X55);
+005D:  BSF    03.5
+005E:  CLRF   08
+005F:  MOVLW  55
+0060:  BCF    03.5
+0061:  MOVWF  08
+.................... DELAY_MS(500);
+0062:  MOVLW  02
+0063:  MOVWF  21
+0064:  MOVLW  FA
+0065:  MOVWF  22
+0066:  CALL   004
+0067:  DECFSZ 21,F
+0068:  GOTO   064
+0069:  GOTO   03A
+.................... }
+.................... }
+006A:  SLEEP
+
+Configuration Fuses:
+   Word  1: 2FE2   HS NOWDT PUT MCLR NOPROTECT NOCPD BROWNOUT IESO FCMEN NOLVP NODEBUG
+   Word  2: 3FFF   BORV40 NOWRT

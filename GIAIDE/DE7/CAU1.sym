@@ -1,0 +1,100 @@
+004-005 @READ_PROGRAM_MEMORY8.P1
+004-005 @WRITE_PROGRAM_MEMORY8.P2
+015     CCP_1
+015     CCP_1_LOW
+016     CCP_1_HIGH
+01B     CCP_2_LOW
+01B     CCP_2
+01C     CCP_2_HIGH
+020     @TRIS_C
+021-031 hang1
+032     vi_tri
+033     i
+034-035 @sprintf_string
+036     MAIN.i
+037     MAIN.i
+038     lcd_init.i
+038     MAIN.@SCRATCH1
+038     @PSTRINGC7_732.@SCRATCH1
+039-03C lcd_init.LCD_INIT_STRING
+039     MAIN.@SCRATCH2
+039     @PSTRINGC7_732.@SCRATCH2
+03A     @PSTRINGC7_732.@SCRATCH3
+03B     lcd_putc.c
+03B     @PSTRINGC7_732.@SCRATCH4
+03C     lcd_gotoxy.x
+03D     @delay_ms1.P1
+03D     lcd_gotoxy.y
+03D     lcd_init.@SCRATCH1
+03E     lcd_gotoxy.address
+03F     lcd_gotoxy.@SCRATCH1
+040     lcd_send_byte.address
+041     lcd_send_byte.n
+042     lcd_read_byte.low
+042     lcd_send_byte.@SCRATCH1
+043     lcd_read_byte.high
+043     lcd_send_nibble.n
+044     lcd_read_nibble.n
+044     lcd_read_byte.@SCRATCH1
+045     lcd_read_nibble.@SCRATCH1
+077     @SCRATCH
+078     @SCRATCH
+078     _RETURN_
+079     @SCRATCH
+07A     @SCRATCH
+107.6   C1OUT
+108.6   C2OUT
+10D-10E @READ_PROGRAM_MEMORY8.P1
+10D-10E @WRITE_PROGRAM_MEMORY8.P2
+
+ROM Allocation:
+000004  @const750.call
+00000D  @const755.call
+000016  @delay_ms1
+00002A  lcd_send_nibble
+000062  lcd_read_nibble
+00009B  lcd_send_byte
+0000AF  lcd_read_byte
+000123  lcd_init
+00018B  lcd_gotoxy
+00019D  lcd_putc
+0001C9  @PSTRINGC7_732
+00021F  MAIN
+00021F  @cinit1
+00023E  @cinit2
+
+Project Directory:
+    D:\CCS\VXL\GIAIDE\DE7\
+
+Project Files:
+    CAU1.c                                                  [12-Thg6-25 16:34  CRC=CC2DE7BC]
+    ..\..\..\..\Program\PICC\Devices\16F887.h               [07-Thg3-23 19:19  CRC=A824942D]
+    ..\..\..\..\Program\PICC\Drivers\LCD.C                  [22-Thg2-16 09:05  CRC=D1A6378A]
+
+Source signature=179EEAFD
+Program memory checksum=0000
+Hex file CRC=8FD7
+
+Units:
+    D:\CCS\VXL\GIAIDE\DE7\CAU1 (main)
+
+Compiler Settings:
+    Processor:      PIC16F887
+    Pointer Size:   16
+    ADC Range:      0-255
+    Opt Level:      9
+    Short,Int,Long: UNSIGNED: 1,8,16
+    Float,Double:   32,32
+    Compile Mode:   CCS5
+
+Output Files:
+    XREF file:   CAU1.xsym
+    Errors:      CAU1.err
+    Ext Symbols: CAU1.esym
+    INHX8:       CAU1.hex
+    Symbols:     CAU1.sym
+    List:        CAU1.lst
+    Debug/COFF:  CAU1.cof
+    Project:     CAU1.ccspjt
+    Call Tree:   CAU1.tre
+    Statistics:  CAU1.STA

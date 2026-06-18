@@ -1,0 +1,60 @@
+004-005 @WRITE_PROGRAM_MEMORY8.P1
+004-005 @READ_PROGRAM_MEMORY8.P2
+015     CCP_1
+015     CCP_1_LOW
+016     CCP_1_HIGH
+01B     CCP_2_LOW
+01B     CCP_2
+01C     CCP_2_HIGH
+021     MAIN.@SCRATCH1
+022     @delay_ms1.P1
+077     @SCRATCH
+078     @SCRATCH
+078     _RETURN_
+079     @SCRATCH
+07A     @SCRATCH
+107.6   C1OUT
+108.6   C2OUT
+10D-10E @WRITE_PROGRAM_MEMORY8.P1
+10D-10E @READ_PROGRAM_MEMORY8.P2
+
+ROM Allocation:
+000004  @delay_ms1
+000018  @cinit1
+000018  MAIN
+00002A  @cinit2
+
+Project Directory:
+    D:\CCS\VXL\C1\CODE 1\
+
+Project Files:
+    bai1.c                                                  [22-Thg5-25 21:03  CRC=D55B495B]
+    ..\..\..\..\Program\PICC\Devices\16F887.H               [07-Thg3-23 19:19  CRC=A824942D]
+
+Source signature=25A471B5
+Program memory checksum=0000
+Hex file CRC=76C6
+
+Units:
+    D:\CCS\VXL\C1\CODE 1\bai1 (main)
+
+Compiler Settings:
+    Processor:      PIC16F887
+    Pointer Size:   16
+    ADC Range:      0-255
+    Opt Level:      9
+    Short,Int,Long: UNSIGNED: 1,8,16
+    Float,Double:   32,32
+    Compile Mode:   CCS5
+
+Output Files:
+    XREF file:   bai1.xsym
+    Errors:      bai1.err
+    Ext Symbols: bai1.esym
+    INHX8:       bai1.hex
+    Symbols:     bai1.sym
+    List:        bai1.lst
+    Debug/COFF:  bai1.cof
+    Project:     bai1.ccspjt
+    Call Tree:   bai1.tre
+    Statistics:  bai1.STA

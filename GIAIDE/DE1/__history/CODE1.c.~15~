@@ -1,0 +1,43 @@
+#include <16F887.h>
+#device ADC=10
+#fuses HS, PUT
+#use delay(clock=20M)
+
+#define LCD_ENABLE_PIN  PIN_E0                                   
+#define LCD_RS_PIN      PIN_E1                                   
+#define LCD_RW_PIN      PIN_E2                                   
+#define LCD_DATA4       PIN_D4                                 
+#define LCD_DATA5       PIN_D5                                 
+#define LCD_DATA6       PIN_D6   
+#define LCD_DATA7       PIN_D7  
+
+#include <lcd.c>
+
+unsigned int16 TEMPT;
+
+void main() {
+   set_tris_c(0);
+   set_tris_d(0);
+   set_tris_a(0xFF);
+
+   lcd_init();
+   setup_adc(ADC_CLOCK_DIV_32);
+   setup_adc_ports(AN1);  // dùng AN1 (RA1)
+
+   while(TRUE) {
+      set_adc_channel(1);
+      delay_ms(20);
+
+      // LM35: 10mV = 1°C, v?i Vref = 5V => 5V = 1023 => 4.88mV/step
+      TEMPT = (unsigned int16)(read_adc() * 0.488);
+
+      lcd_gotoxy(2,1);
+      lcd_putc("NHIET DO L35");
+
+      lcd_gotoxy(6,2);
+      printf(lcd_putc, "%02u", TEMPT);
+      lcd_putc(223);  // ký t? d? °
+      lcd_putc('C');
+   }
+}
+

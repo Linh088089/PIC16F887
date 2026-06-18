@@ -1,0 +1,73 @@
+[PROJECT]
+Target=CAU2.hex
+Processor_Text=PIC16F887
+CCSVersion=5.119
+Compiler=PCM
+[Target Data]
+FileList=CAU2.c
+[CAU2.c]
+Type=4
+[mru-list]
+1=CAU2.c
+
+[defines]
+buildcount=22
+
+[Opened Files]
+1=..\HKI(24-25)\CAU3.c
+t1=25
+2=CAU2.c
+t2=25
+3=..\DE1\CODE2.c
+t3=40
+Count=2
+
+[ProjectLog]
+Days=3
+D1=12-06-2025
+D1_L=1
+D1_L1=[85296]Project Closed.
+D2=13-06-2025
+D2_L=20
+D2_L1=[250]Project Opened.
+D2_L2=[256]Started Editing.
+D2_L3=[490]Stopped Editing.
+TotalEdit=31
+TotalDebug=0
+D2_E=29
+D2_D=0
+D2_L4=[537]Started Editing.
+D2_L5=[1314]Stopped Editing.
+D2_L6=[1322]Started Editing.
+D2_L7=[1628]Stopped Editing.
+D2_L8=[1671]Started Editing.
+D2_L9=[1729]Stopped Editing.
+D2_L10=[1942]Started Editing.
+D2_L11=[2224]Stopped Editing.
+D2_L12=[2235]Started Editing.
+D2_L13=[2535]Stopped Editing.
+D2_L14=[2594]Started Editing.
+D2_L15=[2962]Stopped Editing.
+D2_L16=[3019]Started Editing.
+D2_L17=[3160]Stopped Editing.
+D2_L18=[3160]Project Closed.
+D2_L19=[26066]Project Opened.
+D2_L20=[26982]Project Closed.
+D3=29-06-2025
+D3_L=8
+D3_L1=[73303]Project Opened.
+D3_L2=[73421]Started Editing.
+D3_L3=[73454]Stopped Editing.
+D3_E=2
+D3_D=0
+D3_L4=[73454]Project Closed.
+D3_L5=[73532]Project Opened.
+D3_L6=[73604]Started Editing.
+D3_L7=[73608]Stopped Editing.
+D3_L8=[73608]Project Closed.
+
+[fileformats]
+forcecoff=0
+[Units]
+Count=1
+1=CAU2 (main)

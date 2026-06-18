@@ -1,0 +1,122 @@
+CCS PCM C Compiler, Version 5.119, 43599               19-Thg7-25 13:43
+
+               Filename:   D:\CCS\VXL\GIAIDE\HKIII(23-23)\CAU1.lst
+
+               ROM used:   66 words (1%)
+                           Largest free fragment is 2048
+               RAM used:   7 (2%) at main() level
+                           7 (2%) worst case
+               Stack used: 0 locations
+               Stack size: 8
+
+*
+0000:  MOVLW  00
+0001:  MOVWF  0A
+0002:  GOTO   004
+0003:  NOP
+.................... #INCLUDE<16F887.H>
+.................... //////////// Standard Header file for the PIC16F887 device ////////////////
+.................... ///////////////////////////////////////////////////////////////////////////
+.................... ////        (C) Copyright 1996, 2020 Custom Computer Services          ////
+.................... //// This source code may only be used by licensed users of the CCS C  ////
+.................... //// compiler.  This source code may only be distributed to other      ////
+.................... //// licensed users of the CCS C compiler.  No other use, reproduction ////
+.................... //// or distribution is permitted without written permission.          ////
+.................... //// Derivative programs created using this software in object code    ////
+.................... //// form are not restricted in any way.                               ////
+.................... ///////////////////////////////////////////////////////////////////////////
+.................... #device PIC16F887
+.................... 
+.................... #list
+.................... 
+.................... #FUSES HS,PUT
+.................... #USE DELAY(CLOCK=20M)
+.................... #DEFINE N1 PIN_A1
+.................... #DEFINE N2 PIN_A2
+.................... #DEFINE N3 PIN_A3
+.................... #DEFINE LED PIN_A4
+.................... #BIT TMR1IF=0X0C.0
+.................... UNSIGNED INT8 COUNT=0;
+.................... VOID MAIN()
+0004:  MOVF   03,W
+0005:  ANDLW  1F
+0006:  MOVWF  03
+0007:  CLRF   20
+0008:  BSF    03.5
+0009:  BSF    03.6
+000A:  MOVF   09,W
+000B:  ANDLW  C0
+000C:  MOVWF  09
+000D:  BCF    03.6
+000E:  BCF    1F.4
+000F:  BCF    1F.5
+0010:  MOVLW  00
+0011:  BSF    03.6
+0012:  MOVWF  08
+0013:  BCF    03.5
+0014:  CLRF   07
+0015:  CLRF   08
+0016:  CLRF   09
+0017:  BCF    03.7
+.................... {
+.................... SET_TRIS_A(0X0F);
+0018:  MOVLW  0F
+0019:  BSF    03.5
+001A:  BCF    03.6
+001B:  MOVWF  05
+.................... SETUP_TIMER_1(T1_INTERNAL|T1_DIV_BY_8);
+001C:  MOVLW  35
+001D:  BCF    03.5
+001E:  MOVWF  10
+.................... WHILE(TRUE)
+.................... {
+.................... IF(TMR1IF==1)
+001F:  BTFSS  0C.0
+0020:  GOTO   040
+.................... {
+.................... COUNT++;
+0021:  INCF   20,F
+.................... TMR1IF=0;
+0022:  BCF    0C.0
+.................... SET_TIMER1(59286);
+0023:  CLRF   0E
+0024:  MOVLW  E7
+0025:  MOVWF  0F
+0026:  MOVLW  96
+0027:  MOVWF  0E
+0028:  NOP
+.................... IF(COUNT<=6) OUTPUT_HIGH(LED);
+0029:  MOVF   20,W
+002A:  SUBLW  06
+002B:  BTFSS  03.0
+002C:  GOTO   032
+002D:  BSF    03.5
+002E:  BCF    05.4
+002F:  BCF    03.5
+0030:  BSF    05.4
+0031:  GOTO   040
+.................... ELSE IF(COUNT<10) OUTPUT_LOW(LED);
+0032:  MOVF   20,W
+0033:  SUBLW  09
+0034:  BTFSS  03.0
+0035:  GOTO   03B
+0036:  BSF    03.5
+0037:  BCF    05.4
+0038:  BCF    03.5
+0039:  BCF    05.4
+003A:  GOTO   040
+.................... ELSE IF(COUNT==10) COUNT=0;
+003B:  MOVF   20,W
+003C:  SUBLW  0A
+003D:  BTFSS  03.2
+003E:  GOTO   040
+003F:  CLRF   20
+.................... }
+0040:  GOTO   01F
+.................... }
+.................... }
+0041:  SLEEP
+
+Configuration Fuses:
+   Word  1: 2FE2   HS NOWDT PUT MCLR NOPROTECT NOCPD BROWNOUT IESO FCMEN NOLVP NODEBUG
+   Word  2: 3FFF   BORV40 NOWRT

@@ -1,0 +1,5 @@
+Compiling D:\CCS\VXL\GIAIDE\II(25-26)CLC\CAU4 on 23-Thg7-25 at 07:43
+>>> Warning 202 "D:\CCS\VXL\GIAIDE\II(25-26)CLC\CAU4.c" Line 6(6,7): Variable never used:   S
+      Memory usage:   ROM=3%      RAM=3% - 3%
+      0 Errors,  1 Warnings.
+Build Successful.

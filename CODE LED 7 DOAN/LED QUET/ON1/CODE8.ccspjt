@@ -1,0 +1,41 @@
+[PROJECT]
+Target=CODE8.hex
+Processor_Text=PIC16F887
+CCSVersion=5.119
+Compiler=PCM
+[Target Data]
+FileList=CODE8.c
+[CODE8.c]
+Type=4
+[mru-list]
+1=CODE8.c
+
+[defines]
+buildcount=25
+
+[ProjectLog]
+Days=2
+D1=04-07-2025
+D1_L=3
+D1_L1=[69895]Started Editing.
+D1_L2=[73197]Stopped Editing.
+TotalEdit=51
+TotalDebug=0
+D1_E=51
+D1_D=0
+D1_L3=[74740]Project Closed.
+D2=07-07-2025
+D2_L=2
+D2_L1=[71861]Project Opened.
+D2_L2=[71868]Project Closed.
+
+[Opened Files]
+1=CODE8.c
+t1=13
+Count=1
+[Units]
+Count=1
+1=CODE8 (main)
+
+[fileformats]
+forcecoff=0

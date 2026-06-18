@@ -1,0 +1,36 @@
+[PROJECT]
+Target=bai3.hex
+Processor_Text=PIC16F887
+CCSVersion=5.115
+Compiler=PCM
+[Target Data]
+FileList=bai3.c
+[bai3.c]
+Type=4
+[mru-list]
+1=bai3.c
+
+[defines]
+buildcount=2
+
+[ProjectLog]
+Days=1
+D1=22-05-2025
+D1_L=2
+D1_L1=[77740]Stopped Editing.
+TotalEdit=4
+TotalDebug=0
+D1_E=4
+D1_D=0
+D1_L2=[78584]Project Closed.
+
+[fileformats]
+forcecoff=0
+
+[Opened Files]
+1=bai3.c
+t1=1
+Count=1
+[Units]
+Count=1
+1=bai3 (main)

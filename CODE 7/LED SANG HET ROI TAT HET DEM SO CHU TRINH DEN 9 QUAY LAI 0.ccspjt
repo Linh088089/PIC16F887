@@ -1,0 +1,73 @@
+[PROJECT]
+Target=LED SANG HET ROI TAT HET DEM SO CHU TRINH DEN 9 QUAY LAI 0.hex
+Processor_Text=PIC16F887
+CCSVersion=5.115
+Compiler=PCM
+[Target Data]
+FileList=LED SANG HET ROI TAT HET DEM SO CHU TRINH DEN 9 QUAY LAI 0.c
+[LED SANG HET ROI TAT HET DEM SO CHU TRINH DEN 9 QUAY LAI 0.c]
+Type=4
+[mru-list]
+1=LED SANG HET ROI TAT HET DEM SO CHU TRINH DEN 9 QUAY LAI 0.c
+
+[defines]
+buildcount=10
+
+[Opened Files]
+1=LED SANG HET ROI TAT HET DEM SO CHU TRINH DEN 9 QUAY LAI 0.c
+t1=1
+Count=1
+2=LED SANG HET ROI TAT HET DEM SO CHU TRINH DEN 9 QUAY LAI 0.c
+t2=1
+
+[ProjectLog]
+Days=3
+D1=18-04-2025
+D1_L=1
+D1_L1=[85059]Stopped Editing.
+TotalEdit=31
+TotalDebug=0
+D2=19-04-2025
+D2_E=24
+D2_D=0
+D2_L=18
+D2_L1=[2394]Project Closed.
+D2_L2=[72129]Project Opened.
+D2_L3=[72135]Project Closed.
+D2_L4=[77538]Project Opened.
+D2_L5=[77595]Started Editing.
+D2_L6=[78430]Stopped Editing.
+D2_L7=[78430]Project Closed.
+D2_L8=[78439]Project Opened.
+D2_L9=[78439]Project Closed.
+D2_L10=[78440]Project Opened.
+D2_L11=[78455]Started Editing.
+D2_L12=[78522]Stopped Editing.
+D2_L13=[78522]Project Closed.
+D2_L14=[78547]Project Opened.
+D2_L15=[78547]Project Closed.
+D2_L16=[78548]Project Opened.
+D2_L17=[78556]Started Editing.
+D2_L18=[78691]Project Closed.
+D3=20-04-2025
+D3_L=12
+D3_L1=[15615]Project Opened.
+D3_L2=[17467]Project Closed.
+D3_L3=[46037]Project Opened.
+D3_L4=[46085]Started Editing.
+D3_L5=[46397]Stopped Editing.
+D3_E=7
+D3_D=0
+D3_L6=[46397]Project Closed.
+D3_L7=[46410]Project Opened.
+D3_L8=[46411]Project Closed.
+D3_L9=[46412]Project Opened.
+D3_L10=[46756]Started Editing.
+D3_L11=[46810]Stopped Editing.
+D3_L12=[46815]Project Closed.
+
+[fileformats]
+forcecoff=0
+[Units]
+Count=1
+1=LED SANG HET ROI TAT HET DEM SO CHU TRINH DEN 9 QUAY LAI 0 (main)

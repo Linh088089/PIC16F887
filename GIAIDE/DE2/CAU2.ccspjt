@@ -1,0 +1,37 @@
+[PROJECT]
+Target=CAU2.hex
+Processor_Text=PIC16F887
+CCSVersion=5.115
+Compiler=PCM
+[Target Data]
+FileList=CAU2.c
+[CAU2.c]
+Type=4
+[mru-list]
+1=CAU2.c
+
+[defines]
+buildcount=2
+
+[ProjectLog]
+Days=1
+D1=10-06-2025
+D1_L=4
+D1_L1=[51764]Started Editing.
+D1_L2=[52069]Stopped Editing.
+D1_L3=[53257]Started Editing.
+D1_L4=[53585]Project Closed.
+
+[Opened Files]
+1=..\..\CODE UART\CODE 3\VDK2.c
+t1=1
+2=CAU1.c
+t2=1
+3=CAU2.c
+t3=1
+4=..\..\CODE LED 7 DOAN\CODE 1\BAI1.c
+t4=1
+Count=4
+[Units]
+Count=1
+1=CAU2 (main)

@@ -1,0 +1,44 @@
+[PROJECT]
+Target=ICD DEM 0_59.hex
+Processor_Text=PIC16F887
+CCSVersion=5.115
+Compiler=PCM
+[Target Data]
+FileList=ICD DEM 0_59.c
+[ICD DEM 0_59.c]
+Type=4
+[mru-list]
+1=ICD DEM 0_59.c
+[Units]
+Count=1
+1=ICD DEM 0_59 (main)
+
+[defines]
+buildcount=1
+
+[ProjectLog]
+Days=1
+D1=20-04-2025
+D1_L=8
+D1_L1=[32734]Stopped Editing.
+D1_L2=[33632]Started Editing.
+D1_L3=[34077]Stopped Editing.
+TotalEdit=13
+TotalDebug=0
+D1_E=13
+D1_D=0
+D1_L4=[34077]Project Closed.
+D1_L5=[34097]Project Opened.
+D1_L6=[34098]Project Closed.
+D1_L7=[34099]Project Opened.
+D1_L8=[34132]Project Closed.
+
+[Opened Files]
+1=..\CODE 13\GIOPHUTGIAY.c
+t1=1
+2=ICD DEM 0_59.c
+t2=1
+Count=2
+
+[fileformats]
+forcecoff=0

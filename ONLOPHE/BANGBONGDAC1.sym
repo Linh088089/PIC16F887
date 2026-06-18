@@ -1,0 +1,70 @@
+004-005 @WRITE_PROGRAM_MEMORY8.P1
+004-005 @READ_PROGRAM_MEMORY8.P2
+015     CCP_1
+015     CCP_1_LOW
+016     CCP_1_HIGH
+01B     CCP_2
+01B     CCP_2_LOW
+01C     CCP_2_HIGH
+020     RED
+021     BLUE
+022     mode
+023     @TRIS_C
+024     @DIV88.P1
+024     @delay_ms1.P2
+024     MAIN.@SCRATCH1
+025     @DIV88.P1
+026     @DIV88.@SCRATCH1
+077     @SCRATCH
+078     @SCRATCH
+078     _RETURN_
+079     @SCRATCH
+07A     @SCRATCH
+107.6   C1OUT
+108.6   C2OUT
+10D-10E @WRITE_PROGRAM_MEMORY8.P1
+10D-10E @READ_PROGRAM_MEMORY8.P2
+
+ROM Allocation:
+000004  MA7DOAN.call
+000008  MA7DOAN.data
+000012  @delay_ms1
+000026  @DIV88
+00003B  @cinit1
+00003B  MAIN
+000057  @cinit2
+
+Project Directory:
+    D:\CCS\VXL\ONLOPHE\
+
+Project Files:
+    BANGBONGDAC1.c                                          [08-Thg7-25 20:33  CRC=598B825D]
+    ..\..\..\Program Files\PICC\Devices\16F887.H            [14-Thg3-25 11:04  CRC=62A720E7]
+
+Source signature=1ED9C42B
+Program memory checksum=0000
+Hex file CRC=6651
+
+Units:
+    D:\CCS\VXL\ONLOPHE\BANGBONGDAC1 (main)
+
+Compiler Settings:
+    Processor:      PIC16F887
+    Pointer Size:   16
+    ADC Range:      0-255
+    Opt Level:      9
+    Short,Int,Long: UNSIGNED: 1,8,16
+    Float,Double:   32,32
+    Compile Mode:   CCS5
+
+Output Files:
+    XREF file:   BANGBONGDAC1.xsym
+    Errors:      BANGBONGDAC1.err
+    Ext Symbols: BANGBONGDAC1.esym
+    INHX8:       BANGBONGDAC1.hex
+    Symbols:     BANGBONGDAC1.sym
+    List:        BANGBONGDAC1.lst
+    Debug/COFF:  BANGBONGDAC1.cof
+    Project:     BANGBONGDAC1.ccspjt
+    Call Tree:   BANGBONGDAC1.tre
+    Statistics:  BANGBONGDAC1.STA

@@ -1,0 +1,33 @@
+[PROJECT]
+Target=CAU2.hex
+Processor_Text=PIC16F887
+CCSVersion=5.115
+Compiler=PCM
+[Target Data]
+FileList=CAU2.c
+[CAU2.c]
+Type=4
+[mru-list]
+1=CAU2.c
+
+[defines]
+buildcount=9
+
+[Opened Files]
+1=CAU2.c
+t1=14
+2=..\DE3\CAU2.c
+t2=5
+3=..\..\..\..\Program\PICC\Drivers\LCD.C
+t3=180
+Count=2
+[Units]
+Count=1
+1=CAU2 (main)
+
+[ProjectLog]
+Days=1
+D1=11-06-2025
+D1_L=2
+D1_L1=[53694]Stopped Editing.
+D1_L2=[54380]Project Closed.

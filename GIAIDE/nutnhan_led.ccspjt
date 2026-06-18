@@ -1,0 +1,39 @@
+[PROJECT]
+Target=nutnhan_led.hex
+Processor_Text=PIC16F887
+CCSVersion=5.119
+Compiler=PCM
+[Target Data]
+FileList=nutnhan_led.c
+[nutnhan_led.c]
+Type=4
+[mru-list]
+1=nutnhan_led.c
+
+[defines]
+buildcount=7
+
+[ProjectLog]
+Days=1
+D1=10-05-2026
+D1_L=5
+D1_L1=[64933]Started Editing.
+D1_L2=[65329]Stopped Editing.
+TotalEdit=9
+TotalDebug=0
+D1_E=9
+D1_D=0
+D1_L3=[65370]Started Editing.
+D1_L4=[65468]Stopped Editing.
+D1_L5=[65468]Project Closed.
+
+[Opened Files]
+1=nutnhan_led.c
+t1=24
+Count=1
+
+[fileformats]
+forcecoff=0
+[Units]
+Count=1
+1=nutnhan_led (main)

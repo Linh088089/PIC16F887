@@ -1,0 +1,32 @@
+[PROJECT]
+Target=CAU2.hex
+Processor_Text=PIC16F887
+CCSVersion=5.115
+Compiler=PCM
+[Target Data]
+FileList=CAU2.c
+[CAU2.c]
+Type=4
+[mru-list]
+1=CAU2.c
+[Units]
+Count=1
+1=CAU2 (main)
+
+[defines]
+buildcount=1
+
+[Opened Files]
+1=CAU2.c
+t1=28
+Count=1
+
+[fileformats]
+forcecoff=0
+
+[ProjectLog]
+Days=1
+D1=12-06-2025
+D1_L=2
+D1_L1=[84345]Started Editing.
+D1_L2=[84348]Project Closed.

@@ -1,0 +1,46 @@
+[PROJECT]
+Target=CAU5.hex
+Processor_Text=PIC16F887
+CCSVersion=5.119
+Compiler=PCM
+[Target Data]
+FileList=CAU5.c
+[CAU5.c]
+Type=4
+[mru-list]
+1=CAU5.c
+
+[defines]
+buildcount=12
+
+[Opened Files]
+1=CAU5.c
+t1=13
+Count=1
+
+[ProjectLog]
+Days=2
+D1=16-07-2025
+D1_L=6
+D1_L1=[76869]Stopped Editing.
+TotalEdit=22
+TotalDebug=0
+D1_E=22
+D1_D=0
+D1_L2=[76905]Started Editing.
+D1_L3=[77364]Stopped Editing.
+D1_L4=[77411]Started Editing.
+D1_L5=[77786]Stopped Editing.
+D1_L6=[81489]Project Closed.
+D2=17-07-2025
+D2_L=4
+D2_L1=[68518]Project Opened.
+D2_L2=[68579]Started Editing.
+D2_L3=[68879]Stopped Editing.
+D2_L4=[76691]Project Closed.
+
+[fileformats]
+forcecoff=0
+[Units]
+Count=1
+1=CAU5 (main)

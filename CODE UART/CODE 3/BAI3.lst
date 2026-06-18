@@ -1,0 +1,135 @@
+CCS PCM C Compiler, Version 5.119, 43599               19-Thg6-25 14:56
+
+               Filename:   D:\CCS\VXL\CODE UART\CODE 3\BAI3.lst
+
+               ROM used:   78 words (1%)
+                           Largest free fragment is 2048
+               RAM used:   6 (2%) at main() level
+                           6 (2%) worst case
+               Stack used: 0 locations
+               Stack size: 8
+
+*
+0000:  MOVLW  00
+0001:  MOVWF  0A
+0002:  GOTO   004
+0003:  NOP
+.................... #INCLUDE<16F887.H>
+.................... //////////// Standard Header file for the PIC16F887 device ////////////////
+.................... ///////////////////////////////////////////////////////////////////////////
+.................... ////        (C) Copyright 1996, 2020 Custom Computer Services          ////
+.................... //// This source code may only be used by licensed users of the CCS C  ////
+.................... //// compiler.  This source code may only be distributed to other      ////
+.................... //// licensed users of the CCS C compiler.  No other use, reproduction ////
+.................... //// or distribution is permitted without written permission.          ////
+.................... //// Derivative programs created using this software in object code    ////
+.................... //// form are not restricted in any way.                               ////
+.................... ///////////////////////////////////////////////////////////////////////////
+.................... #device PIC16F887
+.................... 
+.................... #list
+.................... 
+.................... #FUSES HS,PUT
+.................... #USE DELAY(CLOCK=20M)
+.................... #USE RS232(BAUD=9600,BITS=8,STOP=1,PARITY=N,XMIT=PIN_C6,RCV=PIN_C7)
+.................... #DEFINE START PIN_B0
+.................... #DEFINE STOP PIN_B1
+.................... #DEFINE BLINK PIN_B2
+.................... VOID MAIN()
+0004:  MOVF   03,W
+0005:  ANDLW  1F
+0006:  MOVWF  03
+0007:  BSF    03.5
+0008:  BSF    03.6
+0009:  BSF    07.3
+000A:  MOVLW  08
+000B:  BCF    03.6
+000C:  MOVWF  19
+000D:  MOVLW  02
+000E:  MOVWF  1A
+000F:  MOVLW  A6
+0010:  MOVWF  18
+0011:  MOVLW  90
+0012:  BCF    03.5
+0013:  MOVWF  18
+0014:  MOVLW  FF
+0015:  MOVWF  20
+0016:  BSF    03.5
+0017:  BSF    03.6
+0018:  MOVF   09,W
+0019:  ANDLW  C0
+001A:  MOVWF  09
+001B:  BCF    03.6
+001C:  BCF    1F.4
+001D:  BCF    1F.5
+001E:  MOVLW  00
+001F:  BSF    03.6
+0020:  MOVWF  08
+0021:  BCF    03.5
+0022:  CLRF   07
+0023:  CLRF   08
+0024:  CLRF   09
+0025:  BCF    03.7
+.................... {
+.................... SET_TRIS_C(0X80);
+0026:  MOVLW  80
+0027:  BSF    03.5
+0028:  BCF    03.6
+0029:  MOVWF  07
+002A:  BCF    03.5
+002B:  MOVWF  20
+.................... SET_TRIS_B(0XFF);
+002C:  MOVLW  FF
+002D:  BSF    03.5
+002E:  MOVWF  06
+.................... WHILE(TRUE)
+.................... {
+.................... IF(!INPUT(START))
+002F:  BSF    06.0
+0030:  BCF    03.5
+0031:  BTFSC  06.0
+0032:  GOTO   038
+.................... {
+.................... PUTC('A');
+0033:  MOVLW  41
+0034:  BTFSS  0C.4
+0035:  GOTO   034
+0036:  MOVWF  19
+.................... }
+0037:  GOTO   04B
+.................... ELSE IF(!INPUT(STOP))
+0038:  BSF    03.5
+0039:  BSF    06.1
+003A:  BCF    03.5
+003B:  BTFSC  06.1
+003C:  GOTO   042
+.................... {
+.................... PUTC('B');
+003D:  MOVLW  42
+003E:  BTFSS  0C.4
+003F:  GOTO   03E
+0040:  MOVWF  19
+.................... }
+0041:  GOTO   04B
+.................... ELSE IF(!INPUT(BLINK))
+0042:  BSF    03.5
+0043:  BSF    06.2
+0044:  BCF    03.5
+0045:  BTFSC  06.2
+0046:  GOTO   04B
+.................... {
+.................... PUTC('C');
+0047:  MOVLW  43
+0048:  BTFSS  0C.4
+0049:  GOTO   048
+004A:  MOVWF  19
+.................... }
+004B:  BSF    03.5
+004C:  GOTO   02F
+.................... }
+.................... }
+004D:  SLEEP
+
+Configuration Fuses:
+   Word  1: 2FE2   HS NOWDT PUT MCLR NOPROTECT NOCPD BROWNOUT IESO FCMEN NOLVP NODEBUG
+   Word  2: 3FFF   BORV40 NOWRT

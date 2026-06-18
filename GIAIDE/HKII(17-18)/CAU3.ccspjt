@@ -1,0 +1,44 @@
+[PROJECT]
+Target=CAU3.hex
+Processor_Text=PIC16F887
+CCSVersion=5.119
+Compiler=PCM
+[Target Data]
+FileList=CAU3.c
+[CAU3.c]
+Type=4
+[mru-list]
+1=CAU3.c
+
+[defines]
+buildcount=8
+
+[ProjectLog]
+Days=2
+D1=17-07-2025
+D1_L=4
+D1_L1=[82166]Stopped Editing.
+TotalEdit=11
+TotalDebug=0
+D1_E=11
+D1_D=0
+D1_L2=[82194]Started Editing.
+D1_L3=[82666]Stopped Editing.
+D1_L4=[82668]Project Closed.
+D2=19-07-2025
+D2_L=2
+D2_L1=[47061]Project Opened.
+D2_L2=[47065]Project Closed.
+
+[fileformats]
+forcecoff=0
+
+[Opened Files]
+1=CAU3.c
+t1=1
+Count=2
+2=C:\Users\MyPC\Documents\Zalo Received Files\UARTCAU3.c
+t2=1
+[Units]
+Count=1
+1=CAU3 (main)

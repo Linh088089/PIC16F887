@@ -1,0 +1,324 @@
+CCS PCM C Compiler, Version 5.119, 43599               29-Thg6-25 15:08
+
+               Filename:   D:\CCS\VXL\CODE UART\CODE 6\BAI6.lst
+
+               ROM used:   241 words (3%)
+                           Largest free fragment is 2048
+               RAM used:   10 (3%) at main() level
+                           15 (4%) worst case
+               Stack used: 0 locations
+               Stack size: 8
+
+*
+0000:  MOVLW  00
+0001:  MOVWF  0A
+0002:  GOTO   03D
+0003:  NOP
+.................... #INCLUDE<16F887.H>
+.................... //////////// Standard Header file for the PIC16F887 device ////////////////
+.................... ///////////////////////////////////////////////////////////////////////////
+.................... ////        (C) Copyright 1996, 2020 Custom Computer Services          ////
+.................... //// This source code may only be used by licensed users of the CCS C  ////
+.................... //// compiler.  This source code may only be distributed to other      ////
+.................... //// licensed users of the CCS C compiler.  No other use, reproduction ////
+.................... //// or distribution is permitted without written permission.          ////
+.................... //// Derivative programs created using this software in object code    ////
+.................... //// form are not restricted in any way.                               ////
+.................... ///////////////////////////////////////////////////////////////////////////
+.................... #device PIC16F887
+0004:  BCF    0A.0
+0005:  BCF    0A.1
+0006:  BCF    0A.2
+0007:  ADDWF  02,F
+0008:  RETLW  C0
+0009:  RETLW  F9
+000A:  RETLW  A4
+000B:  RETLW  B0
+000C:  RETLW  99
+000D:  RETLW  92
+000E:  RETLW  82
+000F:  RETLW  F8
+0010:  RETLW  80
+0011:  RETLW  90
+*
+0026:  MOVLW  10
+0027:  MOVWF  29
+0028:  CLRF   77
+0029:  CLRF   7A
+002A:  RRF    26,F
+002B:  RRF    25,F
+002C:  BTFSS  03.0
+002D:  GOTO   034
+002E:  MOVF   27,W
+002F:  ADDWF  77,F
+0030:  BTFSC  03.0
+0031:  INCF   7A,F
+0032:  MOVF   28,W
+0033:  ADDWF  7A,F
+0034:  RRF    7A,F
+0035:  RRF    77,F
+0036:  RRF    79,F
+0037:  RRF    78,F
+0038:  DECFSZ 29,F
+0039:  GOTO   02A
+003A:  BCF    0A.3
+003B:  BCF    0A.4
+003C:  GOTO   0C7 (RETURN)
+.................... 
+.................... #list
+.................... 
+.................... #FUSES INTRC
+.................... #USE DELAY(CLOCK=8M)
+*
+0012:  MOVLW  23
+0013:  MOVWF  04
+0014:  BCF    03.7
+0015:  MOVF   00,W
+0016:  BTFSC  03.2
+0017:  GOTO   025
+0018:  MOVLW  02
+0019:  MOVWF  78
+001A:  CLRF   77
+001B:  DECFSZ 77,F
+001C:  GOTO   01B
+001D:  DECFSZ 78,F
+001E:  GOTO   01A
+001F:  MOVLW  97
+0020:  MOVWF  77
+0021:  DECFSZ 77,F
+0022:  GOTO   021
+0023:  DECFSZ 00,F
+0024:  GOTO   018
+0025:  RETURN
+.................... #USE RS232(BAUD=9600,BITS=8,PARITY=N,XMIT=PIN_C6,RCV=PIN_C7)
+.................... #DEFINE LED PIN_C1
+.................... #DEFINE ADJ PIN_E0
+.................... CONST UNSIGNED CHAR MA7DOAN[10]={0XC0,0XF9,0XA4,0XB0,0X99,0X92,0X82,0XF8,0X80,0X90};
+.................... UNSIGNED INT8 LEVEL=5;
+.................... UNSIGNED INT8 DATA;
+.................... VOID MAIN()
+*
+003D:  MOVF   03,W
+003E:  ANDLW  1F
+003F:  MOVWF  03
+0040:  MOVLW  71
+0041:  BSF    03.5
+0042:  MOVWF  0F
+0043:  CLRF   10
+0044:  MOVF   0F,W
+0045:  BSF    03.6
+0046:  BCF    07.3
+0047:  MOVLW  0C
+0048:  BCF    03.6
+0049:  MOVWF  19
+004A:  MOVLW  A2
+004B:  MOVWF  18
+004C:  MOVLW  90
+004D:  BCF    03.5
+004E:  MOVWF  18
+004F:  MOVLW  05
+0050:  MOVWF  20
+0051:  MOVLW  FF
+0052:  MOVWF  22
+0053:  BSF    03.5
+0054:  BSF    03.6
+0055:  MOVF   09,W
+0056:  ANDLW  C0
+0057:  MOVWF  09
+0058:  BCF    03.6
+0059:  BCF    1F.4
+005A:  BCF    1F.5
+005B:  MOVLW  00
+005C:  BSF    03.6
+005D:  MOVWF  08
+005E:  BCF    03.5
+005F:  CLRF   07
+0060:  CLRF   08
+0061:  CLRF   09
+0062:  BCF    03.7
+.................... {
+.................... SET_TRIS_C(0X80);
+0063:  MOVLW  80
+0064:  BSF    03.5
+0065:  BCF    03.6
+0066:  MOVWF  07
+0067:  BCF    03.5
+0068:  MOVWF  22
+.................... SET_TRIS_E(0XFF);
+0069:  BSF    03.5
+006A:  BSF    09.0
+006B:  BSF    09.1
+006C:  BSF    09.2
+006D:  BSF    09.3
+.................... SET_TRIS_D(0);
+006E:  MOVLW  00
+006F:  MOVWF  08
+.................... SETUP_TIMER_2(T2_DIV_BY_16,249,1);
+0070:  MOVWF  78
+0071:  IORLW  06
+0072:  BCF    03.5
+0073:  MOVWF  12
+0074:  MOVLW  F9
+0075:  BSF    03.5
+0076:  MOVWF  12
+.................... SET_TIMER2(0);
+0077:  BCF    03.5
+0078:  CLRF   11
+.................... SETUP_CCP2(CCP_OFF);
+0079:  MOVLW  F0
+007A:  ANDWF  1D,F
+.................... OUTPUT_LOW(PIN_C1);
+007B:  BCF    22.1
+007C:  MOVF   22,W
+007D:  BSF    03.5
+007E:  MOVWF  07
+007F:  BCF    03.5
+0080:  BCF    07.1
+.................... OUTPUT_D(MA7DOAN[5]);
+0081:  BSF    03.5
+0082:  CLRF   08
+0083:  MOVLW  92
+0084:  BCF    03.5
+0085:  MOVWF  08
+.................... WHILE(TRUE)
+.................... {
+.................... IF(KBHIT()==1)
+0086:  MOVLW  00
+0087:  BTFSC  0C.5
+0088:  MOVLW  01
+0089:  SUBLW  01
+008A:  BTFSS  03.2
+008B:  GOTO   09B
+.................... {
+.................... DATA=GETC();
+008C:  BTFSS  0C.5
+008D:  GOTO   08C
+008E:  MOVF   1A,W
+008F:  MOVWF  21
+.................... IF(DATA>=0X31 && DATA<=0X39)
+0090:  MOVF   21,W
+0091:  SUBLW  30
+0092:  BTFSC  03.0
+0093:  GOTO   09B
+0094:  MOVF   21,W
+0095:  SUBLW  39
+0096:  BTFSS  03.0
+0097:  GOTO   09B
+.................... {
+.................... LEVEL=DATA-0X30;
+0098:  MOVLW  30
+0099:  SUBWF  21,W
+009A:  MOVWF  20
+.................... }
+.................... }
+.................... IF(!INPUT(ADJ))
+009B:  BSF    03.5
+009C:  BSF    09.0
+009D:  BCF    03.5
+009E:  BTFSC  09.0
+009F:  GOTO   0B0
+.................... {
+.................... DELAY_MS(50);
+00A0:  MOVLW  32
+00A1:  MOVWF  23
+00A2:  CALL   012
+.................... LEVEL++;
+00A3:  INCF   20,F
+.................... IF(LEVEL>9) LEVEL=0;
+00A4:  MOVF   20,W
+00A5:  SUBLW  09
+00A6:  BTFSS  03.0
+00A7:  CLRF   20
+.................... WHILE(!INPUT(ADJ));
+00A8:  BSF    03.5
+00A9:  BSF    09.0
+00AA:  BCF    03.5
+00AB:  BTFSS  09.0
+00AC:  GOTO   0A8
+.................... DELAY_MS(50);
+00AD:  MOVLW  32
+00AE:  MOVWF  23
+00AF:  CALL   012
+.................... }
+.................... IF(DATA=='R')
+00B0:  MOVF   21,W
+00B1:  SUBLW  52
+00B2:  BTFSS  03.2
+00B3:  GOTO   0DB
+.................... {
+.................... SETUP_CCP2(CCP_PWM);
+00B4:  BCF    22.1
+00B5:  MOVF   22,W
+00B6:  BSF    03.5
+00B7:  MOVWF  07
+00B8:  BCF    03.5
+00B9:  BCF    07.1
+00BA:  MOVLW  0C
+00BB:  MOVWF  1D
+.................... SET_PWM2_DUTY((UNSIGNED INT16) LEVEL*100);
+00BC:  CLRF   24
+00BD:  MOVF   20,W
+00BE:  MOVWF  23
+00BF:  MOVF   24,W
+00C0:  MOVWF  26
+00C1:  MOVF   20,W
+00C2:  MOVWF  25
+00C3:  CLRF   28
+00C4:  MOVLW  64
+00C5:  MOVWF  27
+00C6:  GOTO   026
+00C7:  MOVF   79,W
+00C8:  MOVWF  24
+00C9:  MOVF   78,W
+00CA:  MOVWF  23
+00CB:  RRF    24,F
+00CC:  RRF    23,F
+00CD:  RRF    24,F
+00CE:  RRF    23,F
+00CF:  RRF    24,F
+00D0:  MOVF   23,W
+00D1:  MOVWF  1B
+00D2:  RRF    24,F
+00D3:  RRF    24,W
+00D4:  ANDLW  30
+00D5:  MOVWF  77
+00D6:  MOVF   1D,W
+00D7:  ANDLW  CF
+00D8:  IORWF  77,W
+00D9:  MOVWF  1D
+.................... }
+00DA:  GOTO   0E7
+.................... ELSE IF(DATA=='S')
+00DB:  MOVF   21,W
+00DC:  SUBLW  53
+00DD:  BTFSS  03.2
+00DE:  GOTO   0E7
+.................... {
+.................... SETUP_CCP2(CCP_OFF);
+00DF:  MOVLW  F0
+00E0:  ANDWF  1D,F
+.................... OUTPUT_LOW(PIN_C1);
+00E1:  BCF    22.1
+00E2:  MOVF   22,W
+00E3:  BSF    03.5
+00E4:  MOVWF  07
+00E5:  BCF    03.5
+00E6:  BCF    07.1
+.................... }
+.................... OUTPUT_D(MA7DOAN[LEVEL]);
+00E7:  MOVF   20,W
+00E8:  CALL   004
+00E9:  MOVWF  23
+00EA:  BSF    03.5
+00EB:  CLRF   08
+00EC:  BCF    03.5
+00ED:  MOVF   23,W
+00EE:  MOVWF  08
+00EF:  GOTO   086
+.................... }
+.................... }
+00F0:  SLEEP
+
+Configuration Fuses:
+   Word  1: 2FE5   INTRC NOWDT PUT MCLR NOPROTECT NOCPD BROWNOUT IESO FCMEN NOLVP NODEBUG
+   Word  2: 3FFF   BORV40 NOWRT

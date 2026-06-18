@@ -1,0 +1,29 @@
+[PROJECT]
+Target=GIOPHUTGIAY.hex
+Processor_Text=PIC16F887
+CCSVersion=5.115
+Compiler=PCM
+[Target Data]
+FileList=GIOPHUTGIAY.c
+[GIOPHUTGIAY.c]
+Type=4
+[mru-list]
+1=GIOPHUTGIAY.c
+
+[defines]
+buildcount=3
+
+[Opened Files]
+1=GIOPHUTGIAY.c
+t1=21
+Count=1
+[Units]
+Count=1
+1=GIOPHUTGIAY (main)
+
+[ProjectLog]
+Days=1
+D1=20-04-2025
+D1_L=2
+D1_L1=[44957]Stopped Editing.
+D1_L2=[46010]Project Closed.

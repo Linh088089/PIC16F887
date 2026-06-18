@@ -1,0 +1,33 @@
+[PROJECT]
+Target=LCD DU DOAN.hex
+Processor_Text=PIC16F887
+CCSVersion=5.115
+Compiler=PCM
+[Target Data]
+FileList=LCD DU DOAN.c
+[LCD DU DOAN.c]
+Type=4
+[mru-list]
+1=LCD DU DOAN.c
+
+[defines]
+buildcount=6
+
+[Opened Files]
+1=LCD DU DOAN.c
+t1=13
+2=..\..\..\Program\PICC\Drivers\LCD.C
+t2=41
+Count=2
+
+[ProjectLog]
+Days=1
+D1=20-04-2025
+D1_L=4
+D1_L1=[18316]Stopped Editing.
+D1_L2=[18404]Started Editing.
+D1_L3=[18977]Stopped Editing.
+D1_L4=[32089]Project Closed.
+[Units]
+Count=1
+1=LCD DU DOAN (main)

@@ -1,0 +1,55 @@
+[PROJECT]
+Target=CAP XUNG STOP RUN ADJ.hex
+Processor_Text=PIC16F887
+CCSVersion=5.115
+Compiler=PCM
+[Target Data]
+FileList=CAP XUNG STOP RUN ADJ.c
+[CAP XUNG STOP RUN ADJ.c]
+Type=4
+[mru-list]
+1=CAP XUNG STOP RUN ADJ.c
+
+[defines]
+buildcount=9
+
+[Opened Files]
+1=CAP XUNG STOP RUN ADJ.c
+t1=39
+Count=1
+
+[ProjectLog]
+Days=3
+D1=20-04-2025
+D1_L=6
+D1_L1=[60328]Started Editing.
+D1_L2=[61019]Stopped Editing.
+TotalEdit=19
+TotalDebug=0
+D1_E=12
+D1_D=0
+D1_L3=[61019]Project Closed.
+D1_L4=[67242]Project Opened.
+D1_L5=[70479]Started Editing.
+D1_L6=[71063]Stopped Editing.
+D2=21-04-2025
+D2_E=7
+D2_D=0
+D2_L=5
+D2_L1=[2053]Project Closed.
+D2_L2=[28607]Project Opened.
+D2_L3=[28922]Started Editing.
+D2_L4=[29299]Stopped Editing.
+D2_L5=[31733]Project Closed.
+D3=22-05-2025
+D3_L=4
+D3_L1=[70000]Project Opened.
+D3_L2=[70001]Project Closed.
+D3_L3=[70002]Project Opened.
+D3_L4=[70010]Project Closed.
+
+[fileformats]
+forcecoff=0
+[Units]
+Count=1
+1=CAP XUNG STOP RUN ADJ (main)

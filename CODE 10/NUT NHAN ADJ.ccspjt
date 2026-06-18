@@ -1,0 +1,28 @@
+[PROJECT]
+Target=NUT NHAN ADJ.hex
+Processor_Text=PIC16F887
+CCSVersion=5.115
+Compiler=PCM
+[Target Data]
+FileList=NUT NHAN ADJ.c
+[NUT NHAN ADJ.c]
+Type=4
+[mru-list]
+1=NUT NHAN ADJ.c
+
+[defines]
+buildcount=3
+
+[Opened Files]
+1=NUT NHAN ADJ.c
+t1=23
+Count=1
+[Units]
+Count=1
+1=NUT NHAN ADJ (main)
+
+[ProjectLog]
+Days=1
+D1=19-04-2025
+D1_L=1
+D1_L1=[79204]Project Closed.

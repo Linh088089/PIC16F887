@@ -1,0 +1,87 @@
+
+ROM used:   1678/8192 (20%)
+            1678/8192 (20%) including unused fragments
+
+            1.2 Average locations per line
+            7.8 Average locations per statement
+
+RAM used:   12/368 (3%) at main() level
+            26/368 (7%) worst case
+
+Stack used: 5 worst case (5 in main + 0 for interrupts)
+Stack size: 8
+
+Lines Stmts  %   Files
+----- ----- ---  -----
+  148   114  53  CAU3.c
+  814     0   0  ..\..\..\..\Program Files\PICC\Devices\16F887.H
+  456   100  47  ..\..\..\..\Program Files\PICC\Drivers\LCD.C
+----- -----
+ 1418   214 Total
+
+Page ROM  %  RAM    Vol Diff  Functions:
+---- --- --- ---    --- ----  ----------
+0     20   1    1             @delay_ms1
+ Inline         3    760  4.5  lcd_read_byte
+0     49   3    2    262  3.7  lcd_read_nibble
+0     46   3    1    399  2.4  lcd_send_nibble
+0     94   6    3    415  3.7  lcd_send_byte
+0     70   4    6    852  6.2  lcd_init
+0     18   1    4    208  6.3  lcd_gotoxy
+0     44   3    1    354  4.7  lcd_putc
+0    700  42    2   4086  7.9  MAIN
+0      9   1    0             @const749
+0     86   5    4             @PSTRINGC7_734
+0      9   1    0             @const754
+0      9   1    0             @const755
+0      9   1    0             @const756
+0      9   1    0             @const757
+0      9   1    0             @const758
+0      9   1    0             @const759
+0      9   1    0             @const760
+0     29   2    2             @ITOF
+0    202  12   14             @DIVFF
+0     31   2    4             @SFTOI
+0      5   0    0             @const768
+0     87   5    5             @PSTRINGCN7_734
+0     21   1    3             @DIV88
+0     53   3    2             @PRINTF_U_734
+0      4   0    0             @const777
+0      2   0    0             @const778
+0      5   0    0             @const779
+0      4   0    0             @const780
+0      2   0    0             @const781
+0      5   0    0             @const782
+0      5   0    0             @const783
+0      4   0    0             @const784
+0      2   0    0             @const785
+0      4   0    0             @const786
+0      2   0    0             @const787
+0      2   0    0             @const788
+0      2   0    0             @const789
+0      2   0    0             @const790
+0      2   0    0             @const791
+ Inline         0             @cinit1
+
+Program metrics:
+    Functions               8
+    Statements              214
+    Comments                240
+    Volume (V)              10053
+    Difficulty (D)          36.2
+    Effort to implement (E) 363468
+    Time to implement (T)   5 hours, 37 minutes
+    Est Delivered Bugs (B)  2
+    Cyclomatic Complexity   22
+    Maintainability (MI)    120
+
+ Segment     Used  Free
+-----------  ----  ----
+00000-00003     4  0  
+00004-007FF  1674  370  
+00800-00FFF     0  2048  
+01000-017FF     0  2048  
+01800-01FFF     0  2048  
+
+
+

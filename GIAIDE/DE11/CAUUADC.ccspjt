@@ -1,0 +1,38 @@
+[PROJECT]
+Target=CAUUADC.hex
+Processor_Text=PIC16F887
+CCSVersion=5.119
+Compiler=PCM
+[Target Data]
+FileList=CAUUADC.c
+[CAUUADC.c]
+Type=4
+[mru-list]
+1=CAUUADC.c
+
+[defines]
+buildcount=10
+
+[Opened Files]
+1=CAUUADC.c
+t1=9
+Count=1
+[Units]
+Count=1
+1=CAUUADC (main)
+
+[ProjectLog]
+Days=1
+D1=17-06-2025
+D1_L=4
+D1_L1=[78912]Stopped Editing.
+TotalEdit=26
+TotalDebug=0
+D1_E=26
+D1_D=0
+D1_L2=[78912]Project Closed.
+D1_L3=[78957]Project Opened.
+D1_L4=[78966]Project Closed.
+
+[fileformats]
+forcecoff=0

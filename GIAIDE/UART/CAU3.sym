@@ -1,0 +1,66 @@
+004-005 @READ_PROGRAM_MEMORY8.P1
+004-005 @WRITE_PROGRAM_MEMORY8.P2
+015     CCP_1
+015     CCP_1_LOW
+016     CCP_1_HIGH
+01B     CCP_2_LOW
+01B     CCP_2
+01C     CCP_2_HIGH
+020     data
+021     T
+022     x
+023     @TRIS_C
+024     @delay_ms1.P1
+024     MAIN.@SCRATCH1
+077     @SCRATCH
+078     @SCRATCH
+078     _RETURN_
+079     @SCRATCH
+07A     @SCRATCH
+107.6   C1OUT
+108.6   C2OUT
+10D-10E @WRITE_PROGRAM_MEMORY8.P1
+10D-10E @READ_PROGRAM_MEMORY8.P2
+
+ROM Allocation:
+000004  MA7DOAN.call
+000008  MA7DOAN.data
+000012  @delay_ms1
+000026  MAIN
+000026  @cinit1
+000047  @cinit2
+
+Project Directory:
+    D:\CCS\VXL\GIAIDE\UART\
+
+Project Files:
+    CAU3.c                                                  [22-Thg7-25 21:56  CRC=7A6ED234]
+    ..\..\..\..\Program Files\PICC\Devices\16F887.H         [14-Thg3-25 11:04  CRC=62A720E7]
+
+Source signature=3FBD1402
+Program memory checksum=0000
+Hex file CRC=B3F8
+
+Units:
+    D:\CCS\VXL\GIAIDE\UART\CAU3 (main)
+
+Compiler Settings:
+    Processor:      PIC16F887
+    Pointer Size:   16
+    ADC Range:      0-255
+    Opt Level:      9
+    Short,Int,Long: UNSIGNED: 1,8,16
+    Float,Double:   32,32
+    Compile Mode:   CCS5
+
+Output Files:
+    XREF file:   CAU3.xsym
+    Errors:      CAU3.err
+    Ext Symbols: CAU3.esym
+    INHX8:       CAU3.hex
+    Symbols:     CAU3.sym
+    List:        CAU3.lst
+    Debug/COFF:  CAU3.cof
+    Project:     CAU3.ccspjt
+    Call Tree:   CAU3.tre
+    Statistics:  CAU3.STA

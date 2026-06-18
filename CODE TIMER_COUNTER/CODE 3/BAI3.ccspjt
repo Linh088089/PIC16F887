@@ -1,0 +1,42 @@
+[PROJECT]
+Target=BAI3.hex
+Processor_Text=PIC16F887
+CCSVersion=5.115
+Compiler=PCM
+[Target Data]
+FileList=BAI3.c
+[BAI3.c]
+Type=4
+[mru-list]
+1=BAI3.c
+[Units]
+Count=1
+1=BAI3 (main)
+
+[defines]
+buildcount=1
+
+[ProjectLog]
+Days=2
+D1=06-06-2025
+D1_L=4
+D1_L1=[61155]Project Closed.
+D1_L2=[67804]Project Opened.
+D1_L3=[69725]Started Editing.
+D1_L4=[70043]Project Closed.
+D2=07-06-2025
+D2_L=2
+D2_L1=[32044]Project Opened.
+D2_L2=[32048]Project Closed.
+
+[fileformats]
+forcecoff=0
+
+[Opened Files]
+1=BAI3.c
+t1=1
+2=..\..\CODE LED 7 DOAN\CODE 1\BAI1.c
+t2=1
+3=..\CODE 4\BAI4.c
+t3=1
+Count=3

@@ -1,0 +1,169 @@
+CCS PCM C Compiler, Version 5.115, 43599               27-Thg3-25 20:58
+
+               Filename:   D:\Codevxl\BUOI 2\Buoi2.lst
+
+               ROM used:   109 words (1%)
+                           Largest free fragment is 2048
+               RAM used:   7 (2%) at main() level
+                           8 (2%) worst case
+               Stack used: 0 locations
+               Stack size: 8
+
+*
+0000:  MOVLW  00
+0001:  MOVWF  0A
+0002:  GOTO   018
+0003:  NOP
+.................... #INCLUDE<16F887.H>
+.................... //////////// Standard Header file for the PIC16F887 device ////////////////
+.................... ///////////////////////////////////////////////////////////////////////////
+.................... ////        (C) Copyright 1996, 2020 Custom Computer Services          ////
+.................... //// This source code may only be used by licensed users of the CCS C  ////
+.................... //// compiler.  This source code may only be distributed to other      ////
+.................... //// licensed users of the CCS C compiler.  No other use, reproduction ////
+.................... //// or distribution is permitted without written permission.          ////
+.................... //// Derivative programs created using this software in object code    ////
+.................... //// form are not restricted in any way.                               ////
+.................... ///////////////////////////////////////////////////////////////////////////
+.................... #device PIC16F887
+.................... 
+.................... #list
+.................... 
+.................... // #FUSES HS,PUT KHAI BAO XUNG NGOAI(THACH ANH)
+.................... // USES DELAY(CLOCK=20M)
+.................... #FUSES INTRC //KHAI BAO XUNG NOI
+.................... #USE DELAY(CLOCK=8M)
+0004:  MOVLW  22
+0005:  MOVWF  04
+0006:  BCF    03.7
+0007:  MOVF   00,W
+0008:  BTFSC  03.2
+0009:  GOTO   017
+000A:  MOVLW  02
+000B:  MOVWF  78
+000C:  CLRF   77
+000D:  DECFSZ 77,F
+000E:  GOTO   00D
+000F:  DECFSZ 78,F
+0010:  GOTO   00C
+0011:  MOVLW  97
+0012:  MOVWF  77
+0013:  DECFSZ 77,F
+0014:  GOTO   013
+0015:  DECFSZ 00,F
+0016:  GOTO   00A
+0017:  RETURN
+.................... UNSIGNED INT8 I=0;
+.................... VOID MAIN()
+0018:  MOVF   03,W
+0019:  ANDLW  1F
+001A:  MOVWF  03
+001B:  MOVLW  71
+001C:  BSF    03.5
+001D:  MOVWF  0F
+001E:  CLRF   10
+001F:  MOVF   0F,W
+0020:  BCF    03.5
+0021:  CLRF   20
+0022:  BSF    03.5
+0023:  BSF    03.6
+0024:  MOVF   09,W
+0025:  ANDLW  C0
+0026:  MOVWF  09
+0027:  BCF    03.6
+0028:  BCF    1F.4
+0029:  BCF    1F.5
+002A:  MOVLW  00
+002B:  BSF    03.6
+002C:  MOVWF  08
+002D:  BCF    03.5
+002E:  CLRF   07
+002F:  CLRF   08
+0030:  CLRF   09
+0031:  BCF    03.7
+.................... {
+.................... SET_TRIS_D(0X00);
+0032:  MOVLW  00
+0033:  BSF    03.5
+0034:  BCF    03.6
+0035:  MOVWF  08
+.................... //OUTPUT_D(0X00);// KHI VUA CAP DIEN LED TAT HET
+.................... OUTPUT_D(0XFF);
+0036:  CLRF   08
+0037:  MOVLW  FF
+0038:  BCF    03.5
+0039:  MOVWF  08
+.................... DELAY_MS(500);
+003A:  MOVLW  02
+003B:  MOVWF  21
+003C:  MOVLW  FA
+003D:  MOVWF  22
+003E:  CALL   004
+003F:  DECFSZ 21,F
+0040:  GOTO   03C
+.................... WHILE(TRUE)
+.................... {
+....................  FOR(I=0;I<3;I++)
+0041:  CLRF   20
+0042:  MOVF   20,W
+0043:  SUBLW  02
+0044:  BTFSS  03.0
+0045:  GOTO   05F
+....................  {
+....................  // LED CHOP TAT
+....................    OUTPUT_D(0XFF);
+0046:  BSF    03.5
+0047:  CLRF   08
+0048:  MOVLW  FF
+0049:  BCF    03.5
+004A:  MOVWF  08
+....................    DELAY_MS(500);
+004B:  MOVLW  02
+004C:  MOVWF  21
+004D:  MOVLW  FA
+004E:  MOVWF  22
+004F:  CALL   004
+0050:  DECFSZ 21,F
+0051:  GOTO   04D
+....................    OUTPUT_D(0X00);
+0052:  BSF    03.5
+0053:  CLRF   08
+0054:  BCF    03.5
+0055:  CLRF   08
+....................    DELAY_MS(500);
+0056:  MOVLW  02
+0057:  MOVWF  21
+0058:  MOVLW  FA
+0059:  MOVWF  22
+005A:  CALL   004
+005B:  DECFSZ 21,F
+005C:  GOTO   058
+005D:  INCF   20,F
+005E:  GOTO   042
+....................    //NEU DUNG 1 LED DUNG LENH OUTPUT_TOGGLE(PIN_XY)
+....................  }
+....................   // LED 2 DAU SANG
+....................   OUTPUT_D(0X81);
+005F:  BSF    03.5
+0060:  CLRF   08
+0061:  MOVLW  81
+0062:  BCF    03.5
+0063:  MOVWF  08
+....................   DELAY_MS(500);
+0064:  MOVLW  02
+0065:  MOVWF  21
+0066:  MOVLW  FA
+0067:  MOVWF  22
+0068:  CALL   004
+0069:  DECFSZ 21,F
+006A:  GOTO   066
+006B:  GOTO   041
+.................... }
+.................... }
+.................... 
+006C:  SLEEP
+.................... 
+
+Configuration Fuses:
+   Word  1: 2FE5   INTRC NOWDT PUT MCLR NOPROTECT NOCPD BROWNOUT IESO FCMEN NOLVP NODEBUG
+   Word  2: 3FFF   BORV40 NOWRT

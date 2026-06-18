@@ -1,0 +1,73 @@
+#INCLUDE<16F887.H>
+#FUSES HS,PUT
+#USE DELAY(CLOCK=16M)
+#DEFINE LEVEL PIN_B0
+UNSIGNED INT8 L=0;
+UNSIGNED INT8 DUTY=0;
+#define LCD_ENABLE_PIN  PIN_E0                                   
+#define LCD_RS_PIN      PIN_E1                                   
+#define LCD_RW_PIN      PIN_E2                                   
+#define LCD_DATA4       PIN_D4                                
+#define LCD_DATA5       PIN_D5                                 
+#define LCD_DATA6       PIN_D6   
+#define LCD_DATA7       PIN_D7 
+#INCLUDE<LCD.C>
+VOID MAIN()
+{
+SET_TRIS_D(0);
+SET_TRIS_E(0);
+SET_TRIS_B(0XFF);
+LCD_INIT();
+SETUP_TIMER_2(T2_DIV_BY_16,199,1);
+SET_TIMER2(0);
+SETUP_CCP1(CCP_OFF);
+OUTPUT_LOW(PIN_C2);
+WHILE(TRUE)
+{
+IF(!INPUT(LEVEL))
+{
+DELAY_MS(50);
+L++;
+IF(L>4) LEVEL=0;
+WHILE(!INPUT(LEVEL));
+DELAY_MS(50);
+}
+ELSE; 
+IF(L==0)
+{
+DUTY=0;
+SETUP_CCP1(CCP_PWM);
+SET_PWM1_DUTY((INT16) 0);
+}
+ELSE IF(L==1)
+{
+DUTY=40;
+SETUP_CCP1(CCP_PWM);
+SET_PWM1_DUTY((INT16) 320);
+}
+ELSE IF(L==2)
+{
+DUTY=50;
+SETUP_CCP1(CCP_PWM);
+SET_PWM1_DUTY((INT16) 400);
+}
+ELSE IF(L==3)
+{
+DUTY=60;
+SETUP_CCP1(CCP_PWM);
+SET_PWM1_DUTY((INT16) 480);
+}
+ELSE IF(L==4)
+{
+DUTY=70;
+SETUP_CCP1(CCP_PWM);
+SET_PWM1_DUTY((INT16) 500);
+}
+LCD_GOTOXY(1,1);
+PRINTF(LCD_PUTC,"LEVEL=%01U",L);
+LCD_GOTOXY(1,2);
+PRINTF(LCD_PUTC,"DUTY=%02U",DUTY);
+LCD_PUTC("%");
+}
+}
+

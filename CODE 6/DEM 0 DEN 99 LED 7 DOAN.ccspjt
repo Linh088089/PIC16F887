@@ -1,0 +1,24 @@
+[PROJECT]
+Target=DEM 0 DEN 99 LED 7 DOAN.hex
+Processor_Text=PIC16F887
+CCSVersion=5.115
+Compiler=PCM
+[Target Data]
+FileList=DEM 0 DEN 99 LED 7 DOAN.c
+[DEM 0 DEN 99 LED 7 DOAN.c]
+Type=4
+[mru-list]
+1=DEM 0 DEN 99 LED 7 DOAN.c
+[Units]
+Count=1
+1=DEM 0 DEN 99 LED 7 DOAN (main)
+
+[defines]
+buildcount=1
+
+[ProjectLog]
+Days=1
+D1=18-04-2025
+D1_L=2
+D1_L1=[82880]Stopped Editing.
+D1_L2=[84238]Project Closed.

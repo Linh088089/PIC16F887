@@ -1,0 +1,71 @@
+/* ================== KHAI BÁO PH?N C?NG ================== */
+#INCLUDE <16F887.H>
+#FUSES   HS,PUT
+#USE     DELAY(CLOCK=20M)
+#USE     RS232(BAUD=9600,BITS=8,STOP=1,PARITY=N, XMIT=PIN_C6, RCV=PIN_C7)
+
+/* ---- LCD 4-bit: RS=E1, EN=E0, D4..D7 = D4..D7 ---- */
+#define LCD_ENABLE_PIN PIN_E0
+#define LCD_RS_PIN     PIN_E1
+#define LCD_RW_PIN     PIN_E2    // n?u RW n?i GND có th? b? define này
+#define LCD_DATA4      PIN_D4
+#define LCD_DATA5      PIN_D5
+#define LCD_DATA6      PIN_D6
+#define LCD_DATA7      PIN_D7
+#INCLUDE <LCD.C>
+/* ======================================================== */
+
+/* --------- BI?N TOÀN C?C --------- */
+UNSIGNED INT8  DATA;          // byte UART v?a v?
+UNSIGNED INT16 ND      = 0;   // nhi?t d? dã ch?t
+UNSIGNED INT16 ND_TMP  = 0;   // dang ghép
+/* --------------------------------- */
+
+VOID MAIN()
+{
+   /* 1. C?U HÌNH TRIS (c?ng vào/ra) */
+   SET_TRIS_C(0x80);          // RC7 (RX) input, RC6 (TX) output
+   SET_TRIS_D(0x00);          // D4-D7 output
+   SET_TRIS_E(0x00);          // RS, EN, RW output
+
+   /* 2. KH?I T?O LCD */
+   LCD_INIT();
+   LCD_PUTC("\fCHO DU LIEU...");
+
+   /* 3. VÒNG L?P CHÍNH */
+   WHILE(TRUE)
+   {
+      /* --- NH?N & GHÉP KÝ T? UART --- */
+      IF (KBHIT())                  // có byte t?i?
+      {
+         DATA = GETC();             // d?c 1 byte
+
+         /* 3.1  N?u là ký t? s? '0'–'9' (0x30–0x39)  */
+         IF ((DATA >= 0x30) && (DATA <= 0x39))
+         {
+            ND_TMP = ND_TMP * 10 + (DATA - 0x30);  // ghép s?
+         }
+         /* 3.2  N?u là ký t? xu?ng dòng '\n' (0x0A)  */
+         ELSE IF (DATA == 0x0A)     // VÐK1 g?i printf(..."\n")
+         {
+            ND     = ND_TMP;        // ch?t s?
+            ND_TMP = 0;             // reset b? d?m
+         }
+         /* 3.3  Byte khác  ? b? chu?i (reset)        */
+         ELSE
+         {
+            ND_TMP = 0;
+         }
+      }
+
+      /* --- HI?N TH? LÊN LCD (dòng 1) --- */
+      LCD_GOTOXY(1,1);
+      LCD_PUTC("ND: ");             // ch? c? d?nh
+      PRINTF(LCD_PUTC, "%03LU", ND); // luôn 3 ch? s? (000-999)
+      LCD_PUTC(223); LCD_PUTC('C');  // ký t? °C
+
+      /* 4.  (Tùy thích) CH?P LED DEBUG ? B0 khi nh?n byte */
+      // OUTPUT_TOGGLE(PIN_B0);
+   }
+}
+

@@ -1,0 +1,31 @@
+[PROJECT]
+Target=CAU5.hex
+Processor_Text=PIC16F887
+CCSVersion=5.119
+Compiler=PCM
+[Target Data]
+FileList=CAU5.c
+[CAU5.c]
+Type=4
+[mru-list]
+1=CAU5.c
+[Units]
+Count=1
+1=CAU5 (main)
+
+[defines]
+buildcount=1
+
+[fileformats]
+forcecoff=0
+
+[Opened Files]
+1=CAU5.c
+t1=1
+Count=1
+
+[ProjectLog]
+Days=1
+D1=23-07-2025
+D1_L=1
+D1_L1=[30754]Project Closed.

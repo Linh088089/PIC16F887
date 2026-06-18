@@ -1,0 +1,45 @@
+[PROJECT]
+Target=CODE4.hex
+Processor_Text=PIC16F887
+CCSVersion=5.119
+Compiler=PCM
+[Target Data]
+FileList=CODE4.c
+[CODE4.c]
+Type=4
+[mru-list]
+1=CODE4.c
+
+[defines]
+buildcount=7
+
+[ProjectLog]
+Days=2
+D1=03-07-2025
+D1_L=6
+D1_L1=[72641]Started Editing.
+D1_L2=[73210]Stopped Editing.
+D1_L3=[75691]Project Closed.
+D1_L4=[78507]Project Opened.
+D1_L5=[78553]Started Editing.
+D1_L6=[79675]Project Closed.
+D2=20-07-2025
+D2_L=3
+D2_L1=[70602]Project Opened.
+D2_L2=[71230]Started Editing.
+D2_L3=[71471]Project Closed.
+
+[Opened Files]
+1=..\2LED\CAU1.c
+t1=1
+2=CODE3.c
+t2=1
+Count=3
+3=CODE4.c
+t3=1
+
+[fileformats]
+forcecoff=0
+[Units]
+Count=1
+1=CODE4 (main)

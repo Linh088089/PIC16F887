@@ -1,0 +1,41 @@
+#include <16F887.h>
+#fuses HS, PUT
+#use delay(clock=20M)
+#use rs232(baud=9600, xmit=PIN_C6, rcv=PIN_C7)
+
+unsigned int8 data = 0;
+unsigned int16 count = 0;
+
+void main() {
+    set_tris_c(0x80); // RC7 (RX) là input, còn l?i output
+    setup_timer_1(T1_DISABLED); // Ban d?u t?t Timer1
+    set_timer1(0);              // Reset giá tr? Timer1
+
+    while (TRUE) {
+        if (kbhit()) {
+            data = getc();
+
+            if (data == 'R') {
+                setup_timer_1(T1_EXTERNAL | T1_DIV_BY_1); // B?t d?u d?m
+            }
+        }
+            
+if (data == 'P') {
+                setup_timer_1(T1_DISABLED); // T?m d?ng d?m
+                DATA=0;
+            }
+            else if (data == 'S') {
+                setup_timer_1(T1_DISABLED); // D?ng
+                set_timer1(0);              // Reset giá tr?
+                count = 0;
+            }
+        if (data == 'R') {
+            count = get_timer1();
+            if (count > 250) count = 0;
+           DATA=0;
+        }
+          printf("SP=%03lu\r\n", count);
+            delay_ms(300);
+    }
+}
+

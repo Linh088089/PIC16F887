@@ -1,0 +1,31 @@
+[PROJECT]
+Target=CODE3.hex
+Processor_Text=PIC16F887
+CCSVersion=5.119
+Compiler=PCM
+[Target Data]
+FileList=CODE3.c
+[CODE3.c]
+Type=4
+[mru-list]
+1=CODE3.c
+[Units]
+Count=1
+1=CODE3 (main)
+
+[defines]
+buildcount=1
+
+[ProjectLog]
+Days=1
+D1=03-07-2025
+D1_L=2
+D1_L1=[72448]Started Editing.
+D1_L2=[72610]Project Closed.
+
+[Opened Files]
+1=CODE3.c
+t1=9
+2=CODE4.c
+t2=9
+Count=2

@@ -1,0 +1,19 @@
+
+#INCLUDE<16F887.H>
+#FUSES HS,PUT
+#USE DELAY(CLOCK=20M)
+#BIT TMR0IF=0X0B.2
+#DEFINE LED PIN_D0
+
+UNSIGNED INT8 COUNT=0;
+
+VOID MAIN()
+{
+    
+            OUTPUT_TOGGLE (LED) ;
+            DELAY_MS(1000);
+         
+      
+   
+}
+

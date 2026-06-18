@@ -1,0 +1,35 @@
+[PROJECT]
+Target=TEST.hex
+Processor_Text=PIC16F887
+CCSVersion=5.119
+Compiler=PCM
+[Target Data]
+FileList=TEST.c
+[TEST.c]
+Type=4
+[mru-list]
+1=TEST.c
+
+[defines]
+buildcount=2
+
+[Opened Files]
+1=..\..\GIAIDE\HKII(25-26)CLC\CAU2.c
+t1=1
+Count=1
+[Units]
+Count=1
+1=TEST (main)
+
+[ProjectLog]
+Days=1
+D1=03-07-2025
+D1_L=4
+D1_L1=[57033]Stopped Editing.
+D1_L2=[57208]Started Editing.
+D1_L3=[57225]Stopped Editing.
+TotalEdit=6
+TotalDebug=0
+D1_E=6
+D1_D=0
+D1_L4=[57225]Project Closed.

@@ -1,0 +1,31 @@
+[PROJECT]
+Target=CAU3.hex
+Processor_Text=PIC16F887
+CCSVersion=5.119
+Compiler=PCM
+[Target Data]
+FileList=CAU3.c
+[CAU3.c]
+Type=4
+[mru-list]
+1=CAU3.c
+
+[defines]
+buildcount=8
+
+[Opened Files]
+1=CAU3.c
+t1=25
+Count=1
+
+[ProjectLog]
+Days=1
+D1=20-07-2025
+D1_L=4
+D1_L1=[73411]Stopped Editing.
+D1_L2=[76204]Started Editing.
+D1_L3=[76549]Stopped Editing.
+D1_L4=[78024]Project Closed.
+[Units]
+Count=1
+1=CAU3 (main)

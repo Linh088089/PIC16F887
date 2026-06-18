@@ -1,0 +1,4 @@
+Compiling D:\CCS\VXL\GIAIDE\I(24-25)CLC\CAU1 on 22-Thg7-25 at 19:17
+--- Info 300 "D:\CCS\VXL\GIAIDE\I(24-25)CLC\CAU1.c" Line 39(33,34): More info:   *3* Access violation at address 00000000. Read of address 00000000
+      1 Errors,  0 Warnings.
+Build Failed.

@@ -1,0 +1,59 @@
+#INCLUDE<16F887.H>
+#DEVICE ADC=10
+#FUSES HS,PUT
+#USE DELAY(CLOCK=20M)
+UNSIGNED INT16 T;
+UNSIGNED INT16 BOX;
+UNSIGNED INT16 P;
+#define LCD_ENABLE_PIN  PIN_E0                                   
+#define LCD_RS_PIN      PIN_E1                                   
+#define LCD_RW_PIN      PIN_E2                                   
+#define LCD_DATA4       PIN_D4                                
+#define LCD_DATA5       PIN_D5                                 
+#define LCD_DATA6       PIN_D6   
+#define LCD_DATA7       PIN_D7 
+#INCLUDE<LCD.C>
+VOID MAIN()
+{
+SET_TRIS_A(0XFF);
+SET_TRIS_D(0);
+SET_TRIS_C(0XFF);
+SET_TRIS_E(0);
+LCD_INIT();
+
+SETUP_ADC(ADC_CLOCK_DIV_32);
+SETUP_ADC_PORTS(SAN1|VSS_VDD);
+
+SET_TIMER1(0);
+SETUP_TIMER_1(T1_EXTERNAL|T1_DIV_BY_1);
+WHILE(TRUE)
+{
+SET_ADC_CHANNEL(1);
+DELAY_US(20);
+T=read_adc()/2.046;
+
+IF(T<100)
+{
+SETUP_TIMER_1(T1_EXTERNAL|T1_DIV_BY_1);
+}
+ELSE
+{
+SETUP_TIMER_1(T1_DISABLED);
+}
+P=GET_TIMER1();
+BOX=P/50;
+
+LCD_GOTOXY(1,1);
+PRINTF(LCD_PUTC,"P=%02LU",P);
+
+LCD_GOTOXY(9,1);
+PRINTF(LCD_PUTC,"T=%03LU",T);
+LCD_PUTC(223);
+LCD_PUTC('C');
+
+LCD_GOTOXY(1,2);
+PRINTF(LCD_PUTC,"BOX=%05LU",BOX);
+
+delay_ms(500);
+}
+}

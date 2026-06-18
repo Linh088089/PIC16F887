@@ -1,0 +1,47 @@
+[PROJECT]
+Target=CAU1.hex
+Processor_Text=PIC16F887
+CCSVersion=5.115
+Compiler=PCM
+[Target Data]
+FileList=CAU1.c
+[CAU1.c]
+Type=4
+[mru-list]
+1=CAU1.c
+
+[defines]
+buildcount=5
+
+[ProjectLog]
+Days=1
+D1=12-06-2025
+D1_L=9
+D1_L1=[70152]Stopped Editing.
+TotalEdit=4
+TotalDebug=0
+D1_E=4
+D1_D=0
+D1_L2=[70306]Started Editing.
+D1_L3=[70830]Stopped Editing.
+D1_L4=[71407]Started Editing.
+D1_L5=[71685]Project Closed.
+D1_L6=[72667]Project Opened.
+D1_L7=[74370]Started Editing.
+D1_L8=[74374]Stopped Editing.
+D1_L9=[74375]Project Closed.
+
+[fileformats]
+forcecoff=0
+
+[Opened Files]
+1=CAU1.c
+t1=1
+Count=3
+2=CAU2.c
+t2=30
+3=..\..\CODE TIMER_COUNTER\CODE 2\BAI2.c
+t3=30
+[Units]
+Count=1
+1=CAU1 (main)

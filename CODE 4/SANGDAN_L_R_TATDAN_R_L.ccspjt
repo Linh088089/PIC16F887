@@ -1,0 +1,37 @@
+[PROJECT]
+Target=SANGDAN_L_R_TATDAN_R_L.hex
+Processor_Text=PIC16F887
+CCSVersion=5.115
+Compiler=PCM
+[Target Data]
+FileList=SANGDAN_L_R_TATDAN_R_L.c
+[SANGDAN_L_R_TATDAN_R_L.c]
+Type=4
+[mru-list]
+1=SANGDAN_L_R_TATDAN_R_L.c
+[Units]
+Count=1
+1=SANGDAN_L_R_TATDAN_R_L (main)
+
+[defines]
+buildcount=1
+
+[ProjectLog]
+Days=2
+D1=16-04-2025
+D1_L=2
+D1_L1=[69910]Stopped Editing.
+TotalEdit=13
+TotalDebug=0
+D1_E=13
+D1_D=0
+D1_L2=[70352]Project Closed.
+D2=18-04-2025
+D2_L=4
+D2_L1=[69807]Project Opened.
+D2_L2=[69813]Project Closed.
+D2_L3=[78533]Project Opened.
+D2_L4=[82206]Project Closed.
+
+[fileformats]
+forcecoff=0

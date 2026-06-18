@@ -1,0 +1,7 @@
+ÀÄL7D DUNG WHILE
+   ÀÄMAIN  0/81  Ram=1
+      ÃÄ@cinit1  (Inline)  Ram=0
+      ÃÄ@cinit2  (Inline)  Ram=0
+      ÃÄDELAY_MSX  0/47  Ram=2
+      ³  ÀÄ@delay_ms1  (Inline)  Ram=1
+      ÀÄ@const708  0/14  Ram=0

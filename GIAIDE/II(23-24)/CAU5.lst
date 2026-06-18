@@ -1,0 +1,391 @@
+CCS PCM C Compiler, Version 5.119, 43599               23-Thg7-25 10:10
+
+               Filename:   D:\CCS\VXL\GIAIDE\II(23-24)\CAU5.lst
+
+               ROM used:   316 words (4%)
+                           Largest free fragment is 2048
+               RAM used:   10 (3%) at main() level
+                           18 (5%) worst case
+               Stack used: 1 locations
+               Stack size: 8
+
+*
+0000:  MOVLW  00
+0001:  MOVWF  0A
+0002:  GOTO   073
+0003:  NOP
+.................... #INCLUDE<16F887.H>
+.................... //////////// Standard Header file for the PIC16F887 device ////////////////
+.................... ///////////////////////////////////////////////////////////////////////////
+.................... ////        (C) Copyright 1996, 2020 Custom Computer Services          ////
+.................... //// This source code may only be used by licensed users of the CCS C  ////
+.................... //// compiler.  This source code may only be distributed to other      ////
+.................... //// licensed users of the CCS C compiler.  No other use, reproduction ////
+.................... //// or distribution is permitted without written permission.          ////
+.................... //// Derivative programs created using this software in object code    ////
+.................... //// form are not restricted in any way.                               ////
+.................... ///////////////////////////////////////////////////////////////////////////
+.................... #device PIC16F887
+0004:  CLRF   2C
+0005:  MOVF   04,W
+0006:  MOVWF  2B
+0007:  BCF    2C.0
+0008:  BTFSC  03.7
+0009:  BSF    2C.0
+000A:  SWAPF  25,W
+000B:  IORLW  F0
+000C:  MOVWF  27
+000D:  ADDWF  27,F
+000E:  ADDLW  E2
+000F:  MOVWF  28
+0010:  ADDLW  32
+0011:  MOVWF  2A
+0012:  MOVF   25,W
+0013:  ANDLW  0F
+0014:  ADDWF  28,F
+0015:  ADDWF  28,F
+0016:  ADDWF  2A,F
+0017:  ADDLW  E9
+0018:  MOVWF  29
+0019:  ADDWF  29,F
+001A:  ADDWF  29,F
+001B:  SWAPF  24,W
+001C:  ANDLW  0F
+001D:  ADDWF  29,F
+001E:  ADDWF  2A,F
+001F:  RLF    29,F
+0020:  RLF    2A,F
+0021:  COMF   2A,F
+0022:  RLF    2A,F
+0023:  MOVF   24,W
+0024:  ANDLW  0F
+0025:  ADDWF  2A,F
+0026:  RLF    27,F
+0027:  MOVLW  07
+0028:  MOVWF  26
+0029:  MOVLW  0A
+002A:  ADDWF  2A,F
+002B:  DECF   29,F
+002C:  BTFSS  03.0
+002D:  GOTO   02A
+002E:  ADDWF  29,F
+002F:  DECF   28,F
+0030:  BTFSS  03.0
+0031:  GOTO   02E
+0032:  ADDWF  28,F
+0033:  DECF   27,F
+0034:  BTFSS  03.0
+0035:  GOTO   032
+0036:  ADDWF  27,F
+0037:  DECF   26,F
+0038:  BTFSS  03.0
+0039:  GOTO   036
+003A:  MOVLW  26
+003B:  MOVWF  04
+003C:  BCF    03.7
+003D:  MOVLW  07
+003E:  ANDWF  2B,W
+003F:  BCF    2B.6
+0040:  ADDWF  04,F
+0041:  MOVLW  2A
+0042:  SUBWF  04,W
+0043:  BTFSC  03.2
+0044:  BSF    2B.6
+0045:  MOVF   00,W
+0046:  MOVWF  77
+0047:  BTFSS  03.2
+0048:  GOTO   051
+0049:  BTFSC  2B.6
+004A:  GOTO   051
+004B:  BTFSC  2B.4
+004C:  GOTO   059
+004D:  BTFSC  2B.3
+004E:  GOTO   051
+004F:  MOVLW  20
+0050:  GOTO   054
+0051:  BSF    2B.3
+0052:  BCF    2B.4
+0053:  MOVLW  30
+0054:  ADDWF  77,F
+0055:  MOVF   77,W
+0056:  BTFSS  0C.4
+0057:  GOTO   056
+0058:  MOVWF  19
+0059:  INCF   04,F
+005A:  BTFSS  2B.6
+005B:  GOTO   041
+005C:  RETURN
+.................... 
+.................... #list
+.................... 
+.................... #FUSES HS,PUT
+.................... #USE DELAY(CLOCK=20M)
+005D:  MOVLW  25
+005E:  MOVWF  04
+005F:  BCF    03.7
+0060:  MOVF   00,W
+0061:  BTFSC  03.2
+0062:  GOTO   070
+0063:  MOVLW  06
+0064:  MOVWF  78
+0065:  CLRF   77
+0066:  DECFSZ 77,F
+0067:  GOTO   066
+0068:  DECFSZ 78,F
+0069:  GOTO   065
+006A:  MOVLW  7B
+006B:  MOVWF  77
+006C:  DECFSZ 77,F
+006D:  GOTO   06C
+006E:  DECFSZ 00,F
+006F:  GOTO   063
+0070:  BCF    0A.3
+0071:  BCF    0A.4
+0072:  GOTO   0EE (RETURN)
+.................... #USE RS232(BAUD=9600,BITS=8,STOP=1,PARITY=N,XMIT=PIN_C6,RCV=PIN_C7)
+.................... UNSIGNED INT8 DATA;
+.................... UNSIGNED INT16 COUNT=0;
+.................... VOID MAIN()
+0073:  MOVF   03,W
+0074:  ANDLW  1F
+0075:  MOVWF  03
+0076:  BSF    03.5
+0077:  BSF    03.6
+0078:  BSF    07.3
+0079:  MOVLW  08
+007A:  BCF    03.6
+007B:  MOVWF  19
+007C:  MOVLW  02
+007D:  MOVWF  1A
+007E:  MOVLW  A6
+007F:  MOVWF  18
+0080:  MOVLW  90
+0081:  BCF    03.5
+0082:  MOVWF  18
+0083:  CLRF   22
+0084:  CLRF   21
+0085:  MOVLW  FF
+0086:  MOVWF  23
+0087:  BSF    03.5
+0088:  BSF    03.6
+0089:  MOVF   09,W
+008A:  ANDLW  C0
+008B:  MOVWF  09
+008C:  BCF    03.6
+008D:  BCF    1F.4
+008E:  BCF    1F.5
+008F:  MOVLW  00
+0090:  BSF    03.6
+0091:  MOVWF  08
+0092:  BCF    03.5
+0093:  CLRF   07
+0094:  CLRF   08
+0095:  CLRF   09
+0096:  BCF    03.7
+.................... {
+.................... SET_TRIS_C(0X8F);
+0097:  MOVLW  8F
+0098:  BSF    03.5
+0099:  BCF    03.6
+009A:  MOVWF  07
+009B:  BCF    03.5
+009C:  MOVWF  23
+.................... SET_TRIS_D(0);
+009D:  MOVLW  00
+009E:  BSF    03.5
+009F:  MOVWF  08
+.................... SET_TIMER1(0);
+00A0:  BCF    03.5
+00A1:  CLRF   0E
+00A2:  CLRF   0F
+00A3:  CLRF   0E
+00A4:  NOP
+.................... WHILE(TRUE)
+.................... {
+.................... IF(KBHIT()==1)
+00A5:  MOVLW  00
+00A6:  BTFSC  0C.5
+00A7:  MOVLW  01
+00A8:  SUBLW  01
+00A9:  BTFSS  03.2
+00AA:  GOTO   0B5
+.................... {
+.................... DATA=GETC();
+00AB:  BTFSS  0C.5
+00AC:  GOTO   0AB
+00AD:  MOVF   1A,W
+00AE:  MOVWF  20
+.................... IF(DATA=='R')
+00AF:  MOVF   20,W
+00B0:  SUBLW  52
+00B1:  BTFSS  03.2
+00B2:  GOTO   0B5
+.................... {
+.................... SETUP_TIMER_1(T1_EXTERNAL|T1_DIV_BY_1);
+00B3:  MOVLW  07
+00B4:  MOVWF  10
+.................... }
+.................... }
+.................... ELSE;
+.................... IF(DATA=='R')
+00B5:  MOVF   20,W
+00B6:  SUBLW  52
+00B7:  BTFSS  03.2
+00B8:  GOTO   0F1
+.................... {
+.................... COUNT=GET_TIMER1();
+00B9:  MOVF   0F,W
+00BA:  MOVWF  7A
+00BB:  MOVF   0E,W
+00BC:  MOVWF  77
+00BD:  MOVF   0F,W
+00BE:  SUBWF  7A,W
+00BF:  BTFSS  03.2
+00C0:  GOTO   0B9
+00C1:  MOVF   77,W
+00C2:  MOVWF  21
+00C3:  MOVF   7A,W
+00C4:  MOVWF  22
+.................... IF(COUNT>250) COUNT=0;
+00C5:  MOVF   22,F
+00C6:  BTFSS  03.2
+00C7:  GOTO   0CC
+00C8:  MOVF   21,W
+00C9:  SUBLW  FA
+00CA:  BTFSC  03.0
+00CB:  GOTO   0CE
+00CC:  CLRF   22
+00CD:  CLRF   21
+.................... printf("SP=%03lu\r\n", count);
+00CE:  MOVLW  53
+00CF:  BTFSS  0C.4
+00D0:  GOTO   0CF
+00D1:  MOVWF  19
+00D2:  MOVLW  50
+00D3:  BTFSS  0C.4
+00D4:  GOTO   0D3
+00D5:  MOVWF  19
+00D6:  MOVLW  3D
+00D7:  BTFSS  0C.4
+00D8:  GOTO   0D7
+00D9:  MOVWF  19
+00DA:  MOVLW  0A
+00DB:  MOVWF  04
+00DC:  MOVF   22,W
+00DD:  MOVWF  25
+00DE:  MOVF   21,W
+00DF:  MOVWF  24
+00E0:  CALL   004
+00E1:  MOVLW  0D
+00E2:  BTFSS  0C.4
+00E3:  GOTO   0E2
+00E4:  MOVWF  19
+00E5:  MOVLW  0A
+00E6:  BTFSS  0C.4
+00E7:  GOTO   0E6
+00E8:  MOVWF  19
+.................... delay_ms(500);
+00E9:  MOVLW  02
+00EA:  MOVWF  24
+00EB:  MOVLW  FA
+00EC:  MOVWF  25
+00ED:  GOTO   05D
+00EE:  DECFSZ 24,F
+00EF:  GOTO   0EB
+.................... }
+00F0:  GOTO   13A
+.................... ELSE IF(DATA=='P')
+00F1:  MOVF   20,W
+00F2:  SUBLW  50
+00F3:  BTFSS  03.2
+00F4:  GOTO   113
+.................... {
+.................... SETUP_TIMER_1(T1_DISABLED);
+00F5:  CLRF   10
+.................... printf("SP=%03lu\r\n", count);
+00F6:  MOVLW  53
+00F7:  BTFSS  0C.4
+00F8:  GOTO   0F7
+00F9:  MOVWF  19
+00FA:  MOVLW  50
+00FB:  BTFSS  0C.4
+00FC:  GOTO   0FB
+00FD:  MOVWF  19
+00FE:  MOVLW  3D
+00FF:  BTFSS  0C.4
+0100:  GOTO   0FF
+0101:  MOVWF  19
+0102:  MOVLW  0A
+0103:  MOVWF  04
+0104:  MOVF   22,W
+0105:  MOVWF  25
+0106:  MOVF   21,W
+0107:  MOVWF  24
+0108:  CALL   004
+0109:  MOVLW  0D
+010A:  BTFSS  0C.4
+010B:  GOTO   10A
+010C:  MOVWF  19
+010D:  MOVLW  0A
+010E:  BTFSS  0C.4
+010F:  GOTO   10E
+0110:  MOVWF  19
+.................... DATA=0;
+0111:  CLRF   20
+.................... }
+0112:  GOTO   13A
+.................... ELSE IF(DATA=='S')
+0113:  MOVF   20,W
+0114:  SUBLW  53
+0115:  BTFSS  03.2
+0116:  GOTO   13A
+.................... {
+.................... SETUP_TIMER_1(T1_DISABLED);
+0117:  CLRF   10
+.................... SET_TIMER1(0);
+0118:  CLRF   0E
+0119:  CLRF   0F
+011A:  CLRF   0E
+011B:  NOP
+.................... COUNT=0;
+011C:  CLRF   22
+011D:  CLRF   21
+.................... printf("SP=%03lu\r\n", count);
+011E:  MOVLW  53
+011F:  BTFSS  0C.4
+0120:  GOTO   11F
+0121:  MOVWF  19
+0122:  MOVLW  50
+0123:  BTFSS  0C.4
+0124:  GOTO   123
+0125:  MOVWF  19
+0126:  MOVLW  3D
+0127:  BTFSS  0C.4
+0128:  GOTO   127
+0129:  MOVWF  19
+012A:  MOVLW  0A
+012B:  MOVWF  04
+012C:  MOVF   22,W
+012D:  MOVWF  25
+012E:  MOVF   21,W
+012F:  MOVWF  24
+0130:  CALL   004
+0131:  MOVLW  0D
+0132:  BTFSS  0C.4
+0133:  GOTO   132
+0134:  MOVWF  19
+0135:  MOVLW  0A
+0136:  BTFSS  0C.4
+0137:  GOTO   136
+0138:  MOVWF  19
+.................... DATA=0;
+0139:  CLRF   20
+.................... }
+013A:  GOTO   0A5
+.................... }
+.................... }
+013B:  SLEEP
+
+Configuration Fuses:
+   Word  1: 2FE2   HS NOWDT PUT MCLR NOPROTECT NOCPD BROWNOUT IESO FCMEN NOLVP NODEBUG
+   Word  2: 3FFF   BORV40 NOWRT

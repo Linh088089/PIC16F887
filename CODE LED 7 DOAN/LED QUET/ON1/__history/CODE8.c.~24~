@@ -1,0 +1,24 @@
+#INCLUDE<16F887.H>
+#FUSES HS,PUT
+#USE DELAY(CLOCK=20M)
+#DEFINE DT PIN_B0
+#DEFINE DP PIN_B1
+#DEFINE INC PIN_B2
+UNSIGNED INT8 X=0X3C;
+UNSIGNED INT8 MODE=3;
+VOID MAIN()
+{
+SET_TRIS_D(0);
+SET_TRIS_B(0XFF);
+OUTPUT_D(0X3C);
+WHILE(TRUE)
+{
+if(!input(DT)) {
+   delay_ms(10);              // debounce
+   rotate_left(&X, 1);        // NHANH – ch? 1 l?nh máy
+   output_d(X);               // c?p nh?t LED
+   while(!input(DT));         // ch? nh? nút
+   delay_ms(10);
+}
+}
+}

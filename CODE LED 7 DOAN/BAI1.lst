@@ -1,0 +1,146 @@
+CCS PCM C Compiler, Version 5.115, 43599               24-Thg5-25 11:33
+
+               Filename:   D:\CCS\VXL\CODE LED 7 DOAN\BAI1.lst
+
+               ROM used:   97 words (1%)
+                           Largest free fragment is 2048
+               RAM used:   7 (2%) at main() level
+                           8 (2%) worst case
+               Stack used: 0 locations
+               Stack size: 8
+
+*
+0000:  MOVLW  00
+0001:  MOVWF  0A
+0002:  GOTO   026
+0003:  NOP
+.................... #INCLUDE<16F887.H>
+.................... //////////// Standard Header file for the PIC16F887 device ////////////////
+.................... ///////////////////////////////////////////////////////////////////////////
+.................... ////        (C) Copyright 1996, 2020 Custom Computer Services          ////
+.................... //// This source code may only be used by licensed users of the CCS C  ////
+.................... //// compiler.  This source code may only be distributed to other      ////
+.................... //// licensed users of the CCS C compiler.  No other use, reproduction ////
+.................... //// or distribution is permitted without written permission.          ////
+.................... //// Derivative programs created using this software in object code    ////
+.................... //// form are not restricted in any way.                               ////
+.................... ///////////////////////////////////////////////////////////////////////////
+.................... #device PIC16F887
+0004:  BCF    0A.0
+0005:  BCF    0A.1
+0006:  BCF    0A.2
+0007:  ADDWF  02,F
+0008:  RETLW  C0
+0009:  RETLW  F9
+000A:  RETLW  A4
+000B:  RETLW  B0
+000C:  RETLW  99
+000D:  RETLW  92
+000E:  RETLW  82
+000F:  RETLW  F8
+0010:  RETLW  80
+0011:  RETLW  90
+.................... 
+.................... #list
+.................... 
+.................... #FUSES PUT,HS
+.................... #USE DELAY(CLOCK=20M)
+0012:  MOVLW  22
+0013:  MOVWF  04
+0014:  BCF    03.7
+0015:  MOVF   00,W
+0016:  BTFSC  03.2
+0017:  GOTO   025
+0018:  MOVLW  06
+0019:  MOVWF  78
+001A:  CLRF   77
+001B:  DECFSZ 77,F
+001C:  GOTO   01B
+001D:  DECFSZ 78,F
+001E:  GOTO   01A
+001F:  MOVLW  7B
+0020:  MOVWF  77
+0021:  DECFSZ 77,F
+0022:  GOTO   021
+0023:  DECFSZ 00,F
+0024:  GOTO   018
+0025:  RETURN
+.................... CONST UNSIGNED CHAR MA7DOAN[10]={0XC0,0XF9,0XA4,0XB0,0X99,0X92,0X82,0XF8,0X80,0X90};
+.................... UNSIGNED INT8 COUNT=0;
+.................... VOID MAIN()
+0026:  MOVF   03,W
+0027:  ANDLW  1F
+0028:  MOVWF  03
+0029:  CLRF   20
+002A:  BSF    03.5
+002B:  BSF    03.6
+002C:  MOVF   09,W
+002D:  ANDLW  C0
+002E:  MOVWF  09
+002F:  BCF    03.6
+0030:  BCF    1F.4
+0031:  BCF    1F.5
+0032:  MOVLW  00
+0033:  BSF    03.6
+0034:  MOVWF  08
+0035:  BCF    03.5
+0036:  CLRF   07
+0037:  CLRF   08
+0038:  CLRF   09
+0039:  BCF    03.7
+.................... {
+.................... SET_TRIS_D(0X00);
+003A:  MOVLW  00
+003B:  BSF    03.5
+003C:  BCF    03.6
+003D:  MOVWF  08
+.................... OUTPUT_D(0XFF);
+003E:  CLRF   08
+003F:  MOVLW  FF
+0040:  BCF    03.5
+0041:  MOVWF  08
+.................... DELAY_MS(500);
+0042:  MOVLW  02
+0043:  MOVWF  21
+0044:  MOVLW  FA
+0045:  MOVWF  22
+0046:  CALL   012
+0047:  DECFSZ 21,F
+0048:  GOTO   044
+.................... WHILE(TRUE)
+.................... {
+.................... FOR(COUNT=0;COUNT<10;COUNT++)
+0049:  CLRF   20
+004A:  MOVF   20,W
+004B:  SUBLW  09
+004C:  BTFSS  03.0
+004D:  GOTO   05F
+.................... {
+.................... OUTPUT_D(MA7DOAN[COUNT]);
+004E:  MOVF   20,W
+004F:  CALL   004
+0050:  MOVWF  21
+0051:  BSF    03.5
+0052:  CLRF   08
+0053:  BCF    03.5
+0054:  MOVF   21,W
+0055:  MOVWF  08
+.................... DELAY_MS(500);
+0056:  MOVLW  02
+0057:  MOVWF  21
+0058:  MOVLW  FA
+0059:  MOVWF  22
+005A:  CALL   012
+005B:  DECFSZ 21,F
+005C:  GOTO   058
+005D:  INCF   20,F
+005E:  GOTO   04A
+.................... }
+005F:  GOTO   049
+.................... }
+.................... }
+0060:  SLEEP
+
+Configuration Fuses:
+   Word  1: 2FE2   HS NOWDT PUT MCLR NOPROTECT NOCPD BROWNOUT IESO FCMEN NOLVP NODEBUG
+   Word  2: 3FFF   BORV40 NOWRT

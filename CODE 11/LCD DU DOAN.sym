@@ -1,0 +1,93 @@
+004-005 @WRITE_PROGRAM_MEMORY8.P1
+004-005 @READ_PROGRAM_MEMORY8.P2
+015     CCP_1_LOW
+015     CCP_1
+016     CCP_1_HIGH
+01B     CCP_2_LOW
+01B     CCP_2
+01C     CCP_2_HIGH
+020-021 @sprintf_string
+022     lcd_init.i
+022     MAIN.@SCRATCH1
+022     @PSTRINGC7_731.@SCRATCH1
+023-026 lcd_init.LCD_INIT_STRING
+023     @PSTRINGC7_731.@SCRATCH2
+024     @PSTRINGC7_731.@SCRATCH3
+025     lcd_putc.c
+025     @PSTRINGC7_731.@SCRATCH4
+026     lcd_gotoxy.x
+027     lcd_gotoxy.y
+027     @delay_ms1.P1
+027     lcd_init.@SCRATCH1
+028     lcd_gotoxy.address
+029     lcd_gotoxy.@SCRATCH1
+02A     lcd_send_byte.address
+02B     lcd_send_byte.n
+02C     lcd_read_byte.low
+02C     lcd_send_byte.@SCRATCH1
+02D     lcd_read_byte.high
+02D     lcd_send_nibble.n
+02E     lcd_read_nibble.n
+02E     lcd_read_byte.@SCRATCH1
+02F     lcd_read_nibble.@SCRATCH1
+077     @SCRATCH
+078     @SCRATCH
+078     _RETURN_
+079     @SCRATCH
+07A     @SCRATCH
+107.6   C1OUT
+108.6   C2OUT
+10D-10E @WRITE_PROGRAM_MEMORY8.P1
+10D-10E @READ_PROGRAM_MEMORY8.P2
+
+ROM Allocation:
+000004  @const746.call
+00000A  @const751.call
+00000F  @delay_ms1
+000023  lcd_send_nibble
+000051  lcd_read_nibble
+000082  lcd_send_byte
+00008A  lcd_read_byte
+0000E0  lcd_init
+000126  lcd_gotoxy
+000138  lcd_putc
+000164  @PSTRINGC7_731
+0001BA  @cinit1
+0001BA  MAIN
+0001CE  @cinit2
+
+Project Directory:
+    D:\Codevxl\VXL\CODE 11\
+
+Project Files:
+    LCD DU DOAN.c                                           [20-Thg4-25 05:11  CRC=3057484D]
+    ..\..\..\Program\PICC\Devices\16F887.H                  [07-Thg3-23 19:19  CRC=A824942D]
+    ..\..\..\Program\PICC\Drivers\LCD.C                     [22-Thg2-16 09:05  CRC=D1A6378A]
+
+Source signature=7BC84B8E
+Program memory checksum=0000
+Hex file CRC=5C07
+
+Units:
+    D:\Codevxl\VXL\CODE 11\LCD DU DOAN (main)
+
+Compiler Settings:
+    Processor:      PIC16F887
+    Pointer Size:   16
+    ADC Range:      0-255
+    Opt Level:      9
+    Short,Int,Long: UNSIGNED: 1,8,16
+    Float,Double:   32,32
+    Compile Mode:   CCS5
+
+Output Files:
+    XREF file:   LCD DU DOAN.xsym
+    Errors:      LCD DU DOAN.err
+    Ext Symbols: LCD DU DOAN.esym
+    INHX8:       LCD DU DOAN.hex
+    Symbols:     LCD DU DOAN.sym
+    List:        LCD DU DOAN.lst
+    Debug/COFF:  LCD DU DOAN.cof
+    Project:     LCD DU DOAN.ccspjt
+    Call Tree:   LCD DU DOAN.tre
+    Statistics:  LCD DU DOAN.STA

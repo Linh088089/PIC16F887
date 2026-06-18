@@ -1,0 +1,1421 @@
+CCS PCM C Compiler, Version 5.119, 43599               22-Thg7-25 16:04
+
+               Filename:   D:\CCS\VXL\GIAIDE\II(25-26)\CAU2.lst
+
+               ROM used:   854 words (10%)
+                           Largest free fragment is 2048
+               RAM used:   10 (3%) at main() level
+                           25 (7%) worst case
+               Stack used: 5 locations
+               Stack size: 8
+
+*
+0000:  MOVLW  02
+0001:  MOVWF  0A
+0002:  GOTO   25F
+0003:  NOP
+.................... #INCLUDE<16F887.H>
+.................... //////////// Standard Header file for the PIC16F887 device ////////////////
+.................... ///////////////////////////////////////////////////////////////////////////
+.................... ////        (C) Copyright 1996, 2020 Custom Computer Services          ////
+.................... //// This source code may only be used by licensed users of the CCS C  ////
+.................... //// compiler.  This source code may only be distributed to other      ////
+.................... //// licensed users of the CCS C compiler.  No other use, reproduction ////
+.................... //// or distribution is permitted without written permission.          ////
+.................... //// Derivative programs created using this software in object code    ////
+.................... //// form are not restricted in any way.                               ////
+.................... ///////////////////////////////////////////////////////////////////////////
+.................... #device PIC16F887
+0004:  DATA CC,22
+0005:  DATA D6,22
+0006:  DATA CC,1E
+0007:  DATA 25,18
+0008:  DATA B1,2A
+0009:  DATA 00,00
+000A:  DATA C4,2A
+000B:  DATA D4,2C
+000C:  DATA BD,12
+000D:  DATA 30,19
+000E:  DATA 55,00
+000F:  DATA 25,00
+*
+0166:  MOVF   0B,W
+0167:  MOVWF  26
+0168:  BCF    0B.7
+0169:  BSF    03.5
+016A:  BSF    03.6
+016B:  BSF    0C.7
+016C:  BSF    0C.0
+016D:  NOP
+016E:  NOP
+016F:  BCF    03.5
+0170:  BCF    03.6
+0171:  BTFSC  26.7
+0172:  BSF    0B.7
+0173:  BTFSC  03.0
+0174:  GOTO   19D
+0175:  BSF    03.6
+0176:  MOVF   0C,W
+0177:  ANDLW  7F
+0178:  BCF    03.6
+0179:  MOVWF  26
+017A:  BSF    03.6
+017B:  MOVF   0D,W
+017C:  BCF    03.6
+017D:  MOVWF  27
+017E:  BSF    03.6
+017F:  MOVF   0F,W
+0180:  BCF    03.6
+0181:  MOVWF  28
+0182:  MOVF   26,W
+0183:  MOVWF  29
+0184:  CALL   13A
+0185:  MOVF   27,W
+0186:  BSF    03.6
+0187:  MOVWF  0D
+0188:  BCF    03.6
+0189:  MOVF   28,W
+018A:  BSF    03.6
+018B:  MOVWF  0F
+018C:  BCF    03.6
+018D:  MOVF   0B,W
+018E:  MOVWF  29
+018F:  BCF    0B.7
+0190:  BSF    03.5
+0191:  BSF    03.6
+0192:  BSF    0C.7
+0193:  BSF    0C.0
+0194:  NOP
+0195:  NOP
+0196:  BCF    03.5
+0197:  BCF    03.6
+0198:  BTFSC  29.7
+0199:  BSF    0B.7
+019A:  DECFSZ 25,F
+019B:  GOTO   19D
+019C:  GOTO   1BC
+019D:  BSF    03.6
+019E:  RLF    0C,W
+019F:  RLF    0E,W
+01A0:  ANDLW  7F
+01A1:  BCF    03.6
+01A2:  MOVWF  26
+01A3:  BSF    03.6
+01A4:  MOVF   0D,W
+01A5:  BCF    03.6
+01A6:  MOVWF  27
+01A7:  BSF    03.6
+01A8:  MOVF   0F,W
+01A9:  BCF    03.6
+01AA:  MOVWF  28
+01AB:  MOVF   26,W
+01AC:  MOVWF  29
+01AD:  CALL   13A
+01AE:  MOVF   27,W
+01AF:  BSF    03.6
+01B0:  MOVWF  0D
+01B1:  BCF    03.6
+01B2:  MOVF   28,W
+01B3:  BSF    03.6
+01B4:  MOVWF  0F
+01B5:  INCF   0D,F
+01B6:  BTFSC  03.2
+01B7:  INCF   0F,F
+01B8:  BCF    03.0
+01B9:  BCF    03.6
+01BA:  DECFSZ 25,F
+01BB:  GOTO   166
+01BC:  RETURN
+01BD:  MOVF   28,W
+01BE:  CLRF   78
+01BF:  SUBWF  27,W
+01C0:  BTFSC  03.0
+01C1:  GOTO   1C5
+01C2:  MOVF   27,W
+01C3:  MOVWF  77
+01C4:  GOTO   1D1
+01C5:  CLRF   77
+01C6:  MOVLW  08
+01C7:  MOVWF  29
+01C8:  RLF    27,F
+01C9:  RLF    77,F
+01CA:  MOVF   28,W
+01CB:  SUBWF  77,W
+01CC:  BTFSC  03.0
+01CD:  MOVWF  77
+01CE:  RLF    78,F
+01CF:  DECFSZ 29,F
+01D0:  GOTO   1C8
+01D1:  RETURN
+01D2:  MOVF   78,W
+01D3:  MOVF   25,W
+01D4:  MOVWF  27
+01D5:  MOVLW  64
+01D6:  MOVWF  28
+01D7:  CALL   1BD
+01D8:  MOVF   77,W
+01D9:  MOVWF  25
+01DA:  MOVF   78,W
+01DB:  MOVLW  30
+01DC:  BTFSS  03.2
+01DD:  GOTO   1E5
+01DE:  BTFSS  26.1
+01DF:  GOTO   1EC
+01E0:  BTFSC  26.3
+01E1:  GOTO   1EC
+01E2:  BTFSC  26.4
+01E3:  MOVLW  20
+01E4:  GOTO   1E8
+01E5:  BCF    26.3
+01E6:  BCF    26.4
+01E7:  BSF    26.0
+01E8:  ADDWF  78,F
+01E9:  MOVF   78,W
+01EA:  MOVWF  29
+01EB:  CALL   13A
+01EC:  MOVF   25,W
+01ED:  MOVWF  27
+01EE:  MOVLW  0A
+01EF:  MOVWF  28
+01F0:  CALL   1BD
+01F1:  MOVF   77,W
+01F2:  MOVWF  25
+01F3:  MOVF   78,W
+01F4:  MOVLW  30
+01F5:  BTFSS  03.2
+01F6:  GOTO   1FD
+01F7:  BTFSC  26.3
+01F8:  GOTO   201
+01F9:  BTFSS  26.0
+01FA:  GOTO   201
+01FB:  BTFSC  26.4
+01FC:  MOVLW  20
+01FD:  ADDWF  78,F
+01FE:  MOVF   78,W
+01FF:  MOVWF  29
+0200:  CALL   13A
+0201:  MOVLW  30
+0202:  ADDWF  25,F
+0203:  MOVF   25,W
+0204:  MOVWF  29
+0205:  CALL   13A
+0206:  RETURN
+0207:  MOVF   0B,W
+0208:  MOVWF  25
+0209:  BCF    0B.7
+020A:  BSF    03.5
+020B:  BSF    03.6
+020C:  BSF    0C.7
+020D:  BSF    0C.0
+020E:  NOP
+020F:  NOP
+0210:  BCF    03.5
+0211:  BCF    03.6
+0212:  BTFSC  25.7
+0213:  BSF    0B.7
+0214:  BSF    03.6
+0215:  MOVF   0C,W
+0216:  ANDLW  7F
+0217:  BTFSC  03.2
+0218:  GOTO   25B
+0219:  BCF    03.6
+021A:  MOVWF  25
+021B:  BSF    03.6
+021C:  MOVF   0D,W
+021D:  BCF    03.6
+021E:  MOVWF  26
+021F:  BSF    03.6
+0220:  MOVF   0F,W
+0221:  BCF    03.6
+0222:  MOVWF  27
+0223:  MOVF   25,W
+0224:  MOVWF  29
+0225:  CALL   13A
+0226:  MOVF   26,W
+0227:  BSF    03.6
+0228:  MOVWF  0D
+0229:  BCF    03.6
+022A:  MOVF   27,W
+022B:  BSF    03.6
+022C:  MOVWF  0F
+022D:  BCF    03.6
+022E:  MOVF   0B,W
+022F:  MOVWF  28
+0230:  BCF    0B.7
+0231:  BSF    03.5
+0232:  BSF    03.6
+0233:  BSF    0C.7
+0234:  BSF    0C.0
+0235:  NOP
+0236:  NOP
+0237:  BCF    03.5
+0238:  BCF    03.6
+0239:  BTFSC  28.7
+023A:  BSF    0B.7
+023B:  BSF    03.6
+023C:  RLF    0C,W
+023D:  RLF    0E,W
+023E:  ANDLW  7F
+023F:  BTFSC  03.2
+0240:  GOTO   25B
+0241:  BCF    03.6
+0242:  MOVWF  25
+0243:  BSF    03.6
+0244:  MOVF   0D,W
+0245:  BCF    03.6
+0246:  MOVWF  26
+0247:  BSF    03.6
+0248:  MOVF   0F,W
+0249:  BCF    03.6
+024A:  MOVWF  27
+024B:  MOVF   25,W
+024C:  MOVWF  29
+024D:  CALL   13A
+024E:  MOVF   26,W
+024F:  BSF    03.6
+0250:  MOVWF  0D
+0251:  BCF    03.6
+0252:  MOVF   27,W
+0253:  BSF    03.6
+0254:  MOVWF  0F
+0255:  INCF   0D,F
+0256:  BTFSC  03.2
+0257:  INCF   0F,F
+0258:  BCF    03.6
+0259:  GOTO   207
+025A:  BSF    03.6
+025B:  BCF    03.6
+025C:  BCF    0A.3
+025D:  BCF    0A.4
+025E:  GOTO   354 (RETURN)
+.................... 
+.................... #list
+.................... 
+.................... #FUSES HS,PUT
+.................... #USE DELAY(CLOCK=16M)
+*
+0010:  MOVLW  2A
+0011:  MOVWF  04
+0012:  BCF    03.7
+0013:  MOVF   00,W
+0014:  BTFSC  03.2
+0015:  GOTO   024
+0016:  MOVLW  05
+0017:  MOVWF  78
+0018:  CLRF   77
+0019:  DECFSZ 77,F
+001A:  GOTO   019
+001B:  DECFSZ 78,F
+001C:  GOTO   018
+001D:  MOVLW  2E
+001E:  MOVWF  77
+001F:  DECFSZ 77,F
+0020:  GOTO   01F
+0021:  GOTO   022
+0022:  DECFSZ 00,F
+0023:  GOTO   016
+0024:  RETURN
+.................... #DEFINE LEVEL PIN_B0
+.................... UNSIGNED INT8 L=0;
+.................... UNSIGNED INT8 DUTY=0;
+.................... #define LCD_ENABLE_PIN  PIN_E0                                   
+.................... #define LCD_RS_PIN      PIN_E1                                   
+.................... #define LCD_RW_PIN      PIN_E2                                   
+.................... #define LCD_DATA4       PIN_D4                                
+.................... #define LCD_DATA5       PIN_D5                                 
+.................... #define LCD_DATA6       PIN_D6   
+.................... #define LCD_DATA7       PIN_D7 
+.................... #INCLUDE<LCD.C>
+.................... ///////////////////////////////////////////////////////////////////////////////
+.................... ////                             LCD.C                                     ////
+.................... ////                 Driver for common LCD modules                         ////
+.................... ////                                                                       ////
+.................... ////  lcd_init()   Must be called before any other function.               ////
+.................... ////                                                                       ////
+.................... ////  lcd_putc(c)  Will display c on the next position of the LCD.         ////
+.................... ////                 \a  Set cursor position to upper left                 ////
+.................... ////                 \f  Clear display, set cursor to upper left           ////
+.................... ////                 \n  Go to start of second line                        ////
+.................... ////                 \b  Move back one position                            ////
+.................... ////              If LCD_EXTENDED_NEWLINE is defined, the \n character     ////
+.................... ////              will erase all remanining characters on the current      ////
+.................... ////              line, and move the cursor to the beginning of the next   ////
+.................... ////              line.                                                    ////
+.................... ////              If LCD_EXTENDED_NEWLINE is defined, the \r character     ////
+.................... ////              will move the cursor to the start of the current         ////
+.................... ////              line.                                                    ////
+.................... ////                                                                       ////
+.................... ////  lcd_gotoxy(x,y) Set write position on LCD (upper left is 1,1)        ////
+.................... ////                                                                       ////
+.................... ////  lcd_getc(x,y)   Returns character at position x,y on LCD             ////
+.................... ////                                                                       ////
+.................... ////  lcd_cursor_on(int1 on)   Turn the cursor on (on=TRUE) or off         ////
+.................... ////              (on=FALSE).                                              ////
+.................... ////                                                                       ////
+.................... ////  lcd_set_cgram_char(w, *p)   Write a custom character to the CGRAM.   ////
+.................... ////                                                                       ////
+.................... ////                                                                       ////
+.................... ////  CONFIGURATION                                                        ////
+.................... ////  The LCD can be configured in one of two ways: a.) port access or     ////
+.................... ////  b.) pin access.  Port access requires the entire 7 bit interface     ////
+.................... ////  connected to one GPIO port, and the data bits (D4:D7 of the LCD)     ////
+.................... ////  connected to sequential pins on the GPIO.  Pin access                ////
+.................... ////  has no requirements, all 7 bits of the control interface can         ////
+.................... ////  can be connected to any GPIO using several ports.                    ////
+.................... ////                                                                       ////
+.................... ////  To use port access, #define LCD_DATA_PORT to the SFR location of     ////
+.................... ////  of the GPIO port that holds the interface, -AND- edit LCD_PIN_MAP    ////
+.................... ////  of this file to configure the pin order.  If you are using a         ////
+.................... ////  baseline PIC (PCB), then LCD_OUTPUT_MAP and LCD_INPUT_MAP also must  ////
+.................... ////  be defined.                                                          ////
+.................... ////                                                                       ////
+.................... ////  Example of port access:                                              ////
+.................... ////     #define LCD_DATA_PORT getenv("SFR:PORTD")                         ////
+.................... ////                                                                       ////
+.................... ////  To use pin access, the following pins must be defined:               ////
+.................... ////     LCD_ENABLE_PIN                                                    ////
+.................... ////     LCD_RS_PIN                                                        ////
+.................... ////     LCD_RW_PIN                                                        ////
+.................... ////     LCD_DATA4                                                         ////
+.................... ////     LCD_DATA5                                                         ////
+.................... ////     LCD_DATA6                                                         ////
+.................... ////     LCD_DATA7                                                         ////
+.................... ////                                                                       ////
+.................... ////  Example of pin access:                                               ////
+.................... ////     #define LCD_ENABLE_PIN  PIN_E0                                    ////
+.................... ////     #define LCD_RS_PIN      PIN_E1                                    ////
+.................... ////     #define LCD_RW_PIN      PIN_E2                                    ////
+.................... ////     #define LCD_DATA4       PIN_D4                                    ////
+.................... ////     #define LCD_DATA5       PIN_D5                                    ////
+.................... ////     #define LCD_DATA6       PIN_D6                                    ////
+.................... ////     #define LCD_DATA7       PIN_D7                                    ////
+.................... ////                                                                       ////
+.................... ///////////////////////////////////////////////////////////////////////////////
+.................... ////        (C) Copyright 1996,2010 Custom Computer Services           ////
+.................... //// This source code may only be used by licensed users of the CCS C  ////
+.................... //// compiler.  This source code may only be distributed to other      ////
+.................... //// licensed users of the CCS C compiler.  No other use, reproduction ////
+.................... //// or distribution is permitted without written permission.          ////
+.................... //// Derivative programs created using this software in object code    ////
+.................... //// form are not restricted in any way.                               ////
+.................... ///////////////////////////////////////////////////////////////////////////
+.................... 
+.................... #ifndef __LCD_C__
+.................... #define __LCD_C__
+.................... 
+.................... // define the pinout.
+.................... // only required if port access is being used.
+.................... typedef struct  
+.................... {                            // This structure is overlayed
+....................    int1 enable;           // on to an I/O port to gain
+....................    int1 rs;               // access to the LCD pins.
+....................    int1 rw;               // The bits are allocated from
+....................    int1 unused;           // low order up.  ENABLE will
+....................    unsigned int     data : 4;         // be LSB pin of that port.
+....................   #if defined(__PCD__)       // The port used will be LCD_DATA_PORT.
+....................    unsigned int    reserved: 8;
+....................   #endif
+.................... } LCD_PIN_MAP;
+.................... 
+.................... // this is to improve compatability with previous LCD drivers that accepted
+.................... // a define labeled 'use_portb_lcd' that configured the LCD onto port B.
+.................... #if ((defined(use_portb_lcd)) && (use_portb_lcd==TRUE))
+....................  #define LCD_DATA_PORT getenv("SFR:PORTB")
+.................... #endif
+.................... 
+.................... #if defined(__PCB__)
+....................    // these definitions only need to be modified for baseline PICs.
+....................    // all other PICs use LCD_PIN_MAP or individual LCD_xxx pin definitions.
+.................... /*                                    EN, RS,   RW,   UNUSED,  DATA  */
+....................  const LCD_PIN_MAP LCD_OUTPUT_MAP =  {0,  0,    0,    0,       0};
+....................  const LCD_PIN_MAP LCD_INPUT_MAP =   {0,  0,    0,    0,       0xF};
+.................... #endif
+.................... 
+.................... ////////////////////// END CONFIGURATION ///////////////////////////////////
+.................... 
+.................... #ifndef LCD_ENABLE_PIN
+....................    #define lcd_output_enable(x) lcdlat.enable=x
+....................    #define lcd_enable_tris()   lcdtris.enable=0
+.................... #else
+....................    #define lcd_output_enable(x) output_bit(LCD_ENABLE_PIN, x)
+....................    #define lcd_enable_tris()  output_drive(LCD_ENABLE_PIN)
+.................... #endif
+.................... 
+.................... #ifndef LCD_RS_PIN
+....................    #define lcd_output_rs(x) lcdlat.rs=x
+....................    #define lcd_rs_tris()   lcdtris.rs=0
+.................... #else
+....................    #define lcd_output_rs(x) output_bit(LCD_RS_PIN, x)
+....................    #define lcd_rs_tris()  output_drive(LCD_RS_PIN)
+.................... #endif
+.................... 
+.................... #ifndef LCD_RW_PIN
+....................    #define lcd_output_rw(x) lcdlat.rw=x
+....................    #define lcd_rw_tris()   lcdtris.rw=0
+.................... #else
+....................    #define lcd_output_rw(x) output_bit(LCD_RW_PIN, x)
+....................    #define lcd_rw_tris()  output_drive(LCD_RW_PIN)
+.................... #endif
+.................... 
+.................... // original version of this library incorrectly labeled LCD_DATA0 as LCD_DATA4,
+.................... // LCD_DATA1 as LCD_DATA5, and so on.  this block of code makes the driver
+.................... // compatible with any code written for the original library
+.................... #if (defined(LCD_DATA0) && defined(LCD_DATA1) && defined(LCD_DATA2) && defined(LCD_DATA3) && !defined(LCD_DATA4) && !defined(LCD_DATA5) && !defined(LCD_DATA6) && !defined(LCD_DATA7))
+....................    #define  LCD_DATA4    LCD_DATA0
+....................    #define  LCD_DATA5    LCD_DATA1
+....................    #define  LCD_DATA6    LCD_DATA2
+....................    #define  LCD_DATA7    LCD_DATA3
+.................... #endif
+.................... 
+.................... #ifndef LCD_DATA4
+.................... #ifndef LCD_DATA_PORT
+....................    #if defined(__PCB__)
+....................       #define LCD_DATA_PORT      0x06     //portb
+....................       #define set_tris_lcd(x)   set_tris_b(x)
+....................    #else
+....................      #if defined(PIN_D0)
+....................       #define LCD_DATA_PORT      getenv("SFR:PORTD")     //portd
+....................      #else
+....................       #define LCD_DATA_PORT      getenv("SFR:PORTB")     //portb
+....................      #endif
+....................    #endif   
+.................... #endif
+.................... 
+.................... #if defined(__PCB__)
+....................    LCD_PIN_MAP lcd, lcdlat;
+....................    #byte lcd = LCD_DATA_PORT
+....................    #byte lcdlat = LCD_DATA_PORT
+.................... #elif defined(__PCM__)
+....................    LCD_PIN_MAP lcd, lcdlat, lcdtris;
+....................    #byte lcd = LCD_DATA_PORT
+....................    #byte lcdlat = LCD_DATA_PORT
+....................    #byte lcdtris = LCD_DATA_PORT+0x80
+.................... #elif defined(__PCH__)
+....................    LCD_PIN_MAP lcd, lcdlat, lcdtris;
+....................    #byte lcd = LCD_DATA_PORT
+....................    #byte lcdlat = LCD_DATA_PORT+9
+....................    #byte lcdtris = LCD_DATA_PORT+0x12
+.................... #elif defined(__PCD__)
+....................    LCD_PIN_MAP lcd, lcdlat, lcdtris;
+....................    #word lcd = LCD_DATA_PORT
+....................    #word lcdlat = LCD_DATA_PORT+2
+....................    #word lcdtris = LCD_DATA_PORT-0x02
+.................... #endif
+.................... #endif   //LCD_DATA4 not defined
+.................... 
+.................... #ifndef LCD_TYPE
+....................    #define LCD_TYPE 2           // 0=5x7, 1=5x10, 2=2 lines
+.................... #endif
+.................... 
+.................... #ifndef LCD_LINE_TWO
+....................    #define LCD_LINE_TWO 0x40    // LCD RAM address for the second line
+.................... #endif
+.................... 
+.................... #ifndef LCD_LINE_LENGTH
+....................    #define LCD_LINE_LENGTH 20
+.................... #endif
+.................... 
+.................... unsigned int8 lcd_read_nibble(void);
+.................... 
+.................... unsigned int8 lcd_read_byte(void)
+.................... {
+....................    unsigned int8 low,high;
+.................... 
+....................  #if defined(__PCB__)
+....................    set_tris_lcd(LCD_INPUT_MAP);
+....................  #else
+....................   #if (defined(LCD_DATA4) && defined(LCD_DATA5) && defined(LCD_DATA6) && defined(LCD_DATA7))
+....................    output_float(LCD_DATA4);
+*
+008D:  BSF    08.4
+....................    output_float(LCD_DATA5);
+008E:  BSF    08.5
+....................    output_float(LCD_DATA6);
+008F:  BSF    08.6
+....................    output_float(LCD_DATA7);
+0090:  BSF    08.7
+....................   #else
+....................    lcdtris.data = 0xF;
+....................   #endif
+....................  #endif
+....................         
+....................    lcd_output_rw(1);
+0091:  BCF    03.5
+0092:  BSF    09.2
+0093:  BSF    03.5
+0094:  BCF    09.2
+....................    delay_cycles(1);
+0095:  NOP
+....................    lcd_output_enable(1);
+0096:  BCF    03.5
+0097:  BSF    09.0
+0098:  BSF    03.5
+0099:  BCF    09.0
+....................    delay_cycles(1);
+009A:  NOP
+....................    high = lcd_read_nibble();
+009B:  BCF    03.5
+009C:  CALL   054
+009D:  MOVF   78,W
+009E:  MOVWF  31
+....................       
+....................    lcd_output_enable(0);
+009F:  BCF    09.0
+00A0:  BSF    03.5
+00A1:  BCF    09.0
+....................    delay_cycles(1);
+00A2:  NOP
+....................    lcd_output_enable(1);
+00A3:  BCF    03.5
+00A4:  BSF    09.0
+00A5:  BSF    03.5
+00A6:  BCF    09.0
+....................    delay_us(1);
+00A7:  GOTO   0A8
+00A8:  GOTO   0A9
+....................    low = lcd_read_nibble();
+00A9:  BCF    03.5
+00AA:  CALL   054
+00AB:  MOVF   78,W
+00AC:  MOVWF  30
+....................       
+....................    lcd_output_enable(0);
+00AD:  BCF    09.0
+00AE:  BSF    03.5
+00AF:  BCF    09.0
+.................... 
+....................  #if defined(__PCB__)
+....................    set_tris_lcd(LCD_OUTPUT_MAP);
+....................  #else
+....................   #if (defined(LCD_DATA4) && defined(LCD_DATA5) && defined(LCD_DATA6) && defined(LCD_DATA7))
+....................    output_drive(LCD_DATA4);
+00B0:  BCF    08.4
+....................    output_drive(LCD_DATA5);
+00B1:  BCF    08.5
+....................    output_drive(LCD_DATA6);
+00B2:  BCF    08.6
+....................    output_drive(LCD_DATA7);
+00B3:  BCF    08.7
+....................   #else
+....................    lcdtris.data = 0x0;
+....................   #endif
+....................  #endif
+.................... 
+....................    return( (high<<4) | low);
+00B4:  BCF    03.5
+00B5:  SWAPF  31,W
+00B6:  MOVWF  77
+00B7:  MOVLW  F0
+00B8:  ANDWF  77,F
+00B9:  MOVF   77,W
+00BA:  IORWF  30,W
+00BB:  MOVWF  78
+.................... }
+.................... 
+.................... unsigned int8 lcd_read_nibble(void)
+.................... {
+....................   #if (defined(LCD_DATA4) && defined(LCD_DATA5) && defined(LCD_DATA6) && defined(LCD_DATA7))
+*
+0054:  CLRF   32
+....................    unsigned int8 n = 0x00;
+.................... 
+....................    /* Read the data port */
+....................    n |= input(LCD_DATA4);
+0055:  BSF    03.5
+0056:  BSF    08.4
+0057:  MOVLW  00
+0058:  BCF    03.5
+0059:  BTFSC  08.4
+005A:  MOVLW  01
+005B:  IORWF  32,F
+....................    n |= input(LCD_DATA5) << 1;
+005C:  BSF    03.5
+005D:  BSF    08.5
+005E:  MOVLW  00
+005F:  BCF    03.5
+0060:  BTFSC  08.5
+0061:  MOVLW  01
+0062:  MOVWF  77
+0063:  BCF    03.0
+0064:  RLF    77,F
+0065:  MOVF   77,W
+0066:  IORWF  32,F
+....................    n |= input(LCD_DATA6) << 2;
+0067:  BSF    03.5
+0068:  BSF    08.6
+0069:  MOVLW  00
+006A:  BCF    03.5
+006B:  BTFSC  08.6
+006C:  MOVLW  01
+006D:  MOVWF  77
+006E:  RLF    77,F
+006F:  RLF    77,F
+0070:  MOVLW  FC
+0071:  ANDWF  77,F
+0072:  MOVF   77,W
+0073:  IORWF  32,F
+....................    n |= input(LCD_DATA7) << 3;
+0074:  BSF    03.5
+0075:  BSF    08.7
+0076:  MOVLW  00
+0077:  BCF    03.5
+0078:  BTFSC  08.7
+0079:  MOVLW  01
+007A:  MOVWF  77
+007B:  RLF    77,F
+007C:  RLF    77,F
+007D:  RLF    77,F
+007E:  MOVLW  F8
+007F:  ANDWF  77,F
+0080:  MOVF   77,W
+0081:  IORWF  32,F
+....................    
+....................    return(n);
+0082:  MOVF   32,W
+0083:  MOVWF  78
+....................   #else
+0084:  RETURN
+....................    return(lcd.data);
+....................   #endif
+.................... }
+.................... 
+.................... void lcd_send_nibble(unsigned int8 n)
+.................... {
+....................   #if (defined(LCD_DATA4) && defined(LCD_DATA5) && defined(LCD_DATA6) && defined(LCD_DATA7))
+....................    /* Write to the data port */
+....................    output_bit(LCD_DATA4, bit_test(n, 0));
+*
+0025:  BTFSC  31.0
+0026:  GOTO   029
+0027:  BCF    08.4
+0028:  GOTO   02A
+0029:  BSF    08.4
+002A:  BSF    03.5
+002B:  BCF    08.4
+....................    output_bit(LCD_DATA5, bit_test(n, 1));
+002C:  BCF    03.5
+002D:  BTFSC  31.1
+002E:  GOTO   031
+002F:  BCF    08.5
+0030:  GOTO   032
+0031:  BSF    08.5
+0032:  BSF    03.5
+0033:  BCF    08.5
+....................    output_bit(LCD_DATA6, bit_test(n, 2));
+0034:  BCF    03.5
+0035:  BTFSC  31.2
+0036:  GOTO   039
+0037:  BCF    08.6
+0038:  GOTO   03A
+0039:  BSF    08.6
+003A:  BSF    03.5
+003B:  BCF    08.6
+....................    output_bit(LCD_DATA7, bit_test(n, 3));
+003C:  BCF    03.5
+003D:  BTFSC  31.3
+003E:  GOTO   041
+003F:  BCF    08.7
+0040:  GOTO   042
+0041:  BSF    08.7
+0042:  BSF    03.5
+0043:  BCF    08.7
+....................   #else      
+....................    lcdlat.data = n;
+....................   #endif
+....................       
+....................    delay_cycles(1);
+0044:  NOP
+....................    lcd_output_enable(1);
+0045:  BCF    03.5
+0046:  BSF    09.0
+0047:  BSF    03.5
+0048:  BCF    09.0
+....................    delay_us(2);
+0049:  MOVLW  02
+004A:  MOVWF  77
+004B:  DECFSZ 77,F
+004C:  GOTO   04B
+004D:  NOP
+....................    lcd_output_enable(0);
+004E:  BCF    03.5
+004F:  BCF    09.0
+0050:  BSF    03.5
+0051:  BCF    09.0
+0052:  BCF    03.5
+0053:  RETURN
+.................... }
+.................... 
+.................... void lcd_send_byte(unsigned int8 address, unsigned int8 n)
+.................... {
+....................   #if defined(__PCB__)
+....................    set_tris_lcd(LCD_OUTPUT_MAP);
+....................   #else
+....................    lcd_enable_tris();
+*
+0085:  BSF    03.5
+0086:  BCF    09.0
+....................    lcd_rs_tris();
+0087:  BCF    09.1
+....................    lcd_rw_tris();
+0088:  BCF    09.2
+....................   #endif
+.................... 
+....................    lcd_output_rs(0);
+0089:  BCF    03.5
+008A:  BCF    09.1
+008B:  BSF    03.5
+008C:  BCF    09.1
+....................    while ( bit_test(lcd_read_byte(),7) ) ;
+*
+00BC:  MOVF   78,W
+00BD:  MOVWF  30
+00BE:  BTFSS  30.7
+00BF:  GOTO   0C2
+00C0:  BSF    03.5
+00C1:  GOTO   08D
+....................    lcd_output_rs(address);
+00C2:  MOVF   2E,F
+00C3:  BTFSS  03.2
+00C4:  GOTO   0C7
+00C5:  BCF    09.1
+00C6:  GOTO   0C8
+00C7:  BSF    09.1
+00C8:  BSF    03.5
+00C9:  BCF    09.1
+....................    delay_cycles(1);
+00CA:  NOP
+....................    lcd_output_rw(0);
+00CB:  BCF    03.5
+00CC:  BCF    09.2
+00CD:  BSF    03.5
+00CE:  BCF    09.2
+....................    delay_cycles(1);
+00CF:  NOP
+....................    lcd_output_enable(0);
+00D0:  BCF    03.5
+00D1:  BCF    09.0
+00D2:  BSF    03.5
+00D3:  BCF    09.0
+....................    lcd_send_nibble(n >> 4);
+00D4:  BCF    03.5
+00D5:  SWAPF  2F,W
+00D6:  MOVWF  30
+00D7:  MOVLW  0F
+00D8:  ANDWF  30,F
+00D9:  MOVF   30,W
+00DA:  MOVWF  31
+00DB:  CALL   025
+....................    lcd_send_nibble(n & 0xf);
+00DC:  MOVF   2F,W
+00DD:  ANDLW  0F
+00DE:  MOVWF  30
+00DF:  MOVWF  31
+00E0:  CALL   025
+00E1:  RETURN
+.................... }
+.................... 
+.................... #if defined(LCD_EXTENDED_NEWLINE)
+.................... unsigned int8 g_LcdX, g_LcdY;
+.................... #endif
+.................... 
+.................... void lcd_init(void) 
+.................... {
+....................    unsigned int8 i;
+....................    unsigned int8 LCD_INIT_STRING[4] = {0x20 | (LCD_TYPE << 2), 0xc, 1, 6};
+00E2:  MOVLW  28
+00E3:  MOVWF  26
+00E4:  MOVLW  0C
+00E5:  MOVWF  27
+00E6:  MOVLW  01
+00E7:  MOVWF  28
+00E8:  MOVLW  06
+00E9:  MOVWF  29
+....................                              // These bytes need to be sent to the LCD
+....................                              // to start it up.
+....................    
+.................... 
+....................    lcd_output_enable(0);
+00EA:  BCF    09.0
+00EB:  BSF    03.5
+00EC:  BCF    09.0
+....................    lcd_output_rs(0);
+00ED:  BCF    03.5
+00EE:  BCF    09.1
+00EF:  BSF    03.5
+00F0:  BCF    09.1
+....................    lcd_output_rw(0);
+00F1:  BCF    03.5
+00F2:  BCF    09.2
+00F3:  BSF    03.5
+00F4:  BCF    09.2
+.................... 
+....................  #if defined(__PCB__)
+....................    set_tris_lcd(LCD_OUTPUT_MAP);
+....................  #else
+....................   #if (defined(LCD_DATA4) && defined(LCD_DATA5) && defined(LCD_DATA6) && defined(LCD_DATA7))
+....................    output_drive(LCD_DATA4);
+00F5:  BCF    08.4
+....................    output_drive(LCD_DATA5);
+00F6:  BCF    08.5
+....................    output_drive(LCD_DATA6);
+00F7:  BCF    08.6
+....................    output_drive(LCD_DATA7);
+00F8:  BCF    08.7
+....................   #else
+....................    lcdtris.data = 0x0;
+....................   #endif
+....................    lcd_enable_tris();
+00F9:  BCF    09.0
+....................    lcd_rs_tris();
+00FA:  BCF    09.1
+....................    lcd_rw_tris();
+00FB:  BCF    09.2
+....................  #endif
+....................     
+....................    delay_ms(15);
+00FC:  MOVLW  0F
+00FD:  BCF    03.5
+00FE:  MOVWF  2A
+00FF:  CALL   010
+....................    for(i=1;i<=3;++i)
+0100:  MOVLW  01
+0101:  MOVWF  25
+0102:  MOVF   25,W
+0103:  SUBLW  03
+0104:  BTFSS  03.0
+0105:  GOTO   10E
+....................    {
+....................        lcd_send_nibble(3);
+0106:  MOVLW  03
+0107:  MOVWF  31
+0108:  CALL   025
+....................        delay_ms(5);
+0109:  MOVLW  05
+010A:  MOVWF  2A
+010B:  CALL   010
+010C:  INCF   25,F
+010D:  GOTO   102
+....................    }
+....................    
+....................    lcd_send_nibble(2);
+010E:  MOVLW  02
+010F:  MOVWF  31
+0110:  CALL   025
+....................    delay_ms(5);
+0111:  MOVLW  05
+0112:  MOVWF  2A
+0113:  CALL   010
+....................    for(i=0;i<=3;++i)
+0114:  CLRF   25
+0115:  MOVF   25,W
+0116:  SUBLW  03
+0117:  BTFSS  03.0
+0118:  GOTO   125
+....................       lcd_send_byte(0,LCD_INIT_STRING[i]);
+0119:  MOVLW  26
+011A:  ADDWF  25,W
+011B:  MOVWF  04
+011C:  BCF    03.7
+011D:  MOVF   00,W
+011E:  MOVWF  2A
+011F:  CLRF   2E
+0120:  MOVF   2A,W
+0121:  MOVWF  2F
+0122:  CALL   085
+.................... 
+....................   #if defined(LCD_EXTENDED_NEWLINE)
+0123:  INCF   25,F
+0124:  GOTO   115
+0125:  BCF    0A.3
+0126:  BCF    0A.4
+0127:  GOTO   284 (RETURN)
+....................    g_LcdX = 0;
+....................    g_LcdY = 0;
+....................   #endif
+.................... }
+.................... 
+.................... void lcd_gotoxy(unsigned int8 x, unsigned int8 y)
+.................... {
+....................    unsigned int8 address;
+....................    
+....................    if(y!=1)
+0128:  DECFSZ 2B,W
+0129:  GOTO   12B
+012A:  GOTO   12E
+....................       address=LCD_LINE_TWO;
+012B:  MOVLW  40
+012C:  MOVWF  2C
+012D:  GOTO   12F
+....................    else
+....................       address=0;
+012E:  CLRF   2C
+....................      
+....................    address+=x-1;
+012F:  MOVLW  01
+0130:  SUBWF  2A,W
+0131:  ADDWF  2C,F
+....................    lcd_send_byte(0,0x80|address);
+0132:  MOVF   2C,W
+0133:  IORLW  80
+0134:  MOVWF  2D
+0135:  CLRF   2E
+0136:  MOVF   2D,W
+0137:  MOVWF  2F
+0138:  CALL   085
+.................... 
+....................   #if defined(LCD_EXTENDED_NEWLINE)
+0139:  RETURN
+....................    g_LcdX = x - 1;
+....................    g_LcdY = y - 1;
+....................   #endif
+.................... }
+.................... 
+.................... void lcd_putc(char c)
+.................... {
+....................    switch (c)
+013A:  MOVF   29,W
+013B:  XORLW  07
+013C:  BTFSC  03.2
+013D:  GOTO   148
+013E:  XORLW  0B
+013F:  BTFSC  03.2
+0140:  GOTO   14D
+0141:  XORLW  06
+0142:  BTFSC  03.2
+0143:  GOTO   155
+0144:  XORLW  02
+0145:  BTFSC  03.2
+0146:  GOTO   15B
+0147:  GOTO   160
+....................    {
+....................       case '\a'   :  lcd_gotoxy(1,1);     break;
+0148:  MOVLW  01
+0149:  MOVWF  2A
+014A:  MOVWF  2B
+014B:  CALL   128
+014C:  GOTO   165
+.................... 
+....................       case '\f'   :  lcd_send_byte(0,1);
+014D:  CLRF   2E
+014E:  MOVLW  01
+014F:  MOVWF  2F
+0150:  CALL   085
+....................                      delay_ms(2);
+0151:  MOVLW  02
+0152:  MOVWF  2A
+0153:  CALL   010
+....................                     #if defined(LCD_EXTENDED_NEWLINE)
+....................                      g_LcdX = 0;
+....................                      g_LcdY = 0;
+....................                     #endif
+....................                      break;
+0154:  GOTO   165
+.................... 
+....................      #if defined(LCD_EXTENDED_NEWLINE)
+....................       case '\r'   :  lcd_gotoxy(1, g_LcdY+1);   break;
+....................       case '\n'   :
+....................          while (g_LcdX++ < LCD_LINE_LENGTH)
+....................          {
+....................             lcd_send_byte(1, ' ');
+....................          }
+....................          lcd_gotoxy(1, g_LcdY+2);
+....................          break;
+....................      #else
+....................       case '\n'   : lcd_gotoxy(1,2);        break;
+0155:  MOVLW  01
+0156:  MOVWF  2A
+0157:  MOVLW  02
+0158:  MOVWF  2B
+0159:  CALL   128
+015A:  GOTO   165
+....................      #endif
+....................      
+....................       case '\b'   : lcd_send_byte(0,0x10);  break;
+015B:  CLRF   2E
+015C:  MOVLW  10
+015D:  MOVWF  2F
+015E:  CALL   085
+015F:  GOTO   165
+....................      
+....................      #if defined(LCD_EXTENDED_NEWLINE)
+....................       default     : 
+....................          if (g_LcdX < LCD_LINE_LENGTH)
+....................          {
+....................             lcd_send_byte(1, c);
+....................             g_LcdX++;
+....................          }
+....................          break;
+....................      #else
+....................       default     : lcd_send_byte(1,c);     break;
+0160:  MOVLW  01
+0161:  MOVWF  2E
+0162:  MOVF   29,W
+0163:  MOVWF  2F
+0164:  CALL   085
+....................      #endif
+....................    }
+0165:  RETURN
+.................... }
+....................  
+.................... char lcd_getc(unsigned int8 x, unsigned int8 y)
+.................... {
+....................    char value;
+.................... 
+....................    lcd_gotoxy(x,y);
+....................    while ( bit_test(lcd_read_byte(),7) ); // wait until busy flag is low
+....................    lcd_output_rs(1);
+....................    value = lcd_read_byte();
+....................    lcd_output_rs(0);
+....................    
+....................    return(value);
+.................... }
+.................... 
+.................... // write a custom character to the ram
+.................... // which is 0-7 and specifies which character array we are modifying.
+.................... // ptr points to an array of 8 bytes, where each byte is the next row of
+.................... //    pixels.  only bits 0-4 are used.  the last row is the cursor row, and
+.................... //    usually you will want to leave this byte 0x00.
+.................... void lcd_set_cgram_char(unsigned int8 which, unsigned int8 *ptr)
+.................... {
+....................    unsigned int i;
+.................... 
+....................    which <<= 3;
+....................    which &= 0x38;
+.................... 
+....................    lcd_send_byte(0, 0x40 | which);  //set cgram address
+.................... 
+....................    for(i=0; i<8; i++)
+....................    {
+....................       lcd_send_byte(1, *ptr++);
+....................    }
+....................   
+....................    #if defined(LCD_EXTENDED_NEWLINE)
+....................     lcd_gotoxy(g_LcdX+1, g_LcdY+1);  //set ddram address
+....................    #endif
+.................... }
+.................... 
+.................... void lcd_cursor_on(int1 on)
+.................... {
+....................    if (on)
+....................    {
+....................       lcd_send_byte(0,0x0F);           //turn LCD cursor ON
+....................    }
+....................    else
+....................    {
+....................       lcd_send_byte(0,0x0C);           //turn LCD cursor OFF
+....................    }
+.................... }
+.................... 
+.................... #endif
+.................... 
+.................... VOID MAIN()
+*
+025F:  MOVF   03,W
+0260:  ANDLW  1F
+0261:  MOVWF  03
+0262:  CLRF   20
+0263:  CLRF   21
+0264:  MOVLW  FF
+0265:  MOVWF  22
+0266:  CLRF   24
+0267:  CLRF   23
+0268:  BSF    03.5
+0269:  BSF    03.6
+026A:  MOVF   09,W
+026B:  ANDLW  C0
+026C:  MOVWF  09
+026D:  BCF    03.6
+026E:  BCF    1F.4
+026F:  BCF    1F.5
+0270:  MOVLW  00
+0271:  BSF    03.6
+0272:  MOVWF  08
+0273:  BCF    03.5
+0274:  CLRF   07
+0275:  CLRF   08
+0276:  CLRF   09
+0277:  BCF    03.7
+.................... {
+.................... SET_TRIS_D(0);
+0278:  MOVLW  00
+0279:  BSF    03.5
+027A:  BCF    03.6
+027B:  MOVWF  08
+.................... SET_TRIS_E(0);
+027C:  BCF    09.0
+027D:  BCF    09.1
+027E:  BCF    09.2
+027F:  BCF    09.3
+.................... SET_TRIS_B(0XFF);
+0280:  MOVLW  FF
+0281:  MOVWF  06
+.................... LCD_INIT();
+0282:  BCF    03.5
+0283:  GOTO   0E2
+.................... SETUP_TIMER_2(T2_DIV_BY_16,199,1);
+0284:  MOVLW  00
+0285:  MOVWF  78
+0286:  IORLW  06
+0287:  MOVWF  12
+0288:  MOVLW  C7
+0289:  BSF    03.5
+028A:  MOVWF  12
+.................... SET_TIMER2(0);
+028B:  BCF    03.5
+028C:  CLRF   11
+.................... SETUP_CCP1(CCP_OFF);
+028D:  MOVLW  F0
+028E:  ANDWF  17,F
+.................... OUTPUT_LOW(PIN_C2);
+028F:  BCF    22.2
+0290:  MOVF   22,W
+0291:  BSF    03.5
+0292:  MOVWF  07
+0293:  BCF    03.5
+0294:  BCF    07.2
+.................... WHILE(TRUE)
+.................... {
+.................... IF(!INPUT(LEVEL))
+0295:  BSF    03.5
+0296:  BSF    06.0
+0297:  BCF    03.5
+0298:  BTFSC  06.0
+0299:  GOTO   2AA
+.................... {
+.................... DELAY_MS(50);
+029A:  MOVLW  32
+029B:  MOVWF  2A
+029C:  CALL   010
+.................... L++;
+029D:  INCF   20,F
+.................... IF(L>4) L=0;
+029E:  MOVF   20,W
+029F:  SUBLW  04
+02A0:  BTFSS  03.0
+02A1:  CLRF   20
+.................... WHILE(!INPUT(LEVEL));
+02A2:  BSF    03.5
+02A3:  BSF    06.0
+02A4:  BCF    03.5
+02A5:  BTFSS  06.0
+02A6:  GOTO   2A2
+.................... DELAY_MS(50);
+02A7:  MOVLW  32
+02A8:  MOVWF  2A
+02A9:  CALL   010
+.................... }
+.................... ELSE; 
+.................... IF(L==0)
+02AA:  MOVF   20,F
+02AB:  BTFSS  03.2
+02AC:  GOTO   2C1
+.................... {
+.................... DUTY=0;
+02AD:  CLRF   21
+.................... SETUP_CCP1(CCP_PWM);
+02AE:  BCF    22.2
+02AF:  MOVF   22,W
+02B0:  BSF    03.5
+02B1:  MOVWF  07
+02B2:  BCF    03.5
+02B3:  BCF    07.2
+02B4:  MOVLW  0C
+02B5:  MOVWF  17
+02B6:  BSF    03.5
+02B7:  CLRF   1B
+02B8:  CLRF   1C
+02B9:  MOVLW  01
+02BA:  MOVWF  1D
+.................... SET_PWM1_DUTY((INT16) 0);
+02BB:  BCF    03.5
+02BC:  CLRF   15
+02BD:  MOVF   17,W
+02BE:  ANDLW  CF
+02BF:  MOVWF  17
+.................... }
+02C0:  GOTO   326
+.................... ELSE IF(L==1)
+02C1:  DECFSZ 20,W
+02C2:  GOTO   2D9
+.................... {
+.................... DUTY=40;
+02C3:  MOVLW  28
+02C4:  MOVWF  21
+.................... SETUP_CCP1(CCP_PWM);
+02C5:  BCF    22.2
+02C6:  MOVF   22,W
+02C7:  BSF    03.5
+02C8:  MOVWF  07
+02C9:  BCF    03.5
+02CA:  BCF    07.2
+02CB:  MOVLW  0C
+02CC:  MOVWF  17
+02CD:  BSF    03.5
+02CE:  CLRF   1B
+02CF:  CLRF   1C
+02D0:  MOVLW  01
+02D1:  MOVWF  1D
+.................... SET_PWM1_DUTY((INT16) 320);
+02D2:  MOVLW  50
+02D3:  BCF    03.5
+02D4:  MOVWF  15
+02D5:  MOVF   17,W
+02D6:  ANDLW  CF
+02D7:  MOVWF  17
+.................... }
+02D8:  GOTO   326
+.................... ELSE IF(L==2)
+02D9:  MOVF   20,W
+02DA:  SUBLW  02
+02DB:  BTFSS  03.2
+02DC:  GOTO   2F3
+.................... {
+.................... DUTY=50;
+02DD:  MOVLW  32
+02DE:  MOVWF  21
+.................... SETUP_CCP1(CCP_PWM);
+02DF:  BCF    22.2
+02E0:  MOVF   22,W
+02E1:  BSF    03.5
+02E2:  MOVWF  07
+02E3:  BCF    03.5
+02E4:  BCF    07.2
+02E5:  MOVLW  0C
+02E6:  MOVWF  17
+02E7:  BSF    03.5
+02E8:  CLRF   1B
+02E9:  CLRF   1C
+02EA:  MOVLW  01
+02EB:  MOVWF  1D
+.................... SET_PWM1_DUTY((INT16) 400);
+02EC:  MOVLW  64
+02ED:  BCF    03.5
+02EE:  MOVWF  15
+02EF:  MOVF   17,W
+02F0:  ANDLW  CF
+02F1:  MOVWF  17
+.................... }
+02F2:  GOTO   326
+.................... ELSE IF(L==3)
+02F3:  MOVF   20,W
+02F4:  SUBLW  03
+02F5:  BTFSS  03.2
+02F6:  GOTO   30D
+.................... {
+.................... DUTY=60;
+02F7:  MOVLW  3C
+02F8:  MOVWF  21
+.................... SETUP_CCP1(CCP_PWM);
+02F9:  BCF    22.2
+02FA:  MOVF   22,W
+02FB:  BSF    03.5
+02FC:  MOVWF  07
+02FD:  BCF    03.5
+02FE:  BCF    07.2
+02FF:  MOVLW  0C
+0300:  MOVWF  17
+0301:  BSF    03.5
+0302:  CLRF   1B
+0303:  CLRF   1C
+0304:  MOVLW  01
+0305:  MOVWF  1D
+.................... SET_PWM1_DUTY((INT16) 480);
+0306:  MOVLW  78
+0307:  BCF    03.5
+0308:  MOVWF  15
+0309:  MOVF   17,W
+030A:  ANDLW  CF
+030B:  MOVWF  17
+.................... }
+030C:  GOTO   326
+.................... ELSE IF(L==4)
+030D:  MOVF   20,W
+030E:  SUBLW  04
+030F:  BTFSS  03.2
+0310:  GOTO   326
+.................... {
+.................... DUTY=70;
+0311:  MOVLW  46
+0312:  MOVWF  21
+.................... SETUP_CCP1(CCP_PWM);
+0313:  BCF    22.2
+0314:  MOVF   22,W
+0315:  BSF    03.5
+0316:  MOVWF  07
+0317:  BCF    03.5
+0318:  BCF    07.2
+0319:  MOVLW  0C
+031A:  MOVWF  17
+031B:  BSF    03.5
+031C:  CLRF   1B
+031D:  CLRF   1C
+031E:  MOVLW  01
+031F:  MOVWF  1D
+.................... SET_PWM1_DUTY((INT16) 500);
+0320:  MOVLW  7D
+0321:  BCF    03.5
+0322:  MOVWF  15
+0323:  MOVF   17,W
+0324:  ANDLW  CF
+0325:  MOVWF  17
+.................... }
+.................... LCD_GOTOXY(1,1);
+0326:  MOVLW  01
+0327:  MOVWF  2A
+0328:  MOVWF  2B
+0329:  CALL   128
+.................... PRINTF(LCD_PUTC,"LEVEL=%01U",L);
+032A:  MOVLW  04
+032B:  BSF    03.6
+032C:  MOVWF  0D
+032D:  MOVLW  00
+032E:  MOVWF  0F
+032F:  BCF    03.0
+0330:  MOVLW  06
+0331:  BCF    03.6
+0332:  MOVWF  25
+0333:  CALL   166
+0334:  MOVF   20,W
+0335:  MOVWF  25
+0336:  MOVLW  08
+0337:  MOVWF  26
+0338:  CALL   1D2
+.................... LCD_GOTOXY(1,2);
+0339:  MOVLW  01
+033A:  MOVWF  2A
+033B:  MOVLW  02
+033C:  MOVWF  2B
+033D:  CALL   128
+.................... PRINTF(LCD_PUTC,"DUTY=%02U",DUTY);
+033E:  MOVLW  0A
+033F:  BSF    03.6
+0340:  MOVWF  0D
+0341:  MOVLW  00
+0342:  MOVWF  0F
+0343:  BCF    03.0
+0344:  MOVLW  05
+0345:  BCF    03.6
+0346:  MOVWF  25
+0347:  CALL   166
+0348:  MOVF   21,W
+0349:  MOVWF  25
+034A:  MOVLW  01
+034B:  MOVWF  26
+034C:  CALL   1D2
+.................... LCD_PUTC("%");
+034D:  MOVLW  0F
+034E:  BSF    03.6
+034F:  MOVWF  0D
+0350:  MOVLW  00
+0351:  MOVWF  0F
+0352:  BCF    03.6
+0353:  GOTO   207
+0354:  GOTO   295
+.................... }
+.................... }
+.................... 
+0355:  SLEEP
+
+Configuration Fuses:
+   Word  1: 2FE2   HS NOWDT PUT MCLR NOPROTECT NOCPD BROWNOUT IESO FCMEN NOLVP NODEBUG
+   Word  2: 3FFF   BORV40 NOWRT

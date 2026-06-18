@@ -1,0 +1,120 @@
+004-005 @WRITE_PROGRAM_MEMORY8.P1
+004-005 @READ_PROGRAM_MEMORY8.P2
+015     CCP_1_LOW
+015     CCP_1
+016     CCP_1_HIGH
+01B     CCP_2
+01B     CCP_2_LOW
+01C     CCP_2_HIGH
+020     level
+021     CAP
+022     duty
+023.0   S
+024     @TRIS_C
+025     @WRITEBITA.P1
+025     @MUL88.P2
+025     @PRINTF_U_731.P3
+025     @PSTRINGCN7_731.P4
+025     @READBITA.P5
+025     lcd_init.i
+025     MAIN.@SCRATCH1
+026     @PRINTF_U_731.P1
+026-029 lcd_init.LCD_INIT_STRING
+026     @MUL88.P1
+026-027 @READBITA.P2
+026     @WRITEBITA.P3
+026     MAIN.@SCRATCH2
+026     @PSTRINGCN7_731.@SCRATCH1
+027-028 @WRITEBITA.P1
+027     @DIV88.P2
+027-028 @MUL1616.P3
+027     @PSTRINGCN7_731.@SCRATCH2
+028     @DIV88.P1
+028     @PSTRINGCN7_731.@SCRATCH3
+029     lcd_putc.c
+029-02A @MUL1616.P1
+029     @PSTRINGCN7_731.@SCRATCH4
+029     @DIV88.@SCRATCH1
+02A     @delay_ms1.P1
+02A     lcd_gotoxy.x
+02A     lcd_init.@SCRATCH1
+02B     lcd_gotoxy.y
+02B     @MUL1616.@SCRATCH1
+02C     lcd_gotoxy.address
+02D     lcd_gotoxy.@SCRATCH1
+02E     lcd_send_byte.address
+02F     lcd_send_byte.n
+030     lcd_read_byte.low
+030     lcd_send_byte.@SCRATCH1
+031     lcd_read_byte.high
+031     lcd_send_nibble.n
+032     lcd_read_nibble.n
+032     lcd_read_byte.@SCRATCH1
+033     lcd_read_nibble.@SCRATCH1
+077     @SCRATCH
+078     @SCRATCH
+078     _RETURN_
+079     @SCRATCH
+07A     @SCRATCH
+107.6   C1OUT
+108.6   C2OUT
+10D-10E @READ_PROGRAM_MEMORY8.P1
+10D-10E @WRITE_PROGRAM_MEMORY8.P2
+
+ROM Allocation:
+000004  @const764.call
+00000A  @const774.call
+00000F  @delay_ms1
+000024  lcd_send_nibble
+000053  lcd_read_nibble
+000084  lcd_send_byte
+00008C  lcd_read_byte
+0000E1  lcd_init
+000127  @WRITEBITA
+000149  @READBITA
+000164  @MUL88
+00018B  @MUL1616
+0001A2  lcd_gotoxy
+0001B4  lcd_putc
+0001E0  @PSTRINGCN7_731
+000237  @DIV88
+00024C  @PRINTF_U_731
+000281  @cinit1
+000281  MAIN
+000299  @cinit2
+
+Project Directory:
+    D:\CCS\VXL\GIAIDE\DE11\
+
+Project Files:
+    CAU1.c                                                  [15-Thg6-25 16:36  CRC=D8DE38C1]
+    ..\..\..\..\Program\PICC\Devices\16F887.H               [07-Thg3-23 19:19  CRC=A824942D]
+    ..\..\..\..\Program\PICC\Drivers\LCD.C                  [22-Thg2-16 09:05  CRC=D1A6378A]
+
+Source signature=244F3C02
+Program memory checksum=0000
+Hex file CRC=C1DB
+
+Units:
+    D:\CCS\VXL\GIAIDE\DE11\CAU1 (main)
+
+Compiler Settings:
+    Processor:      PIC16F887
+    Pointer Size:   16
+    ADC Range:      0-255
+    Opt Level:      9
+    Short,Int,Long: UNSIGNED: 1,8,16
+    Float,Double:   32,32
+    Compile Mode:   CCS5
+
+Output Files:
+    XREF file:   CAU1.xsym
+    Errors:      CAU1.err
+    Ext Symbols: CAU1.esym
+    INHX8:       CAU1.hex
+    Symbols:     CAU1.sym
+    List:        CAU1.lst
+    Debug/COFF:  CAU1.cof
+    Project:     CAU1.ccspjt
+    Call Tree:   CAU1.tre
+    Statistics:  CAU1.STA

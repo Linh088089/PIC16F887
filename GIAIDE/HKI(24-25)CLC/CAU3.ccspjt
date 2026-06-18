@@ -1,0 +1,45 @@
+[PROJECT]
+Target=CAU3.hex
+Processor_Text=PIC16F887
+CCSVersion=5.119
+Compiler=PCM
+[Target Data]
+FileList=CAU3.c
+[CAU3.c]
+Type=4
+[mru-list]
+1=CAU3.c
+
+[defines]
+buildcount=8
+
+[ProjectLog]
+Days=1
+D1=24-06-2025
+D1_L=9
+D1_L1=[51134]Started Editing.
+D1_L2=[51634]Stopped Editing.
+D1_L3=[51740]Started Editing.
+D1_L4=[51989]Stopped Editing.
+TotalEdit=10
+TotalDebug=0
+D1_E=10
+D1_D=0
+D1_L5=[51989]Project Closed.
+D1_L6=[52114]Project Opened.
+D1_L7=[52508]Started Editing.
+D1_L8=[52615]Stopped Editing.
+D1_L9=[52615]Project Closed.
+
+[Opened Files]
+1=CAU3.c
+t1=3
+2=..\DE3\CAU3.c
+t2=38
+Count=2
+
+[fileformats]
+forcecoff=0
+[Units]
+Count=1
+1=CAU3 (main)

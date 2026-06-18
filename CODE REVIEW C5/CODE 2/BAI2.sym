@@ -1,0 +1,108 @@
+004-005 @WRITE_PROGRAM_MEMORY8.P1
+004-005 @READ_PROGRAM_MEMORY8.P2
+015     CCP_1
+015     CCP_1_LOW
+016     CCP_1_HIGH
+01B     CCP_2_LOW
+01B     CCP_2
+01C     CCP_2_HIGH
+020.0   STATUS
+021     S_SET
+022     S_DIS
+023     @TRIS_C
+024     lcd_init.i
+024     @PRINTF_U_731.P1
+024     @PSTRINGCN7_731.P2
+024     MAIN.@SCRATCH1
+025-028 lcd_init.LCD_INIT_STRING
+025     @PRINTF_U_731.P1
+025     @PSTRINGCN7_731.@SCRATCH1
+026     @DIV88.P1
+026     @PSTRINGCN7_731.@SCRATCH2
+027     @DIV88.P1
+027     @PSTRINGCN7_731.@SCRATCH3
+028     lcd_putc.c
+028     @PSTRINGCN7_731.@SCRATCH4
+028     @DIV88.@SCRATCH1
+029     lcd_gotoxy.x
+029     @delay_ms1.P1
+029     lcd_init.@SCRATCH1
+02A     lcd_gotoxy.y
+02B     lcd_gotoxy.address
+02C     lcd_gotoxy.@SCRATCH1
+02D     lcd_send_byte.address
+02E     lcd_send_byte.n
+02F     lcd_read_byte.low
+02F     lcd_send_byte.@SCRATCH1
+030     lcd_read_byte.high
+030     lcd_send_nibble.n
+031     lcd_read_nibble.n
+031     lcd_read_byte.@SCRATCH1
+032     lcd_read_nibble.@SCRATCH1
+077     @SCRATCH
+078     @SCRATCH
+078     _RETURN_
+079     @SCRATCH
+07A     @SCRATCH
+107.6   C1OUT
+108.6   C2OUT
+10D-10E @READ_PROGRAM_MEMORY8.P1
+10D-10E @WRITE_PROGRAM_MEMORY8.P2
+
+ROM Allocation:
+000004  MA7DOAN.call
+000008  MA7DOAN.data
+000012  @const753.call
+00001B  @const762.call
+000025  @const763.call
+00002E  @const764.call
+000038  @delay_ms1
+00004C  lcd_send_nibble
+00007A  lcd_read_nibble
+0000AB  lcd_send_byte
+0000B3  lcd_read_byte
+000109  lcd_init
+00014F  lcd_gotoxy
+000161  lcd_putc
+00018D  @PSTRINGCN7_731
+0001E4  @DIV88
+0001F9  @PRINTF_U_731
+00022E  MAIN
+00022E  @cinit1
+000245  @cinit2
+
+Project Directory:
+    D:\CCS\VXL\CODE REVIEW C5\CODE 2\
+
+Project Files:
+    BAI2.c                                                  [02-Thg6-25 10:17  CRC=2B51AC25]
+    ..\..\..\..\Program\PICC\Devices\16F887.H               [07-Thg3-23 19:19  CRC=A824942D]
+    ..\..\..\..\Program\PICC\Drivers\LCD.C                  [22-Thg2-16 09:05  CRC=D1A6378A]
+
+Source signature=76C2AF66
+Program memory checksum=0000
+Hex file CRC=1598
+
+Units:
+    D:\CCS\VXL\CODE REVIEW C5\CODE 2\BAI2 (main)
+
+Compiler Settings:
+    Processor:      PIC16F887
+    Pointer Size:   16
+    ADC Range:      0-255
+    Opt Level:      9
+    Short,Int,Long: UNSIGNED: 1,8,16
+    Float,Double:   32,32
+    Compile Mode:   CCS5
+
+Output Files:
+    XREF file:   BAI2.xsym
+    Errors:      BAI2.err
+    Ext Symbols: BAI2.esym
+    INHX8:       BAI2.hex
+    Symbols:     BAI2.sym
+    List:        BAI2.lst
+    Debug/COFF:  BAI2.cof
+    Project:     BAI2.ccspjt
+    Call Tree:   BAI2.tre
+    Statistics:  BAI2.STA

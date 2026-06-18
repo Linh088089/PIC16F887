@@ -1,0 +1,9 @@
+ÀÄDEM 0 DEN 99 LED 7 DOAN
+   ÀÄMAIN  0/74  Ram=1
+      ÃÄ@cinit1  (Inline)  Ram=0
+      ÃÄ@cinit2  (Inline)  Ram=0
+      ÃÄ@DIV88  0/21  Ram=3
+      ÃÄ@const708  0/14  Ram=0
+      ÃÄ@DIV88  0/21  Ram=3
+      ÃÄ@const708  0/14  Ram=0
+      ÀÄ@delay_ms1  0/22  Ram=1

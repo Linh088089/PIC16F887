@@ -1,0 +1,32 @@
+[PROJECT]
+Target=BAI1.hex
+Processor_Text=PIC16F887
+CCSVersion=5.115
+Compiler=PCM
+[Target Data]
+FileList=BAI1.c
+[BAI1.c]
+Type=4
+[mru-list]
+1=BAI1.c
+
+[defines]
+buildcount=4
+
+[Opened Files]
+1=BAI1.c
+t1=1
+Count=2
+2=CODE 2\BAI2.c
+t2=1
+[Units]
+Count=1
+1=BAI1 (main)
+
+[ProjectLog]
+Days=1
+D1=24-05-2025
+D1_L=3
+D1_L1=[41937]Stopped Editing.
+D1_L2=[42443]Started Editing.
+D1_L3=[42496]Project Closed.

@@ -1,0 +1,171 @@
+CCS PCM C Compiler, Version 5.119, 43599               16-Thg7-25 19:38
+
+               Filename:   D:\CCS\VXL\GIAIDE\HKII(24-25)\CAU1.lst
+
+               ROM used:   99 words (1%)
+                           Largest free fragment is 2048
+               RAM used:   7 (2%) at main() level
+                           8 (2%) worst case
+               Stack used: 0 locations
+               Stack size: 8
+
+*
+0000:  MOVLW  00
+0001:  MOVWF  0A
+0002:  GOTO   01A
+0003:  NOP
+.................... #INCLUDE<16F887.H>
+.................... //////////// Standard Header file for the PIC16F887 device ////////////////
+.................... ///////////////////////////////////////////////////////////////////////////
+.................... ////        (C) Copyright 1996, 2020 Custom Computer Services          ////
+.................... //// This source code may only be used by licensed users of the CCS C  ////
+.................... //// compiler.  This source code may only be distributed to other      ////
+.................... //// licensed users of the CCS C compiler.  No other use, reproduction ////
+.................... //// or distribution is permitted without written permission.          ////
+.................... //// Derivative programs created using this software in object code    ////
+.................... //// form are not restricted in any way.                               ////
+.................... ///////////////////////////////////////////////////////////////////////////
+.................... #device PIC16F887
+.................... 
+.................... #list
+.................... 
+.................... #FUSES HS,PUT
+.................... #USE DELAY(CLOCK=20M)
+0004:  MOVLW  22
+0005:  MOVWF  04
+0006:  BCF    03.7
+0007:  MOVF   00,W
+0008:  BTFSC  03.2
+0009:  GOTO   017
+000A:  MOVLW  06
+000B:  MOVWF  78
+000C:  CLRF   77
+000D:  DECFSZ 77,F
+000E:  GOTO   00D
+000F:  DECFSZ 78,F
+0010:  GOTO   00C
+0011:  MOVLW  7B
+0012:  MOVWF  77
+0013:  DECFSZ 77,F
+0014:  GOTO   013
+0015:  DECFSZ 00,F
+0016:  GOTO   00A
+0017:  BCF    0A.3
+0018:  BCF    0A.4
+0019:  GOTO   055 (RETURN)
+.................... #DEFINE LED PIN_B0
+.................... #DEFINE SW PIN_B1
+.................... #DEFINE ON PIN_B2
+.................... #DEFINE OFF PIN_B3
+.................... INT1 S=1;
+.................... INT1 A;
+.................... VOID MAIN()
+001A:  MOVF   03,W
+001B:  ANDLW  1F
+001C:  MOVWF  03
+001D:  BSF    20.0
+001E:  BSF    03.5
+001F:  BSF    03.6
+0020:  MOVF   09,W
+0021:  ANDLW  C0
+0022:  MOVWF  09
+0023:  BCF    03.6
+0024:  BCF    1F.4
+0025:  BCF    1F.5
+0026:  MOVLW  00
+0027:  BSF    03.6
+0028:  MOVWF  08
+0029:  BCF    03.5
+002A:  CLRF   07
+002B:  CLRF   08
+002C:  CLRF   09
+002D:  BCF    03.7
+.................... {
+.................... SET_TRIS_B(0XFE);
+002E:  MOVLW  FE
+002F:  BSF    03.5
+0030:  BCF    03.6
+0031:  MOVWF  06
+.................... OUTPUT_LOW(LED);
+0032:  BCF    06.0
+0033:  BCF    03.5
+0034:  BCF    06.0
+.................... WHILE(TRUE)
+.................... {
+.................... A=INPUT(SW);
+0035:  BSF    03.5
+0036:  BSF    06.1
+0037:  BCF    03.5
+0038:  BCF    20.1
+0039:  BTFSC  06.1
+003A:  BSF    20.1
+.................... IF(!INPUT(ON))
+003B:  BSF    03.5
+003C:  BSF    06.2
+003D:  BCF    03.5
+003E:  BTFSC  06.2
+003F:  GOTO   042
+.................... {
+.................... S=0;
+0040:  BCF    20.0
+.................... }
+0041:  GOTO   047
+.................... ELSE IF(!INPUT(OFF))
+0042:  BSF    03.5
+0043:  BSF    06.3
+0044:  BCF    03.5
+0045:  BTFSS  06.3
+.................... {
+.................... S=1;
+0046:  BSF    20.0
+.................... }
+.................... IF(S==0)
+0047:  BTFSC  20.0
+0048:  GOTO   05D
+.................... {
+.................... IF(A==0)
+0049:  BTFSC  20.1
+004A:  GOTO   058
+.................... {
+.................... OUTPUT_TOGGLE(LED);
+004B:  BSF    03.5
+004C:  BCF    06.0
+004D:  MOVLW  01
+004E:  BCF    03.5
+004F:  XORWF  06,F
+.................... DELAY_MS(500);
+0050:  MOVLW  02
+0051:  MOVWF  21
+0052:  MOVLW  FA
+0053:  MOVWF  22
+0054:  GOTO   004
+0055:  DECFSZ 21,F
+0056:  GOTO   052
+.................... }
+0057:  GOTO   05C
+.................... ELSE
+.................... {
+.................... OUTPUT_HIGH(LED);
+0058:  BSF    03.5
+0059:  BCF    06.0
+005A:  BCF    03.5
+005B:  BSF    06.0
+.................... }
+.................... }
+005C:  GOTO   061
+.................... ELSE
+.................... {
+.................... OUTPUT_LOW(LED);
+005D:  BSF    03.5
+005E:  BCF    06.0
+005F:  BCF    03.5
+0060:  BCF    06.0
+.................... }
+0061:  GOTO   035
+.................... }
+.................... }
+0062:  SLEEP
+
+Configuration Fuses:
+   Word  1: 2FE2   HS NOWDT PUT MCLR NOPROTECT NOCPD BROWNOUT IESO FCMEN NOLVP NODEBUG
+   Word  2: 3FFF   BORV40 NOWRT

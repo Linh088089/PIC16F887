@@ -1,0 +1,50 @@
+[PROJECT]
+Target=BAI5.hex
+Processor_Text=PIC16F887
+CCSVersion=5.115
+Compiler=PCM
+[Target Data]
+FileList=BAI5.c
+[BAI5.c]
+Type=4
+[mru-list]
+1=BAI5.c
+
+[defines]
+buildcount=2
+
+[ProjectLog]
+Days=2
+D1=06-06-2025
+D1_L=3
+D1_L1=[70943]Started Editing.
+D1_L2=[73481]Stopped Editing.
+TotalEdit=38
+TotalDebug=0
+D1_E=38
+D1_D=0
+D1_L3=[82264]Project Closed.
+D2=07-06-2025
+D2_L=5
+D2_L1=[32041]Project Opened.
+D2_L2=[32044]Project Closed.
+D2_L3=[32048]Project Opened.
+D2_L4=[33204]Started Editing.
+D2_L5=[33589]Project Closed.
+
+[Opened Files]
+1=BAI5.c
+t1=1
+2=..\..\CODE ADC\CODE 1\BAI1.c
+t2=1
+3=..\CODE 4\BAI4.c
+t3=1
+4=BAI5.c
+t4=1
+Count=2
+[Units]
+Count=1
+1=BAI5 (main)
+
+[fileformats]
+forcecoff=0

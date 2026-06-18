@@ -1,0 +1,5 @@
+Compiling D:\CCS\VXL\CODE LED 7 DOAN\LED QUET\ON1\CODE8 on 04-Thg7-25 at 20:14
+>>> Warning 202 "D:\CCS\VXL\CODE LED 7 DOAN\LED QUET\ON1\CODE8.c" Line 8(15,19): Variable never used:   mode
+      Memory usage:   ROM=2%      RAM=2% - 2%
+      0 Errors,  1 Warnings.
+Build Successful.

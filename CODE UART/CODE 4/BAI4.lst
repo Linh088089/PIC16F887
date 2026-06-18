@@ -1,0 +1,165 @@
+CCS PCM C Compiler, Version 5.119, 43599               29-Thg6-25 08:46
+
+               Filename:   D:\CCS\VXL\CODE UART\CODE 4\BAI4.lst
+
+               ROM used:   98 words (1%)
+                           Largest free fragment is 2048
+               RAM used:   8 (2%) at main() level
+                           8 (2%) worst case
+               Stack used: 0 locations
+               Stack size: 8
+
+*
+0000:  MOVLW  00
+0001:  MOVWF  0A
+0002:  GOTO   004
+0003:  NOP
+.................... #INCLUDE<16F887.H>
+.................... //////////// Standard Header file for the PIC16F887 device ////////////////
+.................... ///////////////////////////////////////////////////////////////////////////
+.................... ////        (C) Copyright 1996, 2020 Custom Computer Services          ////
+.................... //// This source code may only be used by licensed users of the CCS C  ////
+.................... //// compiler.  This source code may only be distributed to other      ////
+.................... //// licensed users of the CCS C compiler.  No other use, reproduction ////
+.................... //// or distribution is permitted without written permission.          ////
+.................... //// Derivative programs created using this software in object code    ////
+.................... //// form are not restricted in any way.                               ////
+.................... ///////////////////////////////////////////////////////////////////////////
+.................... #device PIC16F887
+.................... 
+.................... #list
+.................... 
+.................... #FUSES HS,PUT
+.................... #USE DELAY(CLOCK=20M)
+.................... #USE RS232(BAUD=9600,BITS=8,PARITY=N,XMIT=PIN_C6,RCV=PIN_C7)
+.................... #DEFINE RUN PIN_D0
+.................... #DEFINE STOP PIN_D1
+.................... #DEFINE LED PIN_D2
+.................... UNSIGNED INT8 DATA;
+.................... VOID MAIN()
+0004:  MOVF   03,W
+0005:  ANDLW  1F
+0006:  MOVWF  03
+0007:  BSF    03.5
+0008:  BSF    03.6
+0009:  BSF    07.3
+000A:  MOVLW  08
+000B:  BCF    03.6
+000C:  MOVWF  19
+000D:  MOVLW  02
+000E:  MOVWF  1A
+000F:  MOVLW  A6
+0010:  MOVWF  18
+0011:  MOVLW  90
+0012:  BCF    03.5
+0013:  MOVWF  18
+0014:  MOVLW  FF
+0015:  MOVWF  21
+0016:  BSF    03.5
+0017:  BSF    03.6
+0018:  MOVF   09,W
+0019:  ANDLW  C0
+001A:  MOVWF  09
+001B:  BCF    03.6
+001C:  BCF    1F.4
+001D:  BCF    1F.5
+001E:  MOVLW  00
+001F:  BSF    03.6
+0020:  MOVWF  08
+0021:  BCF    03.5
+0022:  CLRF   07
+0023:  CLRF   08
+0024:  CLRF   09
+0025:  BCF    03.7
+.................... {
+.................... SET_TRIS_C(0X80);
+0026:  MOVLW  80
+0027:  BSF    03.5
+0028:  BCF    03.6
+0029:  MOVWF  07
+002A:  BCF    03.5
+002B:  MOVWF  21
+.................... SET_TRIS_D(0X03);
+002C:  MOVLW  03
+002D:  BSF    03.5
+002E:  MOVWF  08
+.................... OUTPUT_LOW(LED);
+002F:  BCF    08.2
+0030:  BCF    03.5
+0031:  BCF    08.2
+.................... WHILE(TRUE)
+.................... {
+.................... IF(!INPUT(RUN))
+0032:  BSF    03.5
+0033:  BSF    08.0
+0034:  BCF    03.5
+0035:  BTFSC  08.0
+0036:  GOTO   03C
+.................... {
+.................... PUTC('R');
+0037:  MOVLW  52
+0038:  BTFSS  0C.4
+0039:  GOTO   038
+003A:  MOVWF  19
+.................... }
+003B:  GOTO   045
+.................... ELSE IF(!INPUT(STOP))
+003C:  BSF    03.5
+003D:  BSF    08.1
+003E:  BCF    03.5
+003F:  BTFSC  08.1
+0040:  GOTO   045
+.................... {
+.................... PUTC('S');
+0041:  MOVLW  53
+0042:  BTFSS  0C.4
+0043:  GOTO   042
+0044:  MOVWF  19
+.................... }
+.................... IF(KBHIT()==1)
+0045:  MOVLW  00
+0046:  BTFSC  0C.5
+0047:  MOVLW  01
+0048:  SUBLW  01
+0049:  BTFSS  03.2
+004A:  GOTO   04F
+.................... {
+.................... DATA=GETC();
+004B:  BTFSS  0C.5
+004C:  GOTO   04B
+004D:  MOVF   1A,W
+004E:  MOVWF  20
+.................... }
+.................... IF(DATA=='S')
+004F:  MOVF   20,W
+0050:  SUBLW  53
+0051:  BTFSS  03.2
+0052:  GOTO   058
+.................... {
+.................... OUTPUT_HIGH(LED);
+0053:  BSF    03.5
+0054:  BCF    08.2
+0055:  BCF    03.5
+0056:  BSF    08.2
+.................... }
+0057:  GOTO   060
+.................... ELSE IF(DATA=='T')
+0058:  MOVF   20,W
+0059:  SUBLW  54
+005A:  BTFSS  03.2
+005B:  GOTO   060
+.................... {
+.................... OUTPUT_LOW(LED);
+005C:  BSF    03.5
+005D:  BCF    08.2
+005E:  BCF    03.5
+005F:  BCF    08.2
+.................... }
+0060:  GOTO   032
+.................... }
+.................... }
+0061:  SLEEP
+
+Configuration Fuses:
+   Word  1: 2FE2   HS NOWDT PUT MCLR NOPROTECT NOCPD BROWNOUT IESO FCMEN NOLVP NODEBUG
+   Word  2: 3FFF   BORV40 NOWRT

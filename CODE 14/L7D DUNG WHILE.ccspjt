@@ -1,0 +1,40 @@
+[PROJECT]
+Target=L7D DUNG WHILE.hex
+Processor_Text=PIC16F887
+CCSVersion=5.115
+Compiler=PCM
+[Target Data]
+FileList=L7D DUNG WHILE.c
+[L7D DUNG WHILE.c]
+Type=4
+[mru-list]
+1=L7D DUNG WHILE.c
+
+[defines]
+buildcount=7
+
+[Opened Files]
+1=L7D DUNG WHILE.c
+t1=23
+Count=1
+
+[ProjectLog]
+Days=1
+D1=20-04-2025
+D1_L=6
+D1_L1=[47268]Stopped Editing.
+D1_L2=[49979]Started Editing.
+D1_L3=[50561]Stopped Editing.
+TotalEdit=12
+TotalDebug=0
+D1_E=12
+D1_D=0
+D1_L4=[50739]Started Editing.
+D1_L5=[53317]Stopped Editing.
+D1_L6=[54732]Project Closed.
+[Units]
+Count=1
+1=L7D DUNG WHILE (main)
+
+[fileformats]
+forcecoff=0

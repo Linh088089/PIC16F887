@@ -1,0 +1,47 @@
+[PROJECT]
+Target=LED.hex
+Processor_Text=PIC16F887
+CCSVersion=5.115
+Compiler=PCM
+[Target Data]
+FileList=LED.c
+[LED.c]
+Type=4
+[mru-list]
+1=LED.c
+
+[defines]
+buildcount=4
+
+[Opened Files]
+1=LED.c
+t1=11
+Count=1
+[Units]
+Count=1
+1=LED (main)
+
+[ProjectLog]
+Days=4
+D1=27-03-2025
+D1_L=2
+D1_L1=[77516]Stopped Editing.
+TotalEdit=12
+TotalDebug=0
+D1_E=12
+D1_D=0
+D1_L2=[77516]Project Closed.
+D2=03-04-2025
+D2_L=2
+D2_L1=[76980]Project Opened.
+D2_L2=[76991]Project Closed.
+D3=14-04-2025
+D3_L=1
+D3_L1=[56737]Project Opened.
+D4=16-04-2025
+D4_L=2
+D4_L1=[66895]Project Opened.
+D4_L2=[68776]Project Closed.
+
+[fileformats]
+forcecoff=0

@@ -1,0 +1,47 @@
+[PROJECT]
+Target=CODE7.hex
+Processor_Text=PIC16F887
+CCSVersion=5.119
+Compiler=PCM
+[Target Data]
+FileList=CODE7.c
+[CODE7.c]
+Type=4
+[mru-list]
+1=CODE7.c
+
+[defines]
+buildcount=2
+
+[ProjectLog]
+Days=3
+D1=08-07-2025
+D1_L=3
+D1_L1=[67147]Project Closed.
+D1_L2=[74155]Project Opened.
+D1_L3=[74814]Project Closed.
+D2=15-07-2025
+D2_L=2
+D2_L1=[76775]Project Opened.
+D2_L2=[76779]Project Closed.
+D3=16-07-2025
+D3_L=2
+D3_L1=[69703]Project Opened.
+D3_L2=[69909]Project Closed.
+
+[fileformats]
+forcecoff=0
+
+[Opened Files]
+1=..\..\..\ONLOPHE\DICHLED.c
+t1=1
+2=..\..\..\ONLOPHE\BANGBONGDAC1.c
+t2=45
+3=C:\Users\MyPC\Downloads\Sang46 07Jul2025\NN3Led7doan4XanhDo.c
+t3=59
+4=CODE7.c
+t4=59
+Count=4
+[Units]
+Count=1
+1=CODE7 (main)

@@ -1,0 +1,48 @@
+[PROJECT]
+Target=CODO7.hex
+Processor_Text=PIC16F887
+CCSVersion=5.119
+Compiler=PCM
+[Target Data]
+FileList=CODO7.c
+[CODO7.c]
+Type=4
+[mru-list]
+1=CODO7.c
+
+[defines]
+buildcount=20
+
+[Opened Files]
+1=CODO7.c
+t1=32
+Count=1
+
+[ProjectLog]
+Days=3
+D1=03-07-2025
+D1_L=4
+D1_L1=[81027]Stopped Editing.
+TotalEdit=39
+TotalDebug=0
+D1_E=39
+D1_D=0
+D1_L2=[81121]Started Editing.
+D1_L3=[82342]Stopped Editing.
+D1_L4=[82387]Project Closed.
+D2=04-07-2025
+D2_L=2
+D2_L1=[69156]Project Opened.
+D2_L2=[69219]Project Closed.
+D3=07-07-2025
+D3_L=4
+D3_L1=[71873]Project Opened.
+D3_L2=[71878]Project Closed.
+D3_L3=[71878]Project Opened.
+D3_L4=[71897]Project Closed.
+
+[fileformats]
+forcecoff=0
+[Units]
+Count=1
+1=CODO7 (main)

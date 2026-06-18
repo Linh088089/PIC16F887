@@ -1,0 +1,26 @@
+#include <16f887.h>
+#fuses hs, put, nowdt, nolvp, noprotect
+#use delay(clock=20m)
+CONST UNSIGNED CHAR MA7DOAN[10]={0XC0,0XF9,0XA4,0XB0,0X99,0X92,0X82,0XF8,0X80,0X90};
+void main()
+{
+   set_tris_c(0x00);
+   set_tris_d(0x00);
+   while (true)
+   {
+      output_low(pin_d0); 
+      output_c(0xa4); 
+      delay_Us(200); 
+      output_C(0XFF);
+      
+      output_low(pin_d1); 
+      output_c(0x90); 
+      delay_Us(200);
+     output_C(0XFF);
+     
+      output_low(pin_d2); 
+       output_c(0xf9);
+      delay_Us(200);
+      output_C(0XFF);
+   }
+}

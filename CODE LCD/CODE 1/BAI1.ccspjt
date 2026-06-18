@@ -1,0 +1,71 @@
+[PROJECT]
+Target=BAI1.hex
+Processor_Text=PIC16F887
+CCSVersion=5.115
+Compiler=PCM
+[Target Data]
+FileList=BAI1.c
+[BAI1.c]
+Type=4
+[mru-list]
+1=BAI1.c
+
+[defines]
+buildcount=3
+
+[ProjectLog]
+Days=6
+D1=28-05-2025
+D1_L=2
+D1_L1=[82543]Stopped Editing.
+TotalEdit=80
+TotalDebug=0
+D1_E=72
+D1_D=0
+D1_L2=[82543]Project Closed.
+D2=31-05-2025
+D2_L=3
+D2_L1=[81998]Project Opened.
+D2_L2=[82036]Started Editing.
+D2_L3=[82279]Project Closed.
+D3=02-06-2025
+D3_L=9
+D3_L1=[31938]Project Opened.
+D3_L2=[31942]Project Closed.
+D3_L3=[31943]Project Opened.
+D3_L4=[35880]Started Editing.
+D3_L5=[35890]Stopped Editing.
+D3_E=1
+D3_D=0
+D3_L6=[35893]Project Closed.
+D3_L7=[35893]Project Opened.
+D3_L8=[35916]Started Editing.
+D3_L9=[36574]Project Closed.
+D4=09-06-2025
+D4_L=3
+D4_L1=[80824]Project Opened.
+D4_E=7
+D4_D=0
+D4_L2=[80839]Started Editing.
+D4_L3=[80857]Project Closed.
+D5=10-06-2025
+D5_L=2
+D5_L1=[77687]Project Opened.
+D5_L2=[77702]Project Closed.
+D6=19-06-2025
+D6_L=2
+D6_L1=[78448]Project Opened.
+D6_L2=[78455]Project Closed.
+
+[fileformats]
+forcecoff=0
+
+[Opened Files]
+1=..\..\GIAIDE\DE3\CAU2.c
+t1=18
+2=BAI1.c
+t2=18
+Count=2
+[Units]
+Count=1
+1=BAI1 (main)

@@ -1,0 +1,49 @@
+
+ROM used:   197/8192 (2%)
+            197/8192 (2%) including unused fragments
+
+            0.2 Average locations per line
+            4.6 Average locations per statement
+
+RAM used:   9/368 (2%) at main() level
+            9/368 (2%) worst case
+
+Stack used: 1 worst case (1 in main + 0 for interrupts)
+Stack size: 8
+
+Lines Stmts  %   Files
+----- ----- ---  -----
+   58    43 100  BAI4.c
+  814     0   0  ..\..\..\..\Program Files\Devices\16F887.H
+----- -----
+  872    43 Total
+
+Page ROM  %  RAM    Vol Diff  Functions:
+---- --- --- ---    --- ----  ----------
+0     20  10    1             @delay_ms1
+0     14   7    0   1068  7.8  @const708
+0    159  81    1   1095  7.8  MAIN
+ Inline         0             @cinit1
+
+Program metrics:
+    Functions               2
+    Statements              43
+    Comments                135
+    Volume (V)              2505
+    Difficulty (D)          15.3
+    Effort to implement (E) 38382
+    Time to implement (T)   36 minutes
+    Est Delivered Bugs (B)  0
+    Cyclomatic Complexity   12
+    Maintainability (MI)    91
+
+ Segment     Used  Free
+-----------  ----  ----
+00000-00003     4  0  
+00004-007FF   193  1851  
+00800-00FFF     0  2048  
+01000-017FF     0  2048  
+01800-01FFF     0  2048  
+
+
+

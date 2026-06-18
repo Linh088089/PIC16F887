@@ -1,0 +1,47 @@
+[PROJECT]
+Target=BAI2.hex
+Processor_Text=PIC16F887
+CCSVersion=5.119
+Compiler=PCM
+[Target Data]
+FileList=BAI2.c
+[BAI2.c]
+Type=4
+[mru-list]
+1=BAI2.c
+
+[defines]
+buildcount=5
+
+[Opened Files]
+1=C:\Users\MyPC\Documents\Zalo Received Files\Cau1c.c
+t1=1
+2=..\..\GIAIDE\HKI(24-25)CLC\test.c
+t2=33
+3=BAI2.c
+t3=33
+Count=1
+
+[ProjectLog]
+Days=3
+D1=07-06-2025
+D1_L=2
+D1_L1=[79577]Started Editing.
+D1_L2=[79706]Project Closed.
+D2=08-06-2025
+D2_L=2
+D2_L1=[52807]Project Opened.
+D2_L2=[52810]Project Closed.
+D3=24-06-2025
+D3_L=5
+D3_L1=[55125]Project Opened.
+D3_L2=[55359]Started Editing.
+D3_L3=[55663]Stopped Editing.
+D3_L4=[55868]Started Editing.
+D3_L5=[56373]Project Closed.
+
+[fileformats]
+forcecoff=0
+[Units]
+Count=1
+1=BAI2 (main)

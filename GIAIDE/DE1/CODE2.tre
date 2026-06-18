@@ -1,0 +1,13 @@
+ÀÄCODE2
+   ÀÄMAIN  0/136  Ram=1
+      ÃÄ@cinit1  (Inline)  Ram=0
+      ÃÄ@cinit2  (Inline)  Ram=0
+      ÃÄKT_INC  0/31  Ram=1
+      ³  ÀÄ@delay_ms1  0/21  Ram=1
+      ÃÄKT_DEC  0/32  Ram=1
+      ³  ÀÄ@delay_ms1  0/21  Ram=1
+      ÃÄKT_START_STOP  0/31  Ram=1
+      ³  ÀÄ@delay_ms1  0/21  Ram=1
+      ÃÄ@ITOF  0/31  Ram=2
+      ÃÄ@MULFF  0/119  Ram=13
+      ÀÄ@SFTOI  0/33  Ram=4

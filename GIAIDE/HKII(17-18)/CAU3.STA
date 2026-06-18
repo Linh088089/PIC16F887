@@ -1,0 +1,50 @@
+
+ROM used:   311/8192 (4%)
+            311/8192 (4%) including unused fragments
+
+            0.4 Average locations per line
+            13.5 Average locations per statement
+
+RAM used:   12/368 (3%) at main() level
+            20/368 (5%) worst case
+
+Stack used: 1 worst case (1 in main + 0 for interrupts)
+Stack size: 8
+
+Lines Stmts  %   Files
+----- ----- ---  -----
+   39    23 100  CAU3.c
+  814     0   0  ..\..\..\..\Program Files\PICC\Devices\16F887.H
+----- -----
+  853    23 Total
+
+Page ROM  %  RAM    Vol Diff  Functions:
+---- --- --- ---    --- ----  ----------
+0     20   6    1    547  5.6  @delay_ms1
+0    159  51    1    547  5.6  MAIN
+0     39  13    5    262  3.7  @DIV1616
+0     89  29    9    415  3.7  @PRINTF_LU_2400_62_63
+ Inline         0    852  6.2  @cinit1
+
+Program metrics:
+    Functions               5
+    Statements              23
+    Comments                135
+    Volume (V)              3644
+    Difficulty (D)          25.0
+    Effort to implement (E) 91180
+    Time to implement (T)   1 hours, 24 minutes
+    Est Delivered Bugs (B)  1
+    Cyclomatic Complexity   8
+    Maintainability (MI)    161
+
+ Segment     Used  Free
+-----------  ----  ----
+00000-00003     4  0  
+00004-007FF   307  1737  
+00800-00FFF     0  2048  
+01000-017FF     0  2048  
+01800-01FFF     0  2048  
+
+
+

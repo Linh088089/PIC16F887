@@ -1,0 +1,7 @@
+Compiling D:\CCS\VXL\CODE LED 7 DOAN\LED QUET\ON1\CODO7 on 03-Thg7-25 at 22:48
+>>> Warning 201 "D:\CCS\VXL\CODE LED 7 DOAN\LED QUET\ON1\CODO7.c" Line 80(1,1): Assignment inside relational expression
+>>> Warning 202 "D:\CCS\VXL\CODE LED 7 DOAN\LED QUET\ON1\CODO7.c" Line 11(15,20): Variable never used:   level
+>>> Warning 202 "D:\CCS\VXL\CODE LED 7 DOAN\LED QUET\ON1\CODO7.c" Line 12(16,17): Variable never used:   I
+      Memory usage:   ROM=5%      RAM=4% - 4%
+      0 Errors,  3 Warnings.
+Build Successful.

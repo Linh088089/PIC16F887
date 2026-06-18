@@ -1,0 +1,34 @@
+[PROJECT]
+Target=BAI1.hex
+Processor_Text=PIC16F887
+CCSVersion=5.115
+Compiler=PCM
+[Target Data]
+FileList=BAI1.c
+[BAI1.c]
+Type=4
+[mru-list]
+1=BAI1.c
+
+[defines]
+buildcount=6
+
+[Opened Files]
+1=..\..\CODE LCD\CODE 1\BAI1.c
+t1=1
+2=..\..\CODE LCD\CODE 2\BAI2.c
+t2=25
+3=BAI1.c
+t3=25
+4=..\..\CODE LED 7 DOAN\CODE 1\BAI1.c
+t4=1
+Count=4
+[Units]
+Count=1
+1=BAI1 (main)
+
+[ProjectLog]
+Days=1
+D1=01-06-2025
+D1_L=1
+D1_L1=[1138]Stopped Editing.

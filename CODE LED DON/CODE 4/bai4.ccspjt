@@ -1,0 +1,30 @@
+[PROJECT]
+Target=bai4.hex
+Processor_Text=PIC16F887
+CCSVersion=5.115
+Compiler=PCM
+[Target Data]
+FileList=bai4.c
+[bai4.c]
+Type=4
+[mru-list]
+1=bai4.c
+[Units]
+Count=1
+1=bai4 (main)
+
+[defines]
+buildcount=1
+
+[ProjectLog]
+Days=2
+D1=22-05-2025
+D1_L=1
+D1_L1=[78922]Project Closed.
+D2=24-05-2025
+D2_L=2
+D2_L1=[39665]Project Opened.
+D2_L2=[40307]Project Closed.
+
+[fileformats]
+forcecoff=0

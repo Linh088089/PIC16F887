@@ -1,0 +1,46 @@
+#INCLUDE<16F887.H>
+#FUSES HS,PUT
+#USE DELAY(CLOCK=20M)
+#USE RS232(BAUD=9600,BITS=8,STOP=1,PARITY=N,XMIT=PIN_C6,RCV=PIN_C7)
+UNSIGNED INT8 DATA;
+UNSIGNED INT16 COUNT=0;
+VOID MAIN()
+{
+SET_TRIS_C(0X8F);
+SET_TRIS_D(0);
+WHILE(TRUE)
+{
+IF(KBHIT()==1)
+{
+DATA=GETC();
+Ì(DATA=='R')
+{
+SETUP_TIMER_1(T1_EXTERNAL|T1_DIV_BY_1);
+SET_TIMER1(0);
+}
+}
+ELSE;
+IF(DATA=='R')
+{
+COUNT=GET_TIMER1();
+IF(COUNT>250) COUNT=0;
+printf("SP=%03lu\r\n", count);
+            delay_ms(300);
+}
+ELSE IF(DATA=='P')
+{
+SETUP_TIMER_1(T1_DISABLED);
+printf("SP=%03lu\r\n", count);
+            delay_ms(300);
+DATA=0;
+}
+ELSE IF(DATA=='S')
+{
+SETUP_TIMER_1(T1_DISABLED);
+COUNT=0;
+printf("SP=%03lu\r\n", count);
+            delay_ms(300);
+DATA=0;
+}
+}
+}

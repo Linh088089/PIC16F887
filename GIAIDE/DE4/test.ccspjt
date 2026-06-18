@@ -1,0 +1,42 @@
+[PROJECT]
+Target=test.hex
+Processor_Text=PIC16F887
+CCSVersion=5.115
+Compiler=PCM
+[Target Data]
+FileList=test.c
+[test.c]
+Type=4
+[mru-list]
+1=test.c
+
+[defines]
+buildcount=2
+
+[Opened Files]
+1=CAU3.c
+t1=1
+2=test.c
+t2=1
+Count=2
+[Units]
+Count=1
+1=test (main)
+
+[ProjectLog]
+Days=1
+D1=12-06-2025
+D1_L=6
+D1_L1=[1872]Stopped Editing.
+TotalEdit=8
+TotalDebug=0
+D1_E=8
+D1_D=0
+D1_L2=[1872]Project Closed.
+D1_L3=[31347]Project Opened.
+D1_L4=[31348]Project Closed.
+D1_L5=[31349]Project Opened.
+D1_L6=[32890]Project Closed.
+
+[fileformats]
+forcecoff=0

@@ -1,0 +1,5 @@
+Compiling D:\CCS\VXL\GIAIDE\DE11\CAUTIMER on 17-Thg6-25 at 22:05
+>>> Warning 202 "D:\CCS\VXL\GIAIDE\DE11\CAUTIMER.c" Line 0(0,0): Variable never used:   MA7DOAN
+      Memory usage:   ROM=2%      RAM=2% - 2%
+      0 Errors,  1 Warnings.
+Build Successful.

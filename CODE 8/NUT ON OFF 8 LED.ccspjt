@@ -1,0 +1,33 @@
+[PROJECT]
+Target=NUT ON OFF 8 LED.hex
+Processor_Text=PIC16F887
+CCSVersion=5.115
+Compiler=PCM
+[Target Data]
+FileList=NUT ON OFF 8 LED.c
+[NUT ON OFF 8 LED.c]
+Type=4
+[mru-list]
+1=NUT ON OFF 8 LED.c
+
+[defines]
+buildcount=2
+
+[ProjectLog]
+Days=1
+D1=19-04-2025
+D1_L=4
+D1_L1=[73316]Stopped Editing.
+D1_L2=[73365]Started Editing.
+D1_L3=[73667]Stopped Editing.
+D1_L4=[74471]Project Closed.
+
+[Opened Files]
+1=NUT ON OFF 8 LED.c
+t1=1
+2=..\CODE 7\LED SANG HET ROI TAT HET DEM SO CHU TRINH DEN 9 QUAY LAI 0.c
+t2=1
+Count=2
+[Units]
+Count=1
+1=NUT ON OFF 8 LED (main)

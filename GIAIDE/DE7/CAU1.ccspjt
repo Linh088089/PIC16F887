@@ -1,0 +1,51 @@
+[PROJECT]
+Target=CAU1.hex
+Processor_Text=PIC16F887
+CCSVersion=5.115
+Compiler=PCM
+[Target Data]
+FileList=CAU1.c
+[CAU1.c]
+Type=4
+[mru-list]
+1=CAU1.c
+
+[defines]
+buildcount=10
+
+[ProjectLog]
+Days=1
+D1=12-06-2025
+D1_L=15
+D1_L1=[57106]Stopped Editing.
+D1_L2=[57150]Started Editing.
+D1_L3=[57648]Stopped Editing.
+D1_L4=[57771]Started Editing.
+D1_L5=[58071]Stopped Editing.
+D1_L6=[58200]Started Editing.
+D1_L7=[58705]Stopped Editing.
+D1_L8=[59425]Started Editing.
+D1_L9=[59687]Stopped Editing.
+TotalEdit=12
+TotalDebug=0
+D1_E=12
+D1_D=0
+D1_L10=[59690]Started Editing.
+D1_L11=[59992]Stopped Editing.
+D1_L12=[61122]Project Closed.
+D1_L13=[61140]Project Opened.
+D1_L14=[61153]Started Editing.
+D1_L15=[61156]Project Closed.
+
+[Opened Files]
+1=CAU1.c
+t1=9
+2=..\..\ICD\ICD.c
+t2=1
+Count=2
+
+[fileformats]
+forcecoff=0
+[Units]
+Count=1
+1=CAU1 (main)
