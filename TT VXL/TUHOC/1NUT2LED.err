@@ -1,0 +1,4 @@
+>>> Warning 202 "1NUT2LED.c" Line 19(21,28): Variable never used:   MA7DOAN
+      Memory usage:   ROM=1%      RAM=1% - 1%
+      0 Errors,  1 Warnings.
+Build Successful.

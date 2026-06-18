@@ -1,0 +1,37 @@
+[PROJECT]
+Target=SangDanD1-D32.hex
+Processor_Text=PIC18F6722
+CCSVersion=5.051
+Compiler=PCH
+[Target Data]
+FileList=SangDanD1-D32.c
+[SangDanD1-D32.c]
+Type=4
+[mru-list]
+1=SangDanD1-D32.c
+
+[defines]
+buildcount=3
+
+[Opened Files]
+1=SangDanD1-D32.c
+t1=1
+2=..\CODE\SANGDAN.c
+t2=1
+Count=2
+
+[ProjectLog]
+Days=1
+D1=03-09-2025
+D1_L=4
+D1_L1=[28593]Stopped Editing.
+TotalEdit=3
+TotalDebug=0
+D1_E=3
+D1_D=0
+D1_L2=[28593]Project Closed.
+D1_L3=[28716]Project Opened.
+D1_L4=[29005]Project Closed.
+[Units]
+Count=1
+1=SangDanD1-D32 (main)

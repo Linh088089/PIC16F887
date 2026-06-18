@@ -1,0 +1,22 @@
+[PROJECT]
+Target=YC4_MINMAX.hex
+Processor_Text=PIC18F6722
+CCSVersion=5.015
+Compiler=PCH
+[Target Data]
+FileList=YC4_MINMAX.c
+[Directories]
+Include=C:\Program Files (x86)\PICC\Devices\;C:\Program Files (x86)\PICC\Drivers\
+[YC4_MINMAX.c]
+Type=4
+[mru-list]
+1=YC4_MINMAX.c
+[Opened Files]
+1=YC3_RANDAM.c
+2=YC4_MINMAX.c
+3=
+4=YC2_EEPROM.c
+5=
+[Units]
+Count=1
+1=YC4_MINMAX (main)

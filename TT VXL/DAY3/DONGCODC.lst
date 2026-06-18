@@ -1,0 +1,132 @@
+CCS PCH C Compiler, Version 5.051, 43599               03-Thg9-25 10:10
+
+               Filename:   D:\CCS\TT VXL\DAY3\DONGCODC.lst
+
+               ROM used:   150 bytes (0%)
+                           Largest free fragment is 65536
+               RAM used:   8 (0%) at main() level
+                           8 (0%) worst case
+               Stack used: 1 locations
+               Stack size: 31
+
+*
+00000:  GOTO   0004
+.................... #include <18F6722.h> 
+.................... //////////// Standard Header file for the PIC18F6722 device //////////////// 
+.................... /////////////////////////////////////////////////////////////////////////// 
+.................... ////        (C) Copyright 1996, 2014 Custom Computer Services          //// 
+.................... //// This source code may only be used by licensed users of the CCS C  //// 
+.................... //// compiler.  This source code may only be distributed to other      //// 
+.................... //// licensed users of the CCS C compiler.  No other use, reproduction //// 
+.................... //// or distribution is permitted without written permission.          //// 
+.................... //// Derivative programs created using this software in object code    //// 
+.................... //// form are not restricted in any way.                               //// 
+.................... /////////////////////////////////////////////////////////////////////////// 
+.................... #device PIC18F6722 
+....................  
+.................... #list 
+....................  
+.................... #fuses HS,NOWDT,NOPROTECT 
+.................... #use delay(clock=40000000) 
+.................... UNSIGNED INT32 L=200; 
+....................  
+.................... void main() { 
+00004:  CLRF   FF8
+00006:  BCF    FD0.7
+00008:  CLRF   07
+0000A:  CLRF   06
+0000C:  CLRF   05
+0000E:  MOVLW  C8
+00010:  MOVWF  04
+00012:  MOVF   FC1,W
+00014:  ANDLW  C0
+00016:  IORLW  0F
+00018:  MOVWF  FC1
+0001A:  MOVLW  07
+0001C:  MOVWF  FB4
+....................    setup_timer_2(T2_DIV_BY_16,499, 1);   
+0001E:  MOVLW  00
+00020:  IORLW  06
+00022:  MOVWF  FCA
+00024:  MOVLW  F3
+00026:  MOVWF  FCB
+....................    SET_TIMER2(0); 
+00028:  CLRF   FCC
+....................    setup_ccp1(CCP_OFF);    
+0002A:  MOVLW  F0
+0002C:  ANDWF  FBD,F
+....................    OUTPUT_LOW(PIN_C2); 
+0002E:  BCF    F94.2
+00030:  BCF    F8B.2
+....................    while(TRUE) 
+....................    { 
+....................      IF(L<=1023) 
+00032:  MOVF   07,F
+00034:  BNZ   0080
+00036:  MOVF   06,F
+00038:  BNZ   0080
+0003A:  MOVF   05,W
+0003C:  SUBLW  03
+0003E:  BNC   0080
+....................      { 
+....................      SETUP_CCP1(CCP_PWM); 
+00040:  BCF    F94.2
+00042:  BCF    F8B.2
+00044:  MOVLW  0C
+00046:  MOVWF  FBD
+00048:  CLRF   F79
+0004A:  CLRF   FB6
+....................      SET_PWM1_DUTY((INT32) L=L+100); 
+0004C:  MOVLW  64
+0004E:  ADDWF  04,F
+00050:  MOVLW  00
+00052:  ADDWFC 05,F
+00054:  ADDWFC 06,F
+00056:  ADDWFC 07,F
+00058:  MOVFF  05,02
+0005C:  MOVFF  04,01
+00060:  RRCF   02,F
+00062:  RRCF   01,F
+00064:  RRCF   02,F
+00066:  RRCF   01,F
+00068:  RRCF   02,F
+0006A:  MOVFF  01,FBE
+0006E:  RRCF   02,F
+00070:  RRCF   02,W
+00072:  ANDLW  30
+00074:  MOVWF  00
+00076:  MOVF   FBD,W
+00078:  ANDLW  CF
+0007A:  IORWF  00,W
+0007C:  MOVWF  FBD
+....................      } 
+0007E:  BRA    0092
+....................      ELSE 
+....................      { 
+....................      setup_ccp1(CCP_OFF);    
+00080:  MOVLW  F0
+00082:  ANDWF  FBD,F
+....................      OUTPUT_LOW(PIN_C2); 
+00084:  BCF    F94.2
+00086:  BCF    F8B.2
+....................      L=200; 
+00088:  CLRF   07
+0008A:  CLRF   06
+0008C:  CLRF   05
+0008E:  MOVLW  C8
+00090:  MOVWF  04
+....................    } 
+00092:  BRA    0032
+....................    } 
+.................... } 
+....................  
+00094:  SLEEP 
+
+Configuration Fuses:
+   Word  1: C200   HS FCMEN IESO
+   Word  2: 1E1E   PUT BROWNOUT BORV21 NOWDT WDT32768
+   Word  3: 8503   CCP2C1 LPT1OSC MCLR
+   Word  4: 00B1   STVREN NOLVP NOXINST NODEBUG
+   Word  5: C0FF   NOPROTECT NOCPB NOCPD
+   Word  6: E0FF   NOWRT NOWRTC NOWRTB NOWRTD
+   Word  7: 40FF   NOEBTR NOEBTRB

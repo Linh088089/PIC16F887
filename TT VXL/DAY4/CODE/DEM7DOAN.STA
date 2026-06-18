@@ -1,0 +1,50 @@
+
+ROM used:   346/131072 (0%)
+            346/131072 (0%) including unused fragments
+
+            0.3 Average locations per line
+            14.4 Average locations per statement
+
+RAM used:   14/3936 (0%) at main() level
+            17/3936 (0%) worst case
+
+Stack used: 1 worst case (1 in main + 0 for interrupts)
+Stack size: 31
+
+Lines Stmts  %   Files
+----- ----- ---  -----
+   41    12  50  DEM7DOAN.c
+  912     0   0  C:\Program Files (x86)\PICC\Devices\18F6722.h
+   49    12  50  C:\Program Files (x86)\PICC\Drivers\74595_7DOAN.c
+----- -----
+ 1002    24 Total
+
+Page ROM  %  RAM   Vol Diff  Functions:
+---- --- --- ---   --- ----  ----------
+0     42   6    1             @delay_ms1
+0    102  15    4   448  7.3  write_expanded_outputs_7DOAN
+0     30   4    0             @const700
+0    128  18    1   338  5.1  MAIN
+0     40   6    3             @DIV88
+ Inline         0             @cinit1
+
+Program metrics:
+    Functions               2
+    Statements              24
+    Comments                176
+    Volume (V)              935
+    Difficulty (D)          11.7
+    Effort to implement (E) 10940
+    Time to implement (T)   10 minutes
+    Est Delivered Bugs (B)  0
+    Cyclomatic Complexity   3
+    Maintainability (MI)    145
+
+ Segment     Used  Free
+-----------  ----  ----
+00000-00002     4  0  
+00004-0FFFE   342  65190  
+10000-1FFFE     0  65536  
+
+
+

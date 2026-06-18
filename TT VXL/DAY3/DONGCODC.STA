@@ -1,0 +1,45 @@
+
+ROM used:   150/131072 (0%)
+            150/131072 (0%) including unused fragments
+
+            0.2 Average locations per line
+            10.7 Average locations per statement
+
+RAM used:   8/3936 (0%) at main() level
+            8/3936 (0%) worst case
+
+Stack used: 1 worst case (1 in main + 0 for interrupts)
+Stack size: 31
+
+Lines Stmts  %   Files
+----- ----- ---  -----
+   27    14 100  DONGCODC.c
+  915     0   0  ..\..\..\Program Files\PICC\Devices\18F6722.h
+----- -----
+  942    14 Total
+
+Page ROM  %  RAM    Vol Diff  Functions:
+---- --- --- ---    --- ----  ----------
+0    146  49    0    315  4.6  main
+ Inline         0    247  4.6  @cinit1
+
+Program metrics:
+    Functions               2
+    Statements              14
+    Comments                158
+    Volume (V)              670
+    Difficulty (D)          9.2
+    Effort to implement (E) 6177
+    Time to implement (T)   6 minutes
+    Est Delivered Bugs (B)  0
+    Cyclomatic Complexity   2
+    Maintainability (MI)    156
+
+ Segment     Used  Free
+-----------  ----  ----
+00000-00002     4  0  
+00004-0FFFE   146  65386  
+10000-1FFFE     0  65536  
+
+
+

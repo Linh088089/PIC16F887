@@ -1,0 +1,20 @@
+[PROJECT]
+Target=YC6.hex
+Processor_Text=PIC18F6722
+CCSVersion=5.015
+Compiler=PCH
+[Target Data]
+FileList=YC6.c
+[Directories]
+Include=C:\Program Files (x86)\PICC\Devices\;C:\Program Files (x86)\PICC\Drivers\
+[YC6.c]
+Type=4
+[mru-list]
+1=YC6.c
+[Opened Files]
+1=YC5.c
+2=YC6.c
+3=
+[Units]
+Count=1
+1=YC6 (main)

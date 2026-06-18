@@ -1,0 +1,23 @@
+[PROJECT]
+Target=TEST.hex
+Processor_Text=PIC18F6722
+CCSVersion=5.015
+Compiler=PCH
+[Target Data]
+FileList=TEST.c
+[Directories]
+Include=C:\Program Files (x86)\PICC\Devices\;C:\Program Files (x86)\PICC\Drivers\
+[TEST.c]
+Type=4
+[mru-list]
+1=TEST.c
+[Opened Files]
+1=TEST.c
+2=2NUT17D.c
+3=
+4=
+5=TEST.c
+6=
+[Units]
+Count=1
+1=TEST (main)

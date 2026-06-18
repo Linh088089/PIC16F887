@@ -1,0 +1,8 @@
+ÀÄLEDNHIPHAN7DOANNHINHAN
+   ÀÄMAIN  0/166  Ram=3
+      ÃÄ@cinit1  (Inline)  Ram=0
+      ÃÄwrite_expanded_outputs_BUZZER  0/90  Ram=4
+      ÃÄ@const727  0/30  Ram=0
+      ÃÄwrite_expanded_outputs_32LED  0/94  Ram=4
+      ÃÄwrite_expanded_outputs_7DOAN  0/102  Ram=4
+      ÀÄ@delay_ms1  0/42  Ram=1

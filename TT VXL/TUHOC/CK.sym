@@ -1,0 +1,140 @@
+000     @SCRATCH
+001     @SCRATCH
+001     _RETURN_
+002     @SCRATCH
+003     @SCRATCH
+004-005 strtok.save
+006-009 _Randseed
+00A-00D LED
+00E-00F BUZZER
+010-017 L7D
+018     mode
+019-01A REACTION_TIME
+01B-01C DELAY_RANDOM
+01D-01E PWM_VALUE
+01F-020 MAIN.t
+021     MAIN.i
+022     MAIN.CHUC
+023     MAIN.DONVI
+024     MAIN.i
+025-028 @MUL3232.P1
+025-026 write_expanded_outputs_BUZZER.eo
+025     HIEN_CHU.C1
+025     HIEN_SO.CHUC
+025-026 write_expanded_outputs_32LED.eo
+025     rand.@SCRATCH1
+025     MAIN.@SCRATCH1
+026     HIEN_SO.DONVI
+026     HIEN_CHU.C2
+026     @delay_ms1.P1
+026     rand.@SCRATCH2
+026     MAIN.@SCRATCH2
+027-02A srand.seed
+027-028 @MUL1616.P1
+027     write_expanded_outputs_32LED.i
+027     write_expanded_outputs_BUZZER.i
+027-028 write_expanded_outputs_7DOAN.eo
+027     rand.@SCRATCH3
+027     HIEN_SO.@SCRATCH1
+028-029 @DIV1616.P1
+028     rand.@SCRATCH4
+028     write_expanded_outputs_BUZZER.@SCRATCH1
+028     write_expanded_outputs_32LED.@SCRATCH1
+029-02A @MUL1616.P1
+029-02C @MUL3232.P2
+029     write_expanded_outputs_7DOAN.i
+02A-02B @DIV1616.P1
+02A     write_expanded_outputs_7DOAN.@SCRATCH1
+02B     @MUL1616.@SCRATCH1
+02C     @DIV1616.@SCRATCH1
+02D     @MUL3232.@SCRATCH1
+02E     @MUL3232.@SCRATCH2
+02F     @MUL3232.@SCRATCH3
+030     @MUL3232.@SCRATCH4
+031     @MUL3232.@SCRATCH5
+032     @MUL3232.@SCRATCH6
+F71     CCP_5
+F71     CCP_5_LOW
+F72     CCP_5_HIGH
+F74     CCP_4_LOW
+F74     CCP_4
+F75     CCP_4_HIGH
+F83     PSP_DATA
+FB4.6   C1OUT
+FB4.7   C2OUT
+FB8     CCP_3
+FB8     CCP_3_LOW
+FB9     CCP_3_HIGH
+FBB     CCP_2
+FBB     CCP_2_LOW
+FBC     CCP_2_HIGH
+FBE     CCP_1_LOW
+FBE     CCP_1
+FBF     CCP_1_HIGH
+FE1-FE2 @WRITE_PACKED_MEMORY.P1
+FE1-FE2 @READ_PACKED_MEMORY.P2
+FE9-FEA @WRITE_PACKED_MEMORY.P1
+FE9-FEA @READ_PROGRAM_MEMORY.P2
+FE9-FEA @WRITE_PROGRAM_MEMORY.P3
+FE9-FEA @READ_PACKED_MEMORY.P4
+FF6-FF8 @READ_PROGRAM_MEMORY.P1
+FF6-FF8 @WRITE_PROGRAM_MEMORY.P2
+
+ROM Allocation:
+000004  MA7DOAN.call
+000018  MA7DOAN.data
+000028  write_expanded_outputs_BUZZER
+000080  write_expanded_outputs_32LED
+0000DE  write_expanded_outputs_7DOAN
+000142  HIEN_SO
+000170  srand
+000184  @delay_ms1
+0001AC  HIEN_CHU
+0001FE  @MUL3232
+000254  @DIV1616
+000296  rand
+000300  @MUL1616
+000320  @cinit1
+000320  MAIN
+00033E  @cinit2
+0136  StrtoulGO
+0136  StrtolGO
+
+Project Directory:
+    D:\CCS\TT VXL\TUHOC\
+
+Project Files:
+    CK.c                                                    [15-Thg10-25 13:48  CRC=4A05EF6A]
+    C:\Program Files (x86)\PICC\Devices\18F6722.H           [12-Thg11-13 14:36  CRC=43CDFBAD]
+    C:\Program Files (x86)\PICC\Drivers\STDLIB.H            [08-Thg6-11 14:39  CRC=0B6669CF]
+    C:\Program Files (x86)\PICC\Drivers\stddef.h            [16-Thg7-10 09:27  CRC=897CEC6C]
+    C:\Program Files (x86)\PICC\Drivers\string.h            [14-Thg7-11 10:13  CRC=23EDEC8F]
+    C:\Program Files (x86)\PICC\Drivers\ctype.h             [03-Thg1-08 13:55  CRC=2D1F019F]
+    C:\Program Files (x86)\PICC\Drivers\74595_7DOAN.C       [10-Thg9-25 07:48  CRC=7C7B2582]
+    C:\Program Files (x86)\PICC\Drivers\74595_BUZZER.C      [09-Thg9-25 20:23  CRC=82BCBCBB]
+    C:\Program Files (x86)\PICC\Drivers\74595_32LED.C       [09-Thg9-25 20:24  CRC=E803150F]
+
+Source signature=43023BDB
+
+Units:
+    CK (main)
+
+Compiler Settings:
+    Processor:      PIC18F6722
+    Pointer Size:   16
+    ADC Range:      0-1023
+    Opt Level:      9
+    Short,Int,Long: UNSIGNED: 1,8,16
+    Float,Double:   32,32
+
+Output Files:
+    XREF file:   CK.xsym
+    Errors:      CK.err
+    Ext Symbols: CK.esym
+    INHX32:      CK.hex
+    Symbols:     CK.sym
+    List:        CK.lst
+    Debug/COFF:  CK.cof
+    Project:     CK.ccspjt
+    Call Tree:   CK.tre
+    Statistics:  CK.STA

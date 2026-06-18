@@ -1,0 +1,49 @@
+
+ROM used:   334/131072 (0%)
+            334/131072 (0%) including unused fragments
+
+            0.3 Average locations per line
+            7.6 Average locations per statement
+
+RAM used:   14/3936 (0%) at main() level
+            23/3936 (1%) worst case
+
+Stack used: 2 worst case (2 in main + 0 for interrupts)
+Stack size: 31
+
+Lines Stmts  %   Files
+----- ----- ---  -----
+   34    13  30  SANGDANPST.c
+  912     0   0  C:\Program Files (x86)\PICC\Devices\18F6722.h
+   92    31  70  C:\Program Files (x86)\PICC\Drivers\74595_32LEDR.c
+----- -----
+ 1038    44 Total
+
+Page ROM  %  RAM   Vol Diff  Functions:
+---- --- --- ---   --- ----  ----------
+0     40   6    1             @delay_ms1
+0     90  13    5   509  7.5  write_expanded_outputs_32LEDR
+0     26   4    8   272  2.8  OUTPUT_32LEDR_1DW
+0    174  26    5   357  4.7  MAIN
+ Inline         0             @cinit1
+
+Program metrics:
+    Functions               3
+    Statements              44
+    Comments                184
+    Volume (V)              1465
+    Difficulty (D)          14.6
+    Effort to implement (E) 21362
+    Time to implement (T)   20 minutes
+    Est Delivered Bugs (B)  0
+    Cyclomatic Complexity   5
+    Maintainability (MI)    74
+
+ Segment     Used  Free
+-----------  ----  ----
+00000-00002     4  0  
+00004-0FFFE   330  65202  
+10000-1FFFE     0  65536  
+
+
+

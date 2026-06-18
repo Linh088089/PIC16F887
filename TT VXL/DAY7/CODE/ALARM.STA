@@ -1,0 +1,63 @@
+
+ROM used:   1770/131072 (1%)
+            1770/131072 (1%) including unused fragments
+
+            0.6 Average locations per line
+            2.9 Average locations per statement
+
+RAM used:   43/3936 (1%) at main() level
+            51/3936 (1%) worst case
+
+Stack used: 1 worst case (1 in main + 0 for interrupts)
+Stack size: 31
+
+Lines Stmts  %   Files
+----- ----- ---  -----
+  109    54   9  ALARM.c
+  912     0   0  C:\Program Files (x86)\PICC\Devices\18F6722.h
+ 1351   359  59  C:\Program Files (x86)\PICC\Drivers\stdlib.h
+   32     0   0  C:\Program Files (x86)\PICC\Drivers\stddef.h
+  423   125  21  C:\Program Files (x86)\PICC\Drivers\string.h
+   28     0   0  C:\Program Files (x86)\PICC\Drivers\ctype.h
+   49    12   2  C:\Program Files (x86)\PICC\Drivers\74595_32LED.c
+   92    31   5  C:\Program Files (x86)\PICC\Drivers\74595_32LEDR.c
+   49    12   2  C:\Program Files (x86)\PICC\Drivers\74595_BUZZER.c
+   49    12   2  C:\Program Files (x86)\PICC\Drivers\74595_7DOAN.c
+----- -----
+ 3094   605 Total
+
+Page ROM  %  RAM   Vol Diff  Functions:
+---- --- --- ---   --- ----  ----------
+0     54   2    2             @ITOF
+0    346  10   14             @DIVFF
+0     42   1    1             @delay_ms1
+0     30   1    1             @delay_us1
+0     94   3    4   461  6.3  write_expanded_outputs_32LED
+0     88   2    4   453  6.9  write_expanded_outputs_BUZZER
+0    102   3    4   448  7.3  write_expanded_outputs_7DOAN
+0     32   1    0             @const1000
+0    774  22    9  1877  7.3  MAIN
+0     62   2    5             @FTOSD
+0    142   4   13             @DIV3232
+ Inline         0             @cinit1
+
+Program metrics:
+    Functions               4
+    Statements              605
+    Comments                1022
+    Volume (V)              4139
+    Difficulty (D)          27.3
+    Effort to implement (E) 113119
+    Time to implement (T)   1 hours, 45 minutes
+    Est Delivered Bugs (B)  1
+    Cyclomatic Complexity   11
+    Maintainability (MI)    35
+
+ Segment     Used  Free
+-----------  ----  ----
+00000-00002     4  0  
+00004-0FFFE  1766  63766  
+10000-1FFFE     0  65536  
+
+
+

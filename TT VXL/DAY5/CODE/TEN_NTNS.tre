@@ -1,0 +1,9 @@
+ÀÄTEN_NTNS
+   ÀÄMAIN  0/186  Ram=1
+      ÃÄ@cinit1  (Inline)  Ram=0
+      ÃÄwrite_expanded_outputs_BUZZER  0/90  Ram=4
+      ÃÄwrite_expanded_outputs_7DOAN  0/100  Ram=4
+      ÃÄ@delay_ms1  0/40  Ram=1
+      ÃÄ@delay_ms1  0/40  Ram=1
+      ÃÄwrite_expanded_outputs_7DOAN  0/100  Ram=4
+      ÀÄ@delay_ms1  0/40  Ram=1

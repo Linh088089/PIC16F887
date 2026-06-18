@@ -1,0 +1,21 @@
+[PROJECT]
+Target=7DOANDEMCUNG32LED.hex
+Processor_Text=PIC18F6722
+CCSVersion=5.015
+Compiler=PCH
+[Target Data]
+FileList=7DOANDEMCUNG32LED.c
+[Directories]
+Include=C:\Program Files (x86)\PICC\Devices\;C:\Program Files (x86)\PICC\Drivers\
+[7DOANDEMCUNG32LED.c]
+Type=4
+[mru-list]
+1=7DOANDEMCUNG32LED.c
+[Opened Files]
+1=..\..\DAY5\CODE\TEN_NTNS.c
+2=
+3=
+4=
+[Units]
+Count=1
+1=7DOANDEMCUNG32LED (main)

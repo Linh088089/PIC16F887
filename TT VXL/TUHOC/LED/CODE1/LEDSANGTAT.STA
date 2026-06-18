@@ -1,0 +1,50 @@
+
+ROM used:   264/131072 (0%)
+            264/131072 (0%) including unused fragments
+
+            0.3 Average locations per line
+            6.8 Average locations per statement
+
+RAM used:   4/3936 (0%) at main() level
+            20/3936 (1%) worst case
+
+Stack used: 3 worst case (3 in main + 0 for interrupts)
+Stack size: 31
+
+Lines Stmts  %   Files
+----- ----- ---  -----
+   30     8  21  LEDSANGTAT.c
+  912     0   0  C:\Program Files (x86)\PICC\Devices\18F6722.h
+   92    31  79  C:\Program Files (x86)\PICC\Drivers\74595_32LEDR.c
+----- -----
+ 1034    39 Total
+
+Page ROM  %  RAM   Vol Diff  Functions:
+---- --- --- ---   --- ----  ----------
+0     40   8    1             @delay_ms1
+0     90  17    5   509  7.5  write_expanded_outputs_32LEDR
+0     26   5    8   272  2.8  OUTPUT_32LEDR_1DW
+0     72  14    3    84  1.3  led_chop_tat
+0     32   6    0    48  1.4  MAIN
+ Inline         0             @cinit1
+
+Program metrics:
+    Functions               4
+    Statements              39
+    Comments                184
+    Volume (V)              1213
+    Difficulty (D)          12.8
+    Effort to implement (E) 15495
+    Time to implement (T)   14 minutes
+    Est Delivered Bugs (B)  0
+    Cyclomatic Complexity   3
+    Maintainability (MI)    60
+
+ Segment     Used  Free
+-----------  ----  ----
+00000-00002     4  0  
+00004-0FFFE   260  65272  
+10000-1FFFE     0  65536  
+
+
+

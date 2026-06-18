@@ -1,0 +1,20 @@
+[PROJECT]
+Target=RUNSTOPSELECT.hex
+Processor_Text=PIC18F6722
+CCSVersion=5.015
+Compiler=PCH
+[Target Data]
+FileList=RUNSTOPSELECT.c
+[Directories]
+Include=C:\Program Files (x86)\PICC\Devices\;C:\Program Files (x86)\PICC\Drivers\
+[RUNSTOPSELECT.c]
+Type=4
+[mru-list]
+1=RUNSTOPSELECT.c
+[Opened Files]
+1=RUNSTOPSELECT.c
+2=NHANTANGGIAM.c
+3=
+[Units]
+Count=1
+1=RUNSTOPSELECT (main)

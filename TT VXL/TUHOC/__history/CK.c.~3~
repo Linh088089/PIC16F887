@@ -1,0 +1,104 @@
+#include <18F6722.h>
+#include<stdlib.h> // THU VIEN HAM RAND
+#device ADC=10
+#fuses HS, MCLR
+#use delay(clock=40MHz)
+
+#define EXP_OUT_ENABLE_7DOAN  PIN_F6 
+#define EXP_OUT_CLOCK         PIN_D6   
+#define EXP_OUT_DO            PIN_D4   
+#define G_ALL                 PIN_C5 
+
+#define NUMBER_OF_74595_7DOAN 8
+#include <74595_7DOAN.c>
+
+#define BTN0 PIN_B6
+
+// B?ng mã LED 7 do?n anode chung (0–9, E, G, O, -)
+const unsigned char MA7DOAN[16] = {
+   0x3F,0x06,0x5B,0x4F,0x66,0x6D,0x7D,0x07,0x7F,0x6F, // 0–9
+   0x79, // E (10)
+   0x3D, // G (11)
+   0x3F, // O (12) = 0
+   0x40  // - (13)
+};
+
+unsigned int8 L7D[8];
+unsigned int8 MODE = 0;
+unsigned int16 reaction_time = 0;
+unsigned int16 delay_random = 0;
+
+void hien_so(unsigned int8 chuc, unsigned int8 donvi) {
+   L7D[1] = MA7DOAN[chuc];
+   L7D[0] = MA7DOAN[donvi];
+   write_expanded_outputs_7DOAN(L7D);
+}
+
+void hien_chu(char c1, char c2) {
+   switch(c1) {
+      case 'E': L7D[1] = MA7DOAN[10]; break;
+      case 'G': L7D[1] = MA7DOAN[11]; break;
+      case '-': L7D[1] = MA7DOAN[13]; break;
+      default: L7D[1] = 0; break;
+   }
+   switch(c2) {
+      case 'E': L7D[0] = MA7DOAN[10]; break;
+      case 'O': L7D[0] = MA7DOAN[12]; break;
+      case '-': L7D[0] = MA7DOAN[13]; break;
+      default: L7D[0] = 0; break;
+   }
+   write_expanded_outputs_7DOAN(L7D);
+}
+
+void main() {
+   unsigned int16 t = 0;
+   unsigned int8 chuc, donvi;
+   output_low(G_ALL);
+   hien_so(0,0);
+   srand(get_timer0()); // kh?i t?o random
+
+   while(TRUE) {
+      if(!input(BTN0)) {
+         delay_ms(50);
+         while(!input(BTN0));
+         delay_ms(50);
+
+         if(MODE == 0) { // B?t d?u trò choi
+            MODE = 1;
+            hien_chu('-', '-');
+            delay_random = (rand() % 5 + 1) * 1000; // 1–5 giây
+            t = 0;
+            while(t < delay_random) {
+               delay_ms(10);
+               t += 10;
+               if(!input(BTN0)) { // Nh?n s?m
+                  hien_chu('E','E');
+                  delay_ms(1000);
+                  MODE = 0;
+                  hien_so(0,0);
+                  break;
+               }
+            }
+            if(MODE == 1) { // H?t ch?, hi?n GO
+               hien_chu('G','O');
+               MODE = 2;
+               reaction_time = 0;
+            }
+         }
+         else if(MODE == 2) { // Nh?n khi GO xu?t hi?n
+            hien_so((reaction_time/10)%10, reaction_time%10);
+            delay_ms(2000);
+            MODE = 0;
+            hien_so(0,0);
+         }
+      }
+
+      // Ðo th?i gian ph?n x? (n?u dang ? ch? d? GO)
+      if(MODE == 2) {
+         delay_ms(10);
+         reaction_time++;
+         if(reaction_time > 99) reaction_time = 99;
+      }
+   }
+}
+

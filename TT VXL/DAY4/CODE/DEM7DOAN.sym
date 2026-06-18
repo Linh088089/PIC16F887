@@ -1,0 +1,84 @@
+000     @SCRATCH
+001     @SCRATCH
+001     _RETURN_
+002     @SCRATCH
+003     @SCRATCH
+004-00B varCode
+00C     i
+00D     @DIV88.P1
+00D-00E write_expanded_outputs_7DOAN.eo
+00D     MAIN.@SCRATCH1
+00E     @DIV88.P1
+00E     @delay_ms1.P2
+00F     write_expanded_outputs_7DOAN.i
+00F     @DIV88.@SCRATCH1
+010     write_expanded_outputs_7DOAN.@SCRATCH1
+F71     CCP_5_LOW
+F71     CCP_5
+F72     CCP_5_HIGH
+F74     CCP_4
+F74     CCP_4_LOW
+F75     CCP_4_HIGH
+F83     PSP_DATA
+FB4.6   C1OUT
+FB4.7   C2OUT
+FB8     CCP_3_LOW
+FB8     CCP_3
+FB9     CCP_3_HIGH
+FBB     CCP_2
+FBB     CCP_2_LOW
+FBC     CCP_2_HIGH
+FBE     CCP_1
+FBE     CCP_1_LOW
+FBF     CCP_1_HIGH
+FE1-FE2 @WRITE_PACKED_MEMORY.P1
+FE1-FE2 @READ_PACKED_MEMORY.P2
+FE9-FEA @WRITE_PROGRAM_MEMORY.P1
+FE9-FEA @WRITE_PACKED_MEMORY.P2
+FE9-FEA @READ_PROGRAM_MEMORY.P3
+FE9-FEA @READ_PACKED_MEMORY.P4
+FF6-FF8 @READ_PROGRAM_MEMORY.P1
+FF6-FF8 @WRITE_PROGRAM_MEMORY.P2
+
+ROM Allocation:
+000004  MA7DOAN.call
+000018  MA7DOAN.data
+000022  @DIV88
+00004A  write_expanded_outputs_7DOAN
+0000B0  @delay_ms1
+0000DA  MAIN
+0000DA  @cinit1
+0000EC  @cinit2
+
+Project Directory:
+    D:\CCS\TT VXL\DAY4\CODE\
+
+Project Files:
+    DEM7DOAN.c                                              [10-Thg9-25 09:53  CRC=E1726E83]
+    C:\Program Files (x86)\PICC\Devices\18F6722.h           [12-Thg11-13 14:36  CRC=43CDFBAD]
+    C:\Program Files (x86)\PICC\Drivers\74595_7DOAN.c       [10-Thg9-25 07:48  CRC=7C7B2582]
+
+Source signature=1E36B534
+
+Units:
+    DEM7DOAN (main)
+
+Compiler Settings:
+    Processor:      PIC18F6722
+    Pointer Size:   16
+    ADC Range:      0-255
+    Opt Level:      9
+    Short,Int,Long: UNSIGNED: 1,8,16
+    Float,Double:   32,32
+
+Output Files:
+    XREF file:   DEM7DOAN.xsym
+    Errors:      DEM7DOAN.err
+    Ext Symbols: DEM7DOAN.esym
+    INHX32:      DEM7DOAN.hex
+    Symbols:     DEM7DOAN.sym
+    List:        DEM7DOAN.lst
+    Debug/COFF:  DEM7DOAN.cof
+    Project:     DEM7DOAN.ccspjt
+    Call Tree:   DEM7DOAN.tre
+    Statistics:  DEM7DOAN.STA

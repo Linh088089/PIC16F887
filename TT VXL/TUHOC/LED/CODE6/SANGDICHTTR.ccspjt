@@ -1,0 +1,20 @@
+[PROJECT]
+Target=SANGDICHTTR.hex
+Processor_Text=PIC18F6722
+CCSVersion=5.015
+Compiler=PCH
+[Target Data]
+FileList=SANGDICHTTR.c
+[Directories]
+Include=C:\Program Files (x86)\PICC\Devices\;C:\Program Files (x86)\PICC\Drivers\
+[SANGDICHTTR.c]
+Type=4
+[mru-list]
+1=SANGDICHTTR.c
+[Opened Files]
+1=SANGDICHTTR.c
+2=SANGDICHNVT.c
+3=
+[Units]
+Count=1
+1=SANGDICHTTR (main)

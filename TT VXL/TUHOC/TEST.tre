@@ -1,0 +1,36 @@
+ÀÄTEST
+   ÀÄMAIN  0/718  Ram=2
+      ÃÄ@cinit1  (Inline)  Ram=0
+      ÃÄwrite_expanded_outputs_BUZZER  0/90  Ram=4
+      ÃÄwrite_expanded_outputs_32LED  0/92  Ram=4
+      ÃÄwrite_expanded_outputs_7DOAN  0/102  Ram=4
+      ÃÄ@delay_ms1  0/40  Ram=1
+      ÃÄ@delay_ms1  0/40  Ram=1
+      ÃÄwrite_expanded_outputs_32LED  0/92  Ram=4
+      ÃÄ@delay_ms1  0/40  Ram=1
+      ÃÄ@delay_ms1  0/40  Ram=1
+      ÃÄwrite_expanded_outputs_32LED  0/92  Ram=4
+      ÃÄ@delay_ms1  0/40  Ram=1
+      ÃÄwrite_expanded_outputs_32LED  0/92  Ram=4
+      ÃÄDUNGNUT  0/120  Ram=4
+      ³  ÃÄ@delay_ms1  0/40  Ram=1
+      ³  ÃÄwrite_expanded_outputs_32LED  0/92  Ram=4
+      ³  ÃÄ@delay_ms1  0/40  Ram=1
+      ³  ÃÄ@delay_ms1  0/40  Ram=1
+      ³  ÃÄ@delay_ms1  0/40  Ram=1
+      ³  ÀÄ@delay_ms1  0/40  Ram=1
+      ÃÄwrite_expanded_outputs_32LED  0/92  Ram=4
+      ÃÄDUNGNUT  0/120  Ram=4
+      ³  ÀÄ*
+      ÃÄwrite_expanded_outputs_32LED  0/92  Ram=4
+      ÃÄDUNGNUT  0/120  Ram=4
+      ³  ÀÄ*
+      ÃÄwrite_expanded_outputs_32LED  0/92  Ram=4
+      ÃÄDUNGNUT  0/120  Ram=4
+      ³  ÀÄ*
+      ÃÄwrite_expanded_outputs_32LED  0/92  Ram=4
+      ÃÄDUNGNUT  0/120  Ram=4
+      ³  ÀÄ*
+      ÃÄwrite_expanded_outputs_32LED  0/92  Ram=4
+      ÀÄDUNGNUT  0/120  Ram=4
+         ÀÄ*

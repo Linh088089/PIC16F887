@@ -1,0 +1,63 @@
+
+ROM used:   2214/131072 (2%)
+            2214/131072 (2%) including unused fragments
+
+            0.7 Average locations per line
+            3.5 Average locations per statement
+
+RAM used:   43/3936 (1%) at main() level
+            51/3936 (1%) worst case
+
+Stack used: 1 worst case (1 in main + 0 for interrupts)
+Stack size: 31
+
+Lines Stmts  %   Files
+----- ----- ---  -----
+  151    74  12  NHIETDODATTRUOC.c
+  912     0   0  C:\Program Files (x86)\PICC\Devices\18F6722.h
+ 1351   359  57  C:\Program Files (x86)\PICC\Drivers\stdlib.h
+   32     0   0  C:\Program Files (x86)\PICC\Drivers\stddef.h
+  423   125  20  C:\Program Files (x86)\PICC\Drivers\string.h
+   28     0   0  C:\Program Files (x86)\PICC\Drivers\ctype.h
+   49    12   2  C:\Program Files (x86)\PICC\Drivers\74595_32LED.c
+   92    31   5  C:\Program Files (x86)\PICC\Drivers\74595_32LEDR.c
+   49    12   2  C:\Program Files (x86)\PICC\Drivers\74595_BUZZER.c
+   49    12   2  C:\Program Files (x86)\PICC\Drivers\74595_7DOAN.c
+----- -----
+ 3136   625 Total
+
+Page ROM  %  RAM   Vol Diff  Functions:
+---- --- --- ---   --- ----  ----------
+0     56   1    2             @ITOF
+0    348   8   14             @DIVFF
+0     20   0    4    39  2.1  srand
+0     40   1    1             @delay_ms1
+0     94   2    4   461  6.3  write_expanded_outputs_32LED
+0     88   2    4   453  6.9  write_expanded_outputs_BUZZER
+0    100   2    4   461  6.3  write_expanded_outputs_7DOAN
+0     32   1    0             @const1000
+0   1226  28    9  3373  8.9  MAIN
+0    142   3   13             @DIV3232
+0     64   1    5             @FTOSD
+ Inline         0             @cinit1
+
+Program metrics:
+    Functions               5
+    Statements              625
+    Comments                1037
+    Volume (V)              5902
+    Difficulty (D)          31.2
+    Effort to implement (E) 184240
+    Time to implement (T)   2 hours, 51 minutes
+    Est Delivered Bugs (B)  1
+    Cyclomatic Complexity   11
+    Maintainability (MI)    40
+
+ Segment     Used  Free
+-----------  ----  ----
+00000-00002     4  0  
+00004-0FFFE  2210  63322  
+10000-1FFFE     0  65536  
+
+
+

@@ -1,0 +1,10 @@
+>>> Warning 225 "C:\Program Files (x86)\PICC\Drivers\74595_32LEDR.c" Line 4(30,46): Duplicate #define
+>>> Warning 225 "C:\Program Files (x86)\PICC\Drivers\74595_32LEDR.c" Line 5(22,47): Duplicate #define
+>>> Warning 225 "C:\Program Files (x86)\PICC\Drivers\74595_32LEDR.c" Line 6(19,47): Duplicate #define
+>>> Warning 225 "C:\Program Files (x86)\PICC\Drivers\74595_32LEDR.c" Line 7(31,33): Duplicate #define
+>>> Warning 202 "YC5.c" Line 30(21,28): Variable never used:   MA7DOAN
+>>> Warning 202 "YC5.c" Line 36(15,16): Variable never used:   i
+>>> Warning 202 "YC5.c" Line 37(15,19): Variable never used:   mode
+      Memory usage:   ROM=0%      RAM=1% - 1%
+      0 Errors,  7 Warnings.
+Build Successful.

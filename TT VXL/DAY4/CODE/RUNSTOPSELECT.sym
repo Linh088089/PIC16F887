@@ -1,0 +1,98 @@
+000     @SCRATCH
+001     @SCRATCH
+001     _RETURN_
+002     @SCRATCH
+003     @SCRATCH
+004-007 LED
+008-009 BUZZER
+00A-011 LDOAN
+012.0   S
+013     count
+014     mode
+015-016 write_expanded_outputs_7DOAN.eo
+015-016 write_expanded_outputs_BUZZER.eo
+015-016 write_expanded_outputs_32LED.eo
+015     @DIV88.P1
+015     MAIN.@SCRATCH1
+016     @delay_ms1.P1
+016     @DIV88.P2
+017     write_expanded_outputs_BUZZER.i
+017     write_expanded_outputs_32LED.i
+017     write_expanded_outputs_7DOAN.i
+017     @DIV88.@SCRATCH1
+018     write_expanded_outputs_32LED.@SCRATCH1
+018     write_expanded_outputs_BUZZER.@SCRATCH1
+018     write_expanded_outputs_7DOAN.@SCRATCH1
+F71     CCP_5_LOW
+F71     CCP_5
+F72     CCP_5_HIGH
+F74     CCP_4_LOW
+F74     CCP_4
+F75     CCP_4_HIGH
+F83     PSP_DATA
+FB4.6   C1OUT
+FB4.7   C2OUT
+FB8     CCP_3_LOW
+FB8     CCP_3
+FB9     CCP_3_HIGH
+FBB     CCP_2
+FBB     CCP_2_LOW
+FBC     CCP_2_HIGH
+FBE     CCP_1
+FBE     CCP_1_LOW
+FBF     CCP_1_HIGH
+FE1-FE2 @WRITE_PACKED_MEMORY.P1
+FE1-FE2 @READ_PACKED_MEMORY.P2
+FE9-FEA @WRITE_PACKED_MEMORY.P1
+FE9-FEA @READ_PACKED_MEMORY.P2
+FE9-FEA @WRITE_PROGRAM_MEMORY.P3
+FE9-FEA @READ_PROGRAM_MEMORY.P4
+FF6-FF8 @READ_PROGRAM_MEMORY.P1
+FF6-FF8 @WRITE_PROGRAM_MEMORY.P2
+
+ROM Allocation:
+000004  MA7DOAN.call
+000018  MA7DOAN.data
+000022  write_expanded_outputs_BUZZER
+00007C  write_expanded_outputs_32LED
+0000DA  @DIV88
+000102  write_expanded_outputs_7DOAN
+000168  @delay_ms1
+000192  MAIN
+000192  @cinit1
+0001A8  @cinit2
+
+Project Directory:
+    D:\CCS\TT VXL\DAY4\CODE\
+
+Project Files:
+    RUNSTOPSELECT.c                                         [10-Thg9-25 15:59  CRC=5BDEE104]
+    C:\Program Files (x86)\PICC\Devices\18F6722.h           [12-Thg11-13 14:36  CRC=43CDFBAD]
+    C:\Program Files (x86)\PICC\Drivers\74595_32LED.c       [09-Thg9-25 20:24  CRC=E803150F]
+    C:\Program Files (x86)\PICC\Drivers\74595_BUZZER.c      [09-Thg9-25 20:23  CRC=82BCBCBB]
+    C:\Program Files (x86)\PICC\Drivers\74595_7DOAN.c       [10-Thg9-25 07:48  CRC=7C7B2582]
+
+Source signature=0362F97F
+
+Units:
+    RUNSTOPSELECT (main)
+
+Compiler Settings:
+    Processor:      PIC18F6722
+    Pointer Size:   16
+    ADC Range:      0-255
+    Opt Level:      9
+    Short,Int,Long: UNSIGNED: 1,8,16
+    Float,Double:   32,32
+
+Output Files:
+    XREF file:   RUNSTOPSELECT.xsym
+    Errors:      RUNSTOPSELECT.err
+    Ext Symbols: RUNSTOPSELECT.esym
+    INHX32:      RUNSTOPSELECT.hex
+    Symbols:     RUNSTOPSELECT.sym
+    List:        RUNSTOPSELECT.lst
+    Debug/COFF:  RUNSTOPSELECT.cof
+    Project:     RUNSTOPSELECT.ccspjt
+    Call Tree:   RUNSTOPSELECT.tre
+    Statistics:  RUNSTOPSELECT.STA

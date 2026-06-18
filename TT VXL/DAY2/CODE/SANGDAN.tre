@@ -1,0 +1,7 @@
+ÀÄSANGDAN
+   ÀÄMAIN  0/184  Ram=5
+      ÃÄ@cinit1  (Inline)  Ram=0
+      ÃÄwrite_expanded_outputs_32LED  0/92  Ram=4
+      ÃÄ@delay_ms1  0/40  Ram=1
+      ÃÄwrite_expanded_outputs_32LED  0/92  Ram=4
+      ÀÄ@delay_ms1  0/40  Ram=1

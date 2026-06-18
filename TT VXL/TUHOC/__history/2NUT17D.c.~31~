@@ -1,0 +1,149 @@
+// ==== QUÁ NHI?T - BUZZER - HI?N TH? ALARM ====
+// Code: ChatGPT ch?nh chu?n logic BTN0, BTN1
+// MCU: PIC18F6722
+// Ngôn ng?: CCS C
+
+#include <18F6722.h>
+#DEVICE ADC=10
+#fuses HS, MCLR
+#use delay(clock=40MHz)
+
+#define EXP_OUT_ENABLE_32LEDR PIN_B3
+#define EXP_OUT_CLOCK PIN_D6
+#define EXP_OUT_DO PIN_D4
+#define G_ALL PIN_C5
+
+#define NUMBER_OF_74595_32LEDR 4
+#include <74595_32LEDR.c>
+
+#DEFINE BTN0 PIN_B6   // Nút START/STOP
+#DEFINE BTN1 PIN_F1   // Nút MODE
+
+//------------------------------------------------
+INT1 RUN = 0;         // 0 = D?NG, 1 = CH?Y
+UNSIGNED INT8 MODE = 0;
+UNSIGNED INT8 I = 0;
+UNSIGNED INT32 X = 0;
+
+//------------------------------------------------
+// Delay có ki?m tra phím
+//------------------------------------------------
+VOID delay_check_keys(UNSIGNED INT16 time_ms)
+{
+   UNSIGNED INT16 t;
+   for(t = 0; t < time_ms; t++)
+   {
+      // --- N?u nh?n STOP ---
+      if(!input(BTN0))
+      {
+         delay_ms(50);
+         while(!input(BTN0)); // ch? nh? nút
+         delay_ms(50);
+         RUN = 0;
+         return;
+      }
+
+      // --- N?u nh?n MODE ---
+      if(!input(BTN1))
+      {
+         delay_ms(50);
+         MODE++;
+         if(MODE > 1) MODE = 0;
+         while(!input(BTN1)); // ch? nh? nút
+         delay_ms(50);
+         return;
+      }
+
+      delay_ms(1);
+   }
+}
+
+//------------------------------------------------
+// Chuong trình chính
+//------------------------------------------------
+void main()
+{
+   output_low(G_ALL);
+   X = 0;
+   OUTPUT_32LEDR_1DW(X);
+
+   while(TRUE)
+   {
+      //-----------------------------
+      // NÚT START / STOP
+      //-----------------------------
+      if(!input(BTN0))
+      {
+         delay_ms(50);
+         while(!input(BTN0));  // ch? nh? nút
+         delay_ms(50);
+         RUN = !RUN;           // d?o tr?ng thái
+      }
+
+      //-----------------------------
+      // NÚT Ð?I MODE (khi dang d?ng)
+      //-----------------------------
+      if(!RUN && !input(BTN1))
+      {
+         delay_ms(50);
+         MODE++;
+         if(MODE > 1) MODE = 0;
+         while(!input(BTN1));
+         delay_ms(50);
+      }
+
+      //-----------------------------
+      // N?U ÐANG D?NG
+      //-----------------------------
+      if(!RUN)
+      {
+         X = 0;
+         OUTPUT_32LEDR_1DW(X);
+         delay_ms(100);
+         continue;
+      }
+
+      //-----------------------------
+      // MODE 0: LED CH?Y THU?N – NGH?CH
+      //-----------------------------
+      if(MODE == 0)
+      {
+         for(I = 0; I < 32 && RUN; I++)
+         {
+            X = (X << 1) + 0x000001;
+            OUTPUT_32LEDR_1DW(X);
+            delay_check_keys(200);
+         }
+
+         for(I = 0; I < 32 && RUN; I++)
+         {
+            X = X << 1;
+            OUTPUT_32LEDR_1DW(X);
+            delay_check_keys(200);
+         }
+      }
+
+      //-----------------------------
+      // MODE 1: LED CH?Y Ð?I X?NG HAI BÊN
+      //-----------------------------
+      else if(MODE == 1)
+      {
+         unsigned int16 LT = 0, LP = 0;
+         for(I = 0; I < 16 && RUN; I++)
+         {
+            LT = (LT << 1) + 0x01;
+            LP = (LP >> 1) + 0x80;
+            OUTPUT_32LEDR_2WORD(LT, LP);
+            delay_check_keys(200);
+         }
+         for(I = 0; I < 16 && RUN; I++)
+         {
+            LT = (LT << 1);
+            LP = (LP >> 1);
+            OUTPUT_32LEDR_2WORD(LT, LP);
+            delay_check_keys(200);
+         }
+      }
+   }
+}
+

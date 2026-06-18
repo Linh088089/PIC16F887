@@ -1,0 +1,101 @@
+000     @SCRATCH
+001     @SCRATCH
+001     _RETURN_
+002     @SCRATCH
+003     @SCRATCH
+004-007 LED
+008-009 BUZZER
+00A-00D ND1
+00E-011 ND2
+012.0   S
+013-014 write_expanded_outputs_BUZZER.eo
+013-016 @FTOSD.P1
+013-014 write_expanded_outputs_32LED.eo
+013     MAIN.@SCRATCH1
+014     @delay_ms1.P1
+014     MAIN.@SCRATCH2
+015     write_expanded_outputs_BUZZER.i
+015-018 @DIVFF.P1
+015     write_expanded_outputs_32LED.i
+015-016 @ITOF.P1
+016     write_expanded_outputs_32LED.@SCRATCH1
+016     write_expanded_outputs_BUZZER.@SCRATCH1
+017     @FTOSD.@SCRATCH1
+019-01C @DIVFF.P1
+01D     @DIVFF.@SCRATCH1
+01E     @DIVFF.@SCRATCH2
+01F     @DIVFF.@SCRATCH3
+020     @DIVFF.@SCRATCH4
+021     @DIVFF.@SCRATCH5
+022     @DIVFF.@SCRATCH6
+F71     CCP_5
+F71     CCP_5_LOW
+F72     CCP_5_HIGH
+F74     CCP_4_LOW
+F74     CCP_4
+F75     CCP_4_HIGH
+F83     PSP_DATA
+FB4.6   C1OUT
+FB4.7   C2OUT
+FB8     CCP_3_LOW
+FB8     CCP_3
+FB9     CCP_3_HIGH
+FBB     CCP_2_LOW
+FBB     CCP_2
+FBC     CCP_2_HIGH
+FBE     CCP_1_LOW
+FBE     CCP_1
+FBF     CCP_1_HIGH
+FE1-FE2 @WRITE_PACKED_MEMORY.P1
+FE1-FE2 @READ_PACKED_MEMORY.P2
+FE9-FEA @WRITE_PACKED_MEMORY.P1
+FE9-FEA @READ_PROGRAM_MEMORY.P2
+FE9-FEA @READ_PACKED_MEMORY.P3
+FE9-FEA @WRITE_PROGRAM_MEMORY.P4
+FF6-FF8 @READ_PROGRAM_MEMORY.P1
+FF6-FF8 @WRITE_PROGRAM_MEMORY.P2
+
+ROM Allocation:
+000004  write_expanded_outputs_BUZZER
+00005C  write_expanded_outputs_32LED
+0000B8  @delay_ms1
+0000E0  @ITOF
+000116  @DIVFF
+000270  @FTOSD
+0002AE  MAIN
+0002AE  @cinit1
+0002BE  @cinit2
+
+Project Directory:
+    D:\CCS\TT VXL\TUHOC\
+
+Project Files:
+    1NUT2LED.c                                              [14-Thg10-25 21:41  CRC=85638ACF]
+    C:\Program Files (x86)\PICC\Devices\18F6722.h           [12-Thg11-13 14:36  CRC=43CDFBAD]
+    C:\Program Files (x86)\PICC\Drivers\74595_32LED.c       [09-Thg9-25 20:24  CRC=E803150F]
+    C:\Program Files (x86)\PICC\Drivers\74595_BUZZER.c      [09-Thg9-25 20:23  CRC=82BCBCBB]
+
+Source signature=B6AE1501
+
+Units:
+    1NUT2LED (main)
+
+Compiler Settings:
+    Processor:      PIC18F6722
+    Pointer Size:   16
+    ADC Range:      0-1023
+    Opt Level:      9
+    Short,Int,Long: UNSIGNED: 1,8,16
+    Float,Double:   32,32
+
+Output Files:
+    XREF file:   1NUT2LED.xsym
+    Errors:      1NUT2LED.err
+    Ext Symbols: 1NUT2LED.esym
+    INHX32:      1NUT2LED.hex
+    Symbols:     1NUT2LED.sym
+    List:        1NUT2LED.lst
+    Debug/COFF:  1NUT2LED.cof
+    Project:     1NUT2LED.ccspjt
+    Call Tree:   1NUT2LED.tre
+    Statistics:  1NUT2LED.STA

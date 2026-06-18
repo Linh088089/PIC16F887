@@ -1,0 +1,21 @@
+[PROJECT]
+Target=TEN_MSSV.hex
+Processor_Text=PIC18F6722
+CCSVersion=5.015
+Compiler=PCH
+[Target Data]
+FileList=TEN_MSSV.c
+[Directories]
+Include=C:\Program Files (x86)\PICC\Devices\;C:\Program Files (x86)\PICC\Drivers\
+[TEN_MSSV.c]
+Type=4
+[mru-list]
+1=TEN_MSSV.c
+[Opened Files]
+1=NUTNHANDEM.c
+2=
+3=
+4=
+[Units]
+Count=1
+1=TEN_MSSV (main)

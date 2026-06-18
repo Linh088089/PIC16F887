@@ -1,0 +1,59 @@
+
+ROM used:   554/131072 (0%)
+            554/131072 (0%) including unused fragments
+
+            0.2 Average locations per line
+            1.0 Average locations per statement
+
+RAM used:   26/3936 (1%) at main() level
+            29/3936 (1%) worst case
+
+Stack used: 1 worst case (1 in main + 0 for interrupts)
+Stack size: 31
+
+Lines Stmts  %   Files
+----- ----- ---  -----
+   89    19   3  COUNTER1.c
+  912     0   0  C:\Program Files (x86)\PICC\Devices\18F6722.h
+ 1351   359  63  C:\Program Files (x86)\PICC\Drivers\stdlib.h
+   32     0   0  C:\Program Files (x86)\PICC\Drivers\stddef.h
+  423   125  22  C:\Program Files (x86)\PICC\Drivers\string.h
+   28     0   0  C:\Program Files (x86)\PICC\Drivers\ctype.h
+   49    12   2  C:\Program Files (x86)\PICC\Drivers\74595_32LED.c
+   92    31   5  C:\Program Files (x86)\PICC\Drivers\74595_32LEDR.c
+   49    12   2  C:\Program Files (x86)\PICC\Drivers\74595_BUZZER.c
+   49    12   2  C:\Program Files (x86)\PICC\Drivers\74595_7DOAN.c
+----- -----
+ 3074   570 Total
+
+Page ROM  %  RAM   Vol Diff  Functions:
+---- --- --- ---   --- ----  ----------
+0     42   4    1             @delay_ms1
+0     94   8    4   461  6.3  write_expanded_outputs_32LED
+0     90   8    4   453  6.9  write_expanded_outputs_BUZZER
+0    102   9    4   461  6.3  write_expanded_outputs_7DOAN
+0     32   3    0             @const1000
+0    150  14    1   594  4.3  MAIN
+0     40   4    3             @DIV88
+ Inline         0             @cinit1
+
+Program metrics:
+    Functions               4
+    Statements              570
+    Comments                1035
+    Volume (V)              2652
+    Difficulty (D)          23.5
+    Effort to implement (E) 62241
+    Time to implement (T)   58 minutes
+    Est Delivered Bugs (B)  1
+    Cyclomatic Complexity   6
+    Maintainability (MI)    46
+
+ Segment     Used  Free
+-----------  ----  ----
+00000-00002     4  0  
+00004-0FFFE   550  64982  
+10000-1FFFE     0  65536  
+
+
+

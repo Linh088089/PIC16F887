@@ -1,0 +1,6 @@
+>>> Warning 214 "NHAYXENKE.c" Line 25(1,1): Operator precedance rules may not be as intended, use () to clarify
+>>> Warning 214 "NHAYXENKE.c" Line 36(1,1): Operator precedance rules may not be as intended, use () to clarify
+>>> Warning 202 "NHAYXENKE.c" Line 14(20,21): Variable never used:   J
+      Memory usage:   ROM=0%      RAM=0% - 0%
+      0 Errors,  3 Warnings.
+Build Successful.

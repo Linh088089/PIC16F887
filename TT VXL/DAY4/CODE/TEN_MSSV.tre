@@ -1,0 +1,10 @@
+ÀÄTEN_MSSV
+   ÀÄMAIN  0/244  Ram=5
+      ÃÄ@cinit1  (Inline)  Ram=0
+      ÃÄ@DIV88  0/40  Ram=3
+      ÃÄ@const706  0/30  Ram=0
+      ÃÄ@DIV88  0/40  Ram=3
+      ÃÄ@const706  0/30  Ram=0
+      ÃÄwrite_expanded_outputs_32LED  0/94  Ram=4
+      ÃÄwrite_expanded_outputs_7DOAN  0/102  Ram=4
+      ÀÄ@delay_ms1  0/42  Ram=1

@@ -1,0 +1,116 @@
+//QUA NHIET BAO BUZZER VA HIEN THI ALARM
+#include <18F6722.h>
+#DEVICE ADC=10
+#include <stdlib.h>
+#fuses HS,MCLR
+#use delay(clock=40MHz)
+
+#define EXP_OUT_ENABLE_7DOAN  PIN_F6  
+#define EXP_OUT_ENABLE_32LED  PIN_B3   
+#define EXP_OUT_ENABLE_32LEDR PIN_B3   
+#define EXP_OUT_ENABLE_BUZZER PIN_F4   
+#define EXP_OUT_CLOCK         PIN_D6   
+#define EXP_OUT_DO            PIN_D4   
+#define G_ALL                 PIN_C5 
+
+#define NUMBER_OF_74595_32LED  4
+#include <74595_32LED.c>
+#define NUMBER_OF_74595_32LEDR 4
+#include <74595_32LEDR.c>
+#define NUMBER_OF_74595_BUZZER 2
+#include <74595_BUZZER.c>
+#define NUMBER_OF_74595_7DOAN  8
+#include <74595_7DOAN.c>
+
+#DEFINE BTN0 PIN_B6   // STOP (active-low)
+#DEFINE BTN1 PIN_F1   // START (active-low)
+#DEFINE BTN2 PIN_B4
+#DEFINE BTN3 PIN_B7
+#DEFINE RESET PIN_G5
+
+#define EEPROM  0 
+
+CONST UNSIGNED CHAR MA7DOAN[11]={0x3F,0x06,0x5B,0x4F,0x66,0x6D,0x7D,0x07,0x7F,0x6F};
+
+UNSIGNED INT8 LED[4];
+UNSIGNED INT8 BUZZER[2];
+UNSIGNED INT8 L7D[8];
+UNSIGNED INT8 MODE=0; // 0: STOP, 1: RUN
+
+void main() 
+{
+   unsigned int16 t;
+
+   output_low(G_ALL);
+
+   // BUZZER OFF
+   BUZZER[0]=0; BUZZER[1]=0;
+   write_expanded_outputs_BUZZER(BUZZER);
+
+   // LED OFF
+   LED[0]=0; LED[1]=0; LED[2]=0; LED[3]=0;
+   write_expanded_outputs_32LED(LED);
+
+   // 7DOAN OFF
+   L7D[0]=0;
+   L7D[1]=L7D[2]=L7D[3]=L7D[4]=L7D[5]=L7D[6]=L7D[7]=0;
+   WRITE_EXPANDED_OUTPUTS_7DOAN(L7D);
+
+   // PWM ~2.5 kHz
+   SETUP_TIMER_2(T2_DIV_BY_16,249,1);
+   SET_TIMER2(0);
+
+   // T?t 2 kênh ngay t? d?u
+   SETUP_CCP1(CCP_OFF); OUTPUT_LOW(PIN_C2); // RC2
+   SETUP_CCP2(CCP_OFF); OUTPUT_LOW(PIN_C1); // RC1
+
+   while(TRUE)
+   {
+      // Uu tiên d?ng ngay
+      if(!INPUT(BTN0)) MODE=0;
+      else if(!INPUT(BTN1)) MODE=1;
+
+      if(MODE==1)
+      {
+         // ===== THU?N 1s =====
+         SETUP_CCP2(CCP_OFF);  OUTPUT_LOW(PIN_C1);
+         SETUP_CCP1(CCP_PWM);  SET_PWM1_DUTY((INT16)300);
+
+         for(t=0; t<1000; t++){
+            if(!INPUT(BTN0)){ MODE=0; break; }
+            delay_ms(1);
+         }
+
+         // N?u b? BTN0 ng?t thì t?t ngay
+         if(MODE==0){
+            SETUP_CCP1(CCP_OFF); OUTPUT_LOW(PIN_C2);
+            SETUP_CCP2(CCP_OFF); OUTPUT_LOW(PIN_C1);
+         }
+         else
+         {
+            // ===== NGH?CH 1s =====
+            SETUP_CCP1(CCP_OFF);  OUTPUT_LOW(PIN_C2);
+            SETUP_CCP2(CCP_PWM);  SET_PWM2_DUTY((INT16)300);
+
+            for(t=0; t<1000; t++){
+               if(!INPUT(BTN0)){ MODE=0; break; }
+               delay_ms(1);
+            }
+
+            if(MODE==0){
+               SETUP_CCP1(CCP_OFF); OUTPUT_LOW(PIN_C2);
+               SETUP_CCP2(CCP_OFF); OUTPUT_LOW(PIN_C1);
+            }
+         }
+      }
+      else  // MODE==0
+      {
+         // STOP: luôn d?m b?o 2 kênh t?t
+         SETUP_CCP1(CCP_OFF); OUTPUT_LOW(PIN_C2);
+         SETUP_CCP2(CCP_OFF); OUTPUT_LOW(PIN_C1);
+      }
+
+      // Vòng while l?p l?i: n?u MODE v?n =1, ti?p t?c thu?n?ngh?ch; n?u BTN0 v?a nh?n, luôn ? tr?ng thái t?t.
+   }
+}
+

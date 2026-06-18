@@ -1,0 +1,81 @@
+000     @SCRATCH
+001     @SCRATCH
+001     _RETURN_
+002     @SCRATCH
+003     @SCRATCH
+004-005 varCode
+006-007 write_expanded_outputs_BUZZER.eo
+006     MAIN.@SCRATCH1
+007     @delay_ms1.P1
+008     write_expanded_outputs_BUZZER.i
+009     write_expanded_outputs_BUZZER.@SCRATCH1
+F71     CCP_5
+F71     CCP_5_LOW
+F72     CCP_5_HIGH
+F74     CCP_4
+F74     CCP_4_LOW
+F75     CCP_4_HIGH
+F83     PSP_DATA
+FB4.6   C1OUT
+FB4.7   C2OUT
+FB8     CCP_3
+FB8     CCP_3_LOW
+FB9     CCP_3_HIGH
+FBB     CCP_2
+FBB     CCP_2_LOW
+FBC     CCP_2_HIGH
+FBE     CCP_1_LOW
+FBE     CCP_1
+FBF     CCP_1_HIGH
+FE1-FE2 @READ_PACKED_MEMORY.P1
+FE1-FE2 @WRITE_PACKED_MEMORY.P2
+FE9-FEA @READ_PACKED_MEMORY.P1
+FE9-FEA @WRITE_PROGRAM_MEMORY.P2
+FE9-FEA @READ_PROGRAM_MEMORY.P3
+FE9-FEA @WRITE_PACKED_MEMORY.P4
+FF6-FF8 @WRITE_PROGRAM_MEMORY.P1
+FF6-FF8 @READ_PROGRAM_MEMORY.P2
+
+ROM Allocation:
+000004  write_expanded_outputs_BUZZER
+00005C  @delay_ms1
+000084  MAIN
+000084  @cinit1
+000094  @cinit2
+
+Project Directory:
+    D:\CCS\TT VXL\DAY3\
+
+Project Files:
+    BUZZER.c                                                [03-Thg9-25 15:54  CRC=0C5BB66C]
+    ..\..\..\Program Files\PICC\Devices\18F6722.h           [22-Thg10-15 10:31  CRC=FDDCBE99]
+    ..\..\..\Program Files\PICC\Drivers\74595_BUZZER.c      [03-Thg9-25 15:54  CRC=82BCBCBB]
+
+Source signature=0FB1EE7B
+Program memory checksum=0000
+Program memory CRC=0000
+Hex file CRC=CE23
+
+Units:
+    BUZZER (main)
+
+Compiler Settings:
+    Processor:      PIC18F6722
+    Pointer Size:   16
+    ADC Range:      0-255
+    Opt Level:      9
+    Short,Int,Long: UNSIGNED: 1,8,16
+    Float,Double:   32,32
+    Compile Mode:       CCS5
+
+Output Files:
+    XREF file:   BUZZER.xsym
+    Errors:      BUZZER.err
+    Ext Symbols: BUZZER.esym
+    INHX32:      BUZZER.hex
+    Symbols:     BUZZER.sym
+    List:        BUZZER.lst
+    Debug/COFF:  BUZZER.cof
+    Project:     BUZZER.ccspjt
+    Call Tree:   BUZZER.tre
+    Statistics:  BUZZER.STA

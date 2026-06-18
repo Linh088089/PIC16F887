@@ -1,0 +1,4 @@
+>>> Warning 229 "RUNSTOPSELECT.c" Line 46(1,1): Subscript out of range
+      Memory usage:   ROM=1%      RAM=1% - 1%
+      0 Errors,  1 Warnings.
+Build Successful.

@@ -1,0 +1,19 @@
+[PROJECT]
+Target=SDTTR.hex
+Processor_Text=PIC18F6722
+CCSVersion=5.015
+Compiler=PCH
+[Target Data]
+FileList=SDTTR.c
+[Directories]
+Include=C:\Program Files (x86)\PICC\Devices\;C:\Program Files (x86)\PICC\Drivers\
+[SDTTR.c]
+Type=4
+[mru-list]
+1=SDTTR.c
+[Opened Files]
+1=SDTTR.c
+2=
+[Units]
+Count=1
+1=SDTTR (main)

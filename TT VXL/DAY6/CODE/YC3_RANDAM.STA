@@ -1,0 +1,63 @@
+
+ROM used:   1246/131072 (1%)
+            1246/131072 (1%) including unused fragments
+
+            0.4 Average locations per line
+            2.1 Average locations per statement
+
+RAM used:   38/3936 (1%) at main() level
+            50/3936 (1%) worst case
+
+Stack used: 2 worst case (2 in main + 0 for interrupts)
+Stack size: 31
+
+Lines Stmts  %   Files
+----- ----- ---  -----
+  124    37   6  YC3_RANDAM.c
+  912     0   0  C:\Program Files (x86)\PICC\Devices\18F6722.h
+ 1351   359  61  C:\Program Files (x86)\PICC\Drivers\stdlib.h
+   32     0   0  C:\Program Files (x86)\PICC\Drivers\stddef.h
+  423   125  21  C:\Program Files (x86)\PICC\Drivers\string.h
+   28     0   0  C:\Program Files (x86)\PICC\Drivers\ctype.h
+   49    12   2  C:\Program Files (x86)\PICC\Drivers\74595_32LED.c
+   92    31   5  C:\Program Files (x86)\PICC\Drivers\74595_32LEDR.c
+   49    12   2  C:\Program Files (x86)\PICC\Drivers\74595_BUZZER.c
+   49    12   2  C:\Program Files (x86)\PICC\Drivers\74595_7DOAN.c
+----- -----
+ 3109   588 Total
+
+Page ROM  %  RAM   Vol Diff  Functions:
+---- --- --- ---   --- ----  ----------
+0     72   3    4             @DIVS88
+0     86   3   14             @MUL3232
+0    106   4    4   101  3.8  rand
+0     66   3    5             @DIV1616
+0     20   1    4    39  2.1  srand
+0     40   2    1             @delay_ms1
+0     94   4    4   461  6.3  write_expanded_outputs_32LED
+0     90   4    4   453  6.9  write_expanded_outputs_BUZZER
+0    100   4    4   461  6.3  write_expanded_outputs_7DOAN
+0     32   1    0             @const1000
+0    536  22    2  1503  6.4  MAIN
+ Inline         0             @cinit1
+
+Program metrics:
+    Functions               6
+    Statements              588
+    Comments                1040
+    Volume (V)              4086
+    Difficulty (D)          31.9
+    Effort to implement (E) 130491
+    Time to implement (T)   2 hours, 1 minutes
+    Est Delivered Bugs (B)  1
+    Cyclomatic Complexity   8
+    Maintainability (MI)    112
+
+ Segment     Used  Free
+-----------  ----  ----
+00000-00002     4  0  
+00004-0FFFE  1242  64290  
+10000-1FFFE     0  65536  
+
+
+

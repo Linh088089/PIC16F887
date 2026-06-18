@@ -1,0 +1,66 @@
+#include <18F6722.h>
+#fuses HS, MCLR
+#use delay(clock=40MHz)
+#use timer(TIMER=1, TICK=1ms, BITS=16)     // tick 1ms chính xác
+
+#define BTN0 PIN_B6   // Stop (active-low, có th? b?t pull-up n?i PORTB)
+#define BTN1 PIN_F1   // Start (active-low, PORTF không có pull-up n?i)
+
+#define DUTY 300      // ch?nh t?c d? PWM (0..~1000 v?i PR2=249, prescale=16)
+
+void main() {
+   unsigned int8  MODE = 0;                 // 0: STOP, 1: RUN
+   unsigned int16 t;
+
+   // PWM ~2.5 kHz cho CCP1 (RC2) và CCP2 (RC1)
+   setup_timer_2(T2_DIV_BY_16, 249, 1);
+   set_timer2(0);
+
+   // T?t c? hai kênh lúc d?u
+   setup_ccp1(CCP_OFF); output_low(PIN_C2); // RC2 = thu?n
+   setup_ccp2(CCP_OFF); output_low(PIN_C1); // RC1 = ngh?ch
+
+   // Kéo lên n?i cho BTN0 (RB6). BTN1 (RF1) c?n di?n tr? kéo lên ngoài.
+   port_b_pullups(TRUE);
+
+   while(TRUE) {
+      // Uu tiên d?ng t?c thì
+      if(!input(BTN0)) MODE = 0;
+      else if(!input(BTN1)) MODE = 1;
+
+      if(MODE == 0) {
+         // STOP
+         setup_ccp1(CCP_OFF); output_low(PIN_C2);
+         setup_ccp2(CCP_OFF); output_low(PIN_C1);
+      } else {
+         // ===== THU?N 1s =====
+         setup_ccp2(CCP_OFF);  output_low(PIN_C1);
+         setup_ccp1(CCP_PWM);  set_pwm1_duty((int16)DUTY);
+
+         set_ticks(0);
+         while(get_ticks() < 1000 && MODE == 1) {
+            if(!input(BTN0)) MODE = 0;      // nh?n BTN0 -> d?ng ngay
+         }
+
+         if(MODE == 0) {
+            setup_ccp1(CCP_OFF); output_low(PIN_C2);
+            setup_ccp2(CCP_OFF); output_low(PIN_C1);
+         } else {
+            // ===== NGH?CH 1s =====
+            setup_ccp1(CCP_OFF);  output_low(PIN_C2);
+            setup_ccp2(CCP_PWM);  set_pwm2_duty((int16)DUTY);
+
+            set_ticks(0);
+            while(get_ticks() < 1000 && MODE == 1) {
+               if(!input(BTN0)) MODE = 0;   // nh?n BTN0 -> d?ng ngay
+            }
+
+            if(MODE == 0) {
+               setup_ccp1(CCP_OFF); output_low(PIN_C2);
+               setup_ccp2(CCP_OFF); output_low(PIN_C1);
+            }
+         }
+      }
+   }
+}
+

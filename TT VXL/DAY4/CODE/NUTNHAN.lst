@@ -1,0 +1,444 @@
+CCS PCH C Compiler, Version 5.015, 5967               10-Thg9-25 14:59
+
+               Filename:   D:\CCS\TT VXL\DAY4\CODE\NUTNHAN.lst
+
+               ROM used:   360 bytes (0%)
+                           Largest free fragment is 65536
+               RAM used:   25 (1%) at main() level
+                           28 (1%) worst case
+               Stack used: 1 locations
+               Stack size: 31
+
+*
+00000:  GOTO   00DC
+.................... #include <18F6722.h> 
+.................... //////////// Standard Header file for the PIC18F6722 device //////////////// 
+.................... /////////////////////////////////////////////////////////////////////////// 
+.................... ////        (C) Copyright 1996, 2013 Custom Computer Services          //// 
+.................... //// This source code may only be used by licensed users of the CCS C  //// 
+.................... //// compiler.  This source code may only be distributed to other      //// 
+.................... //// licensed users of the CCS C compiler.  No other use, reproduction //// 
+.................... //// or distribution is permitted without written permission.          //// 
+.................... //// Derivative programs created using this software in object code    //// 
+.................... //// form are not restricted in any way.                               //// 
+.................... /////////////////////////////////////////////////////////////////////////// 
+.................... #device PIC18F6722 
+00004:  CLRF   FF7
+00006:  ADDLW  18
+00008:  MOVWF  FF6
+0000A:  MOVLW  00
+0000C:  ADDWFC FF7,F
+0000E:  MOVLW  00
+00010:  MOVWF  FF8
+00012:  TBLRD*+
+00014:  MOVF   FF5,W
+00016:  RETURN 0
+00018:  DATA 3F,06
+0001A:  DATA 5B,4F
+0001C:  DATA 66,6D
+0001E:  DATA 7D,07
+00020:  DATA 7F,6F
+00022:  MOVF   19,W
+00024:  CLRF   01
+00026:  SUBWF  18,W
+00028:  BC    0030
+0002A:  MOVFF  18,00
+0002E:  BRA    0048
+00030:  CLRF   00
+00032:  MOVLW  08
+00034:  MOVWF  1A
+00036:  RLCF   18,F
+00038:  RLCF   00,F
+0003A:  MOVF   19,W
+0003C:  SUBWF  00,W
+0003E:  BTFSC  FD8.0
+00040:  MOVWF  00
+00042:  RLCF   01,F
+00044:  DECFSZ 1A,F
+00046:  BRA    0036
+00048:  GOTO   013C (RETURN)
+....................  
+.................... #list 
+....................  
+.................... #fuses HS,MCLR 
+.................... #use delay(clock=40MHz) 
+*
+000B2:  CLRF   FEA
+000B4:  MOVLW  19
+000B6:  MOVWF  FE9
+000B8:  MOVF   FEF,W
+000BA:  BZ    00D8
+000BC:  MOVLW  0C
+000BE:  MOVWF  01
+000C0:  CLRF   00
+000C2:  DECFSZ 00,F
+000C4:  BRA    00C2
+000C6:  DECFSZ 01,F
+000C8:  BRA    00C0
+000CA:  MOVLW  F7
+000CC:  MOVWF  00
+000CE:  DECFSZ 00,F
+000D0:  BRA    00CE
+000D2:  BRA    00D4
+000D4:  DECFSZ FEF,F
+000D6:  BRA    00BC
+000D8:  GOTO   0160 (RETURN)
+....................  
+.................... #define EXP_OUT_ENABLE_7DOAN  PIN_F6   
+.................... #define EXP_OUT_ENABLE_32LED  PIN_B3    
+.................... #define EXP_OUT_ENABLE_BUZZER PIN_F4    
+.................... #define EXP_OUT_CLOCK         PIN_D6    
+.................... #define EXP_OUT_DO            PIN_D4    
+.................... #define G_ALL                 PIN_C5  
+....................  
+.................... #define NUMBER_OF_74595_32LED 4 
+.................... #include <74595_32LED.c> 
+.................... /////////////////////////////////////////////////////////////////////////// 
+.................... ////   Library for a 74595 Expanded Output Chip                        //// 
+.................... ////                                                                   //// 
+.................... ////   Any number of these chips may be connected in serise to get     //// 
+.................... ////   8 additional outputs per chip.  The cost is 3 I/O pins for      //// 
+.................... ////   any number of chips.                                            //// 
+.................... ////                                                                   //// 
+.................... ////   write_expanded_outputs(eo);  Writes the array eo to the chips   //// 
+.................... ////                                                                   //// 
+.................... /////////////////////////////////////////////////////////////////////////// 
+.................... ////        (C) Copyright 1996,2003 Custom Computer Services           //// 
+.................... //// This source code may only be used by licensed users of the CCS C  //// 
+.................... //// compiler.  This source code may only be distributed to other      //// 
+.................... //// licensed users of the CCS C compiler.  No other use, reproduction //// 
+.................... //// or distribution is permitted without written permission.          //// 
+.................... //// Derivative programs created using this software in object code    //// 
+.................... //// form are not restricted in any way.                               //// 
+.................... /////////////////////////////////////////////////////////////////////////// 
+....................  
+.................... #IFNDEF EXP_OUT_ENABLE_32LED 
+....................  
+.................... #define EXP_OUT_ENABLE_32LED  PIN_B0 
+.................... #define EXP_OUT_CLOCK   PIN_B1 
+.................... #define EXP_OUT_DO      PIN_B2 
+.................... #define NUMBER_OF_74595_32LED 4 
+....................  
+.................... #ENDIF 
+....................  
+....................  
+.................... void write_expanded_outputs_32LED(BYTE* eo) { 
+....................   BYTE i; 
+....................  
+....................   output_low(EXP_OUT_CLOCK); 
+....................   output_low(EXP_OUT_ENABLE_32LED); 
+....................  
+....................   for(i=1;i<=NUMBER_OF_74595_32LED*8;++i) {  // Clock out bits from the eo array 
+....................     if((*(eo+(NUMBER_OF_74595_32LED-1))&0x80)==0) 
+....................       output_low(EXP_OUT_DO); 
+....................     else 
+....................       output_high(EXP_OUT_DO); 
+....................    shift_left(eo,NUMBER_OF_74595_32LED,0); 
+....................    output_high(EXP_OUT_CLOCK); 
+....................    output_low(EXP_OUT_CLOCK); 
+....................   } 
+....................   output_high(EXP_OUT_ENABLE_32LED); 
+....................   output_low(EXP_OUT_ENABLE_32LED); 
+....................  
+.................... } 
+....................  
+....................  
+.................... #define NUMBER_OF_74595_BUZZER 2 
+.................... #include <74595_BUZZER.c> 
+.................... /////////////////////////////////////////////////////////////////////////// 
+.................... ////   Library for a 74595 Expanded Output Chip                        //// 
+.................... ////                                                                   //// 
+.................... ////   Any number of these chips may be connected in serise to get     //// 
+.................... ////   8 additional outputs per chip.  The cost is 3 I/O pins for      //// 
+.................... ////   any number of chips.                                            //// 
+.................... ////                                                                   //// 
+.................... ////   write_expanded_outputs(eo);  Writes the array eo to the chips   //// 
+.................... ////                                                                   //// 
+.................... /////////////////////////////////////////////////////////////////////////// 
+.................... ////        (C) Copyright 1996,2003 Custom Computer Services           //// 
+.................... //// This source code may only be used by licensed users of the CCS C  //// 
+.................... //// compiler.  This source code may only be distributed to other      //// 
+.................... //// licensed users of the CCS C compiler.  No other use, reproduction //// 
+.................... //// or distribution is permitted without written permission.          //// 
+.................... //// Derivative programs created using this software in object code    //// 
+.................... //// form are not restricted in any way.                               //// 
+.................... /////////////////////////////////////////////////////////////////////////// 
+....................  
+.................... #IFNDEF EXP_OUT_ENABLE_BUZZER 
+....................  
+.................... #define EXP_OUT_ENABLE_BUZZER  PIN_B0 
+.................... #define EXP_OUT_CLOCK   PIN_B1 
+.................... #define EXP_OUT_DO      PIN_B2 
+.................... #define NUMBER_OF_74595_BUZZER 2 
+....................  
+.................... #ENDIF 
+....................  
+....................  
+.................... void write_expanded_outputs_BUZZER(BYTE* eo) { 
+....................   BYTE i; 
+....................  
+....................   output_low(EXP_OUT_CLOCK); 
+....................   output_low(EXP_OUT_ENABLE_BUZZER); 
+....................  
+....................   for(i=1;i<=NUMBER_OF_74595_BUZZER*8;++i) {  // Clock out bits from the eo array 
+....................     if((*(eo+(NUMBER_OF_74595_BUZZER-1))&0x80)==0) 
+....................       output_low(EXP_OUT_DO); 
+....................     else 
+....................       output_high(EXP_OUT_DO); 
+....................    shift_left(eo,NUMBER_OF_74595_BUZZER,0); 
+....................    output_high(EXP_OUT_CLOCK); 
+....................    output_low(EXP_OUT_CLOCK); 
+....................   } 
+....................   output_high(EXP_OUT_ENABLE_BUZZER); 
+....................   output_low(EXP_OUT_ENABLE_BUZZER); 
+....................  
+.................... } 
+....................  
+....................  
+.................... #define NUMBER_OF_74595_7DOAN 8 
+.................... #include <74595_7DOAN.c> 
+.................... /////////////////////////////////////////////////////////////////////////// 
+.................... ////   Library for a 74595 Expanded Output Chip                        //// 
+.................... ////                                                                   //// 
+.................... ////   Any number of these chips may be connected in serise to get     //// 
+.................... ////   8 additional outputs per chip.  The cost is 3 I/O pins for      //// 
+.................... ////   any number of chips.                                            //// 
+.................... ////                                                                   //// 
+.................... ////   write_expanded_outputs(eo);  Writes the array eo to the chips   //// 
+.................... ////                                                                   //// 
+.................... /////////////////////////////////////////////////////////////////////////// 
+.................... ////        (C) Copyright 1996,2003 Custom Computer Services           //// 
+.................... //// This source code may only be used by licensed users of the CCS C  //// 
+.................... //// compiler.  This source code may only be distributed to other      //// 
+.................... //// licensed users of the CCS C compiler.  No other use, reproduction //// 
+.................... //// or distribution is permitted without written permission.          //// 
+.................... //// Derivative programs created using this software in object code    //// 
+.................... //// form are not restricted in any way.                               //// 
+.................... /////////////////////////////////////////////////////////////////////////// 
+....................  
+.................... #IFNDEF EXP_OUT_ENABLE_7DOAN 
+....................  
+.................... #define EXP_OUT_ENABLE_7DOAN  PIN_B0 
+.................... #define EXP_OUT_CLOCK   PIN_B1 
+.................... #define EXP_OUT_DO      PIN_B2 
+.................... #define NUMBER_OF_74595 8 
+....................  
+.................... #ENDIF 
+....................  
+....................  
+.................... void write_expanded_outputs_7DOAN(BYTE* eo) { 
+....................   BYTE i; 
+....................  
+....................   output_low(EXP_OUT_CLOCK); 
+*
+0004C:  BCF    F95.6
+0004E:  BCF    F8C.6
+....................   output_low(EXP_OUT_ENABLE_7DOAN); 
+00050:  BCF    F97.6
+00052:  BCF    F8E.6
+....................  
+....................   for(i=1;i<=NUMBER_OF_74595_7DOAN*8;++i) {  // Clock out bits from the eo array 
+00054:  MOVLW  01
+00056:  MOVWF  1A
+00058:  MOVF   1A,W
+0005A:  SUBLW  40
+0005C:  BNC   00A6
+....................     if((*(eo+(NUMBER_OF_74595_7DOAN-1))&0x80)==0) 
+0005E:  MOVLW  07
+00060:  ADDWF  18,W
+00062:  MOVWF  01
+00064:  MOVLW  00
+00066:  ADDWFC 19,W
+00068:  MOVWF  03
+0006A:  MOVFF  01,FE9
+0006E:  MOVWF  FEA
+00070:  MOVF   FEF,W
+00072:  ANDLW  80
+00074:  BNZ   007C
+....................       output_low(EXP_OUT_DO); 
+00076:  BCF    F95.4
+00078:  BCF    F8C.4
+0007A:  BRA    0080
+....................     else 
+....................       output_high(EXP_OUT_DO); 
+0007C:  BCF    F95.4
+0007E:  BSF    F8C.4
+....................    shift_left(eo,NUMBER_OF_74595_7DOAN,0); 
+00080:  MOVFF  19,FEA
+00084:  MOVFF  18,FE9
+00088:  BCF    FD8.0
+0008A:  RLCF   FEF,F
+0008C:  RLCF   FEC,F
+0008E:  RLCF   FEC,F
+00090:  RLCF   FEC,F
+00092:  RLCF   FEC,F
+00094:  RLCF   FEC,F
+00096:  RLCF   FEC,F
+00098:  RLCF   FEC,F
+....................    output_high(EXP_OUT_CLOCK); 
+0009A:  BCF    F95.6
+0009C:  BSF    F8C.6
+....................    output_low(EXP_OUT_CLOCK); 
+0009E:  BCF    F95.6
+000A0:  BCF    F8C.6
+000A2:  INCF   1A,F
+000A4:  BRA    0058
+....................   } 
+....................   output_high(EXP_OUT_ENABLE_7DOAN); 
+000A6:  BCF    F97.6
+000A8:  BSF    F8E.6
+....................   output_low(EXP_OUT_ENABLE_7DOAN); 
+000AA:  BCF    F97.6
+000AC:  BCF    F8E.6
+000AE:  GOTO   0156 (RETURN)
+....................  
+.................... } 
+....................  
+....................  
+.................... #DEFINE BTN0 PIN_B6 
+.................... #DEFINE BTN1 PIN_F1 
+.................... #DEFINE BTN2 PIN_B4 
+.................... #DEFINE BTN3 PIN_B7 
+....................  
+.................... CONST UNSIGNED CHAR MA7DOAN[10]={0x3F,0x06,0x5B,0x4F,0x66,0x6D,0x7D,0x07,0x7F,0x6F}; 
+.................... //CONST UNSIGNED CHAR MA7DOAN[10]={0XC0,0XF9,0XA4,0XB0,0X99,0X92,0X82,0XF8,0X80,0X90}; 
+....................  
+.................... UNSIGNED INT8 LED[4]; 
+.................... UNSIGNED INT8 BUZZER[2]; 
+.................... unsigned int8 LDOAN[8]; 
+.................... unsigned int8 I=0; 
+.................... UNSIGNED INT32 S=1; 
+.................... UNSIGNED INT8 COUNT=0; 
+....................  
+.................... void main()  
+*
+000DC:  CLRF   FF8
+000DE:  BCF    FD0.7
+000E0:  CLRF   12
+000E2:  CLRF   16
+000E4:  CLRF   15
+000E6:  CLRF   14
+000E8:  MOVLW  01
+000EA:  MOVWF  13
+000EC:  CLRF   17
+000EE:  MOVF   FC1,W
+000F0:  ANDLW  C0
+000F2:  IORLW  0F
+000F4:  MOVWF  FC1
+000F6:  MOVLW  07
+000F8:  MOVWF  FB4
+.................... { 
+....................     output_low(G_ALL); 
+000FA:  BCF    F94.5
+000FC:  BCF    F8B.5
+....................     output_LOW(PIN_B3); 
+000FE:  BCF    F93.3
+00100:  BCF    F8A.3
+....................     output_HIGH(PIN_F4); 
+00102:  BCF    F97.4
+00104:  BSF    F8E.4
+....................     OUTPUT_HIGH(PIN_F6); 
+00106:  BCF    F97.6
+00108:  BSF    F8E.6
+....................  
+....................     while(TRUE) 
+....................     { 
+.................... /*IF(!INPUT(BTN1)) 
+.................... { 
+.................... DELAY_MS(50); 
+.................... S=0; 
+.................... WHILE(!INPUT(BTN1)); 
+.................... DELAY_MS(50); 
+.................... } 
+.................... IF(S==0) 
+.................... { 
+.................... VARCODE0[0]=0X01; 
+.................... write_expanded_outputs_32LED(VARCODE0); 
+.................... DELAY_MS(300); 
+.................... VARCODE0[0]=0; 
+.................... write_expanded_outputs_32LED(VARCODE0); 
+.................... DELAY_MS(300); 
+.................... } 
+.................... ELSE 
+.................... { 
+.................... /*VARCODE0[0]=0; 
+.................... write_expanded_outputs_32LED(VARCODE0); 
+.................... DELAY_MS(300); 
+.................... } 
+.................... /*ELSE IF(!INPUT(BTN1)) 
+.................... { 
+.................... VARCODE0[0]=0; 
+.................... write_expanded_outputs_32LED(VARCODE0); 
+.................... DELAY_MS(300); 
+.................... }*/ 
+.................... IF(!INPUT(BTN0)) 
+0010A:  BSF    F93.6
+0010C:  BTFSC  F81.6
+0010E:  BRA    0118
+.................... { 
+.................... S=0; 
+00110:  CLRF   16
+00112:  CLRF   15
+00114:  CLRF   14
+00116:  CLRF   13
+.................... } 
+.................... IF(S==0) 
+00118:  MOVF   13,F
+0011A:  BNZ   0132
+0011C:  MOVF   14,F
+0011E:  BNZ   0132
+00120:  MOVF   15,F
+00122:  BNZ   0132
+00124:  MOVF   16,F
+00126:  BNZ   0132
+.................... { 
+.................... COUNT++; 
+00128:  INCF   17,F
+.................... IF(COUNT>9) COUNT=0; 
+0012A:  MOVF   17,W
+0012C:  SUBLW  09
+0012E:  BC    0132
+00130:  CLRF   17
+.................... } 
+.................... LDOAN[1]=MA7DOAN[COUNT/10]; 
+00132:  MOVFF  17,18
+00136:  MOVLW  0A
+00138:  MOVWF  19
+0013A:  BRA    0022
+0013C:  CLRF   03
+0013E:  MOVF   01,W
+00140:  MOVFF  FF2,18
+00144:  BCF    FF2.7
+00146:  RCALL  0004
+00148:  BTFSC  18.7
+0014A:  BSF    FF2.7
+0014C:  MOVWF  0B
+.................... write_expanded_outputs_7DOAN(LDOAN); 
+0014E:  CLRF   19
+00150:  MOVLW  0A
+00152:  MOVWF  18
+00154:  BRA    004C
+.................... DELAY_MS(300); 
+00156:  MOVLW  02
+00158:  MOVWF  18
+0015A:  MOVLW  96
+0015C:  MOVWF  19
+0015E:  BRA    00B2
+00160:  DECFSZ 18,F
+00162:  BRA    015A
+00164:  BRA    010A
+....................     
+....................     } 
+....................  
+.................... } 
+....................  
+00166:  SLEEP 
+
+Configuration Fuses:
+   Word  1: C200   HS FCMEN IESO
+   Word  2: 1E1E   PUT BROWNOUT BORV21 NOWDT WDT32768
+   Word  3: 8503   CCP2C1 LPT1OSC MCLR
+   Word  4: 00B1   STVREN NOLVP NOXINST NODEBUG
+   Word  5: C0FF   NOPROTECT NOCPB NOCPD
+   Word  6: E0FF   NOWRT NOWRTC NOWRTB NOWRTD
+   Word  7: 40FF   NOEBTR NOEBTRB

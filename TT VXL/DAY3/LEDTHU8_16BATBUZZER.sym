@@ -1,0 +1,89 @@
+000     @SCRATCH
+001     @SCRATCH
+001     _RETURN_
+002     @SCRATCH
+003     @SCRATCH
+004-007 varCode
+008-009 varCode1
+00A     i
+00B-00E S
+00F-010 write_expanded_outputs_BUZZER.eo
+00F-010 write_expanded_outputs_32LED.eo
+00F     MAIN.@SCRATCH1
+010     @delay_ms1.P1
+010     MAIN.@SCRATCH2
+011     write_expanded_outputs_BUZZER.i
+011     write_expanded_outputs_32LED.i
+011     MAIN.@SCRATCH3
+012     write_expanded_outputs_32LED.@SCRATCH1
+012     write_expanded_outputs_BUZZER.@SCRATCH1
+012     MAIN.@SCRATCH4
+013     MAIN.@SCRATCH5
+F71     CCP_5
+F71     CCP_5_LOW
+F72     CCP_5_HIGH
+F74     CCP_4_LOW
+F74     CCP_4
+F75     CCP_4_HIGH
+F83     PSP_DATA
+FB4.6   C1OUT
+FB4.7   C2OUT
+FB8     CCP_3
+FB8     CCP_3_LOW
+FB9     CCP_3_HIGH
+FBB     CCP_2
+FBB     CCP_2_LOW
+FBC     CCP_2_HIGH
+FBE     CCP_1_LOW
+FBE     CCP_1
+FBF     CCP_1_HIGH
+FE1-FE2 @READ_PACKED_MEMORY.P1
+FE1-FE2 @WRITE_PACKED_MEMORY.P2
+FE9-FEA @WRITE_PROGRAM_MEMORY.P1
+FE9-FEA @READ_PACKED_MEMORY.P2
+FE9-FEA @READ_PROGRAM_MEMORY.P3
+FE9-FEA @WRITE_PACKED_MEMORY.P4
+FF6-FF8 @READ_PROGRAM_MEMORY.P1
+FF6-FF8 @WRITE_PROGRAM_MEMORY.P2
+
+ROM Allocation:
+000004  write_expanded_outputs_32LED
+000062  write_expanded_outputs_BUZZER
+0000BA  @delay_ms1
+0000E4  MAIN
+0000E4  @cinit1
+0000FE  @cinit2
+
+Project Directory:
+    D:\CCS\TT VXL\DAY3\
+
+Project Files:
+    LEDTHU8_16BATBUZZER.c                                   [09-Thg9-25 19:58  CRC=DE02E38A]
+    C:\Program Files (x86)\PICC\Devices\18F6722.h           [12-Thg11-13 14:36  CRC=43CDFBAD]
+    C:\Program Files (x86)\PICC\Drivers\74595_32LED.c       [09-Thg9-25 20:24  CRC=E803150F]
+    C:\Program Files (x86)\PICC\Drivers\74595_BUZZER.c      [09-Thg9-25 20:23  CRC=82BCBCBB]
+
+Source signature=0F4D6DBC
+
+Units:
+    LEDTHU8_16BATBUZZER (main)
+
+Compiler Settings:
+    Processor:      PIC18F6722
+    Pointer Size:   16
+    ADC Range:      0-255
+    Opt Level:      9
+    Short,Int,Long: UNSIGNED: 1,8,16
+    Float,Double:   32,32
+
+Output Files:
+    XREF file:   LEDTHU8_16BATBUZZER.xsym
+    Errors:      LEDTHU8_16BATBUZZER.err
+    Ext Symbols: LEDTHU8_16BATBUZZER.esym
+    INHX32:      LEDTHU8_16BATBUZZER.hex
+    Symbols:     LEDTHU8_16BATBUZZER.sym
+    List:        LEDTHU8_16BATBUZZER.lst
+    Debug/COFF:  LEDTHU8_16BATBUZZER.cof
+    Project:     LEDTHU8_16BATBUZZER.ccspjt
+    Call Tree:   LEDTHU8_16BATBUZZER.tre
+    Statistics:  LEDTHU8_16BATBUZZER.STA

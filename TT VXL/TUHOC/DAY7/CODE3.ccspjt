@@ -1,0 +1,20 @@
+[PROJECT]
+Target=CODE3.hex
+Processor_Text=PIC18F6722
+CCSVersion=5.015
+Compiler=PCH
+[Target Data]
+FileList=CODE3.c
+[Directories]
+Include=C:\Program Files (x86)\PICC\Devices\;C:\Program Files (x86)\PICC\Drivers\
+[CODE3.c]
+Type=4
+[mru-list]
+1=CODE3.c
+[Opened Files]
+1=CODE4.c
+2=CODE3.c
+3=
+[Units]
+Count=1
+1=CODE3 (main)

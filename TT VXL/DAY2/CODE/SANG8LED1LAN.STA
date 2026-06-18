@@ -1,0 +1,48 @@
+
+ROM used:   306/131072 (0%)
+            306/131072 (0%) including unused fragments
+
+            0.3 Average locations per line
+            9.3 Average locations per statement
+
+RAM used:   18/3936 (0%) at main() level
+            18/3936 (0%) worst case
+
+Stack used: 1 worst case (1 in main + 0 for interrupts)
+Stack size: 31
+
+Lines Stmts  %   Files
+----- ----- ---  -----
+   46    21  64  SANG8LED1LAN.c
+  915     0   0  ..\..\..\Program Files\PICC\Devices\18F6722.h
+   49    12  36  ..\..\..\Program Files\PICC\Drivers\74595.c
+----- -----
+ 1010    33 Total
+
+Page ROM  %  RAM    Vol Diff  Functions:
+---- --- --- ---    --- ----  ----------
+0     40   7    1             @delay_ms1
+0     92  15    4    448  7.3  write_expanded_outputs
+0    170  28    5    813  5.8  MAIN
+ Inline         0             @cinit1
+
+Program metrics:
+    Functions               2
+    Statements              33
+    Comments                177
+    Volume (V)              1468
+    Difficulty (D)          12.8
+    Effort to implement (E) 18822
+    Time to implement (T)   17 minutes
+    Est Delivered Bugs (B)  0
+    Cyclomatic Complexity   4
+    Maintainability (MI)    136
+
+ Segment     Used  Free
+-----------  ----  ----
+00000-00002     4  0  
+00004-0FFFE   302  65230  
+10000-1FFFE     0  65536  
+
+
+

@@ -1,0 +1,31 @@
+[PROJECT]
+Target=1NUT2LED_1.hex
+Processor_Text=PIC18F6722
+CCSVersion=5.015
+Compiler=PCH
+[Target Data]
+FileList=1NUT2LED_1.c
+[Directories]
+Include=C:\Program Files (x86)\PICC\Devices\;C:\Program Files (x86)\PICC\Drivers\
+[1NUT2LED_1.c]
+Type=4
+[mru-list]
+1=1NUT2LED_1.c
+[Opened Files]
+1=1NUT2LED_1.c
+2=
+3=1NUT2LED_1.c
+4=
+[Units]
+Count=1
+1=1NUT2LED_1 (main)
+
+[fileformats]
+forcecoff=0
+
+[ProjectLog]
+Days=1
+D1=18-11-2025
+D1_L=2
+D1_L1=[48252]Project Opened.
+D1_L2=[48255]Project Closed.

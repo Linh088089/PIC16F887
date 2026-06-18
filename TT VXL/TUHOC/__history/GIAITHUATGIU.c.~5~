@@ -1,0 +1,228 @@
+#include <18F6722.h>
+#DEVICE ADC=10
+#fuses HS,MCLR
+#use delay(clock=40MHz)
+
+//------------------ KHAI BAO CHAN ------------------//
+#define EXP_OUT_ENABLE_7DOAN   PIN_F6  
+#define EXP_OUT_ENABLE_32LED   PIN_B3   
+#define EXP_OUT_ENABLE_32LEDR  PIN_B3   
+#define EXP_OUT_ENABLE_BUZZER  PIN_F4   
+#define EXP_OUT_CLOCK          PIN_D6   
+#define EXP_OUT_DO             PIN_D4   
+#define G_ALL                  PIN_C5 
+
+#define NUMBER_OF_74595_32LED  4
+#include <74595_32LED.c>
+
+#define NUMBER_OF_74595_BUZZER 2
+#include <74595_BUZZER.c>
+
+#define NUMBER_OF_74595_7DOAN  8
+#include <74595_7DOAN.c>
+
+// NUT NHAN
+#define BTN0  PIN_B6
+#define BTN1  PIN_F1
+#define BTN2  PIN_B4
+#define BTN3  PIN_B7
+#define RESET PIN_G5
+
+// MA 7 DOAN neu driver can byte doan
+CONST UNSIGNED CHAR MA7DOAN[10] = {0x3F,0x06,0x5B,0x4F,0x66,0x6D,0x7D,0x07,0x7F,0x6F};
+
+//------------------ THAM SO ------------------//
+#define BLINK_PERIOD   600      // ms (chu ky nhap nhay)
+#define BLINK_HALF     300      // ms (on/off)
+#define BLANK          0xFF     // gia tri blank cho driver 7 doan (doi thanh 0 neu driver can)
+
+//------------------ BIEN TOAN CUC ------------------//
+UNSIGNED INT8  LED[4];
+UNSIGNED INT8  BUZZER[2];
+UNSIGNED INT8  L7D[8];             // 8 digit
+
+UNSIGNED INT32 ND1;                // gia tri do (0..99 sau scale)
+UNSIGNED INT32 ND2=30;                // gioi han nhiet do (0..99)
+
+UNSIGNED INT8  MODE = 0;           // 0:xem, 1:tang, 2:giam (chi co y nghia khi S==1)
+UNSIGNED INT8  S    = 0;           // 0: hien ND1, 1: dieu chinh ND2
+
+UNSIGNED INT8  LAST_BTN0 = 1;      // nho trang thai truoc (pull-up)
+UNSIGNED INT16 PRESS_MS  = 0;      // dem thoi gian nhan giu
+UNSIGNED INT16 BLINK_MS  = 0;      // dem nhap nhay
+INT1           BLINK_ON  = 1;      // trang thai on/off nhap nhay
+
+void main() 
+{
+   output_low(G_ALL);
+
+   // BUZZER OFF
+   BUZZER[0] = 0x00;
+   BUZZER[1] = 0x00;
+   write_expanded_outputs_BUZZER(BUZZER);
+
+   // LED OFF
+   LED[0]=0; LED[1]=0; LED[2]=0; LED[3]=0;
+   write_expanded_outputs_32LED(LED);
+
+   // 7 DOAN OFF
+   for (UNSIGNED INT8 i=0; i<8; i++) L7D[i] = BLANK;
+   WRITE_EXPANDED_OUTPUTS_7DOAN(L7D);
+
+   // ADC
+   SETUP_ADC(ADC_CLOCK_DIV_32);
+   SETUP_ADC_PORTS(AN0_TO_AN4 | VSS_VDD);
+
+   // -------- TRANG THAI KHOI DONG --------
+   S = 0;            // yeu cau: khi moi bat dien o S=0
+   MODE = 0;
+   LAST_BTN0 = 1;
+   BLINK_MS = 0;
+   BLINK_ON = 1;
+
+   delay_ms(100);    // on dinh ban phim
+
+   // Hien ND1 ngay tu dau
+   SET_ADC_CHANNEL(0);
+   delay_us(20);
+   ND1 = READ_ADC() / 2.046;
+   if (ND1 > 99) ND1 = 99;
+   L7D[0] = (UNSIGNED INT8)(ND1 % 10);
+   L7D[1] = (UNSIGNED INT8)((ND1 / 10) % 10);
+   L7D[2] = BLANK; L7D[3] = BLANK; L7D[4] = BLANK; L7D[5] = BLANK; L7D[6] = BLANK; L7D[7] = BLANK;
+   // Neu driver can byte doan: L7D[0]=MA7DOAN[ND1%10]; L7D[1]=MA7DOAN[(ND1/10)%10];
+   WRITE_EXPANDED_OUTPUTS_7DOAN(L7D);
+
+   while(TRUE)
+   {
+      //================== XU LY NHAN-GIU 3s ==================//
+      if (input(BTN0) == 0)                  // dang nhan xuong
+      {
+         PRESS_MS = 0;
+         while (input(BTN0) == 0)            // giu nut
+         {
+            delay_ms(10);
+            PRESS_MS += 10;
+
+            if (PRESS_MS >= 3000)            // >= 3s: long-press
+            {
+               if (S == 1)
+               {
+                  if (MODE == 0)      { MODE = 1; }        // 0 -> 1 (tang)
+                  else if (MODE == 1) { MODE = 2; }        // 1 -> 2 (giam)
+                  else                { MODE = 0; S = 0; } // 2 -> ve S=0
+               }
+               else // S==0
+               {
+                  // o S=0, long-press khong bat buoc: giu nguyen (co the mo rong neu muon)
+               }
+
+               // doi nha ra de tranh cong doi
+               while (input(BTN0) == 0) { delay_ms(10); }
+               delay_ms(20);
+               LAST_BTN0 = 1;
+               PRESS_MS = 0;
+               break; // ket thuc long-press lan nay
+            }
+         }
+      }
+
+      //================== XU LY BAM NGAN (EDGE) ==================//
+      if (input(BTN0) == 0 && LAST_BTN0 == 1)          // vua nhan xuong
+      {
+         delay_ms(20);
+         if (input(BTN0) == 0) LAST_BTN0 = 0;
+      }
+      if (input(BTN0) == 1 && LAST_BTN0 == 0)          // vua nha ra -> 1 lan bam
+      {
+         delay_ms(20);
+         if (input(BTN0) == 1)
+         {
+            LAST_BTN0 = 1;
+
+            if (S == 0)
+            {
+               // tu S=0 -> vao che do xem/doi ND2
+               S = 1;
+               MODE = 0;
+            }
+            else // S == 1
+            {
+               if (MODE == 1)       // tang ND2
+               {
+                  if (ND2 < 99) ND2++;
+               }
+               else if (MODE == 2)  // giam ND2
+               {
+                  if (ND2 > 0) ND2--;
+               }
+               // MODE==0: bam ngan khong lam gi
+            }
+         }
+      }
+
+      //================== HIEN THI THEO STATE ==================//
+      if (S == 0)
+      {
+         // Doc ND1 tu AN0, scale, gioi han 0..99
+         SET_ADC_CHANNEL(0);
+         delay_us(20);
+         ND1 = READ_ADC() / 2.046;
+         if (ND1 > 99) ND1 = 99;
+
+         // Nhanh nhap nhay neu ND1 > ND2
+         if (ND1 > ND2)
+         {
+            BLINK_MS += 50;                  // moi vong cuoi co delay 50ms (ben duoi)
+            if (BLINK_MS >= BLINK_HALF)      // dao trang thai
+            {
+               BLINK_ON = !BLINK_ON;
+               BLINK_MS = 0;
+            }
+
+            if (BLINK_ON)
+            {
+               L7D[0] = (UNSIGNED INT8)(ND1 % 10);
+               L7D[1] = (UNSIGNED INT8)((ND1 / 10) % 10);
+               // Neu driver can byte doan: L7D[0]=MA7DOAN[ND1%10]; L7D[1]=MA7DOAN[(ND1/10)%10];
+            }
+            else
+            {
+               L7D[0] = BLANK;
+               L7D[1] = BLANK;
+            }
+            L7D[2] = BLANK; L7D[3] = BLANK; L7D[4] = BLANK; L7D[5] = BLANK; L7D[6] = BLANK; L7D[7] = BLANK;
+            WRITE_EXPANDED_OUTPUTS_7DOAN(L7D);
+         }
+         else
+         {
+            // Hien ND1 binh thuong
+            L7D[0] = (UNSIGNED INT8)(ND1 % 10);
+            L7D[1] = (UNSIGNED INT8)((ND1 / 10) % 10);
+            L7D[2] = BLANK; L7D[3] = BLANK; L7D[4] = BLANK; L7D[5] = BLANK; L7D[6] = BLANK; L7D[7] = BLANK;
+            // Neu driver can byte doan: dung MA7DOAN[...] thay cho digit
+            WRITE_EXPANDED_OUTPUTS_7DOAN(L7D);
+
+            // reset nhap nhay
+            BLINK_MS = 0;
+            BLINK_ON = 1;
+         }
+      }
+      else // S == 1
+      {
+         // Luon hien ND2 (gioi han) o moi MODE
+         if (ND2 > 99) ND2 = 99;
+         L7D[0] = (UNSIGNED INT8)(ND2 % 10);
+         L7D[1] = (UNSIGNED INT8)((ND2 / 10) % 10);
+         L7D[2] = BLANK; L7D[3] = BLANK; L7D[4] = BLANK; L7D[5] = BLANK; L7D[6] = BLANK; L7D[7] = BLANK;
+         // Neu driver can byte doan: L7D[0]=MA7DOAN[ND2%10]; L7D[1]=MA7DOAN[(ND2/10)%10];
+         WRITE_EXPANDED_OUTPUTS_7DOAN(L7D);
+
+         // Khong doc ADC o S=1 de ND2 khong bi thay doi
+      }
+
+      // Nhip vong lap ~50ms: debounce & nhap nhay muot
+      delay_ms(50);
+   }
+}
+

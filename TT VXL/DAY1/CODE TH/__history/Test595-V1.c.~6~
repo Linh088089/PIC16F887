@@ -1,0 +1,25 @@
+#include <18F6722.h>
+#fuses HS,MCLR
+#use delay(clock=40MHz)
+#define EXP_OUT_ENABLE_32LED        PIN_B3   //MBI_LE0
+#define EXP_OUT_CLOCK         PIN_D6   //MBI_SCK
+#define EXP_OUT_DO            PIN_D4   //MBI_SDI
+
+#define G_ALL                 PIN_C5   //MBI_OE
+#include <74595_32LEDR.c>
+void main() 
+{
+output_low(G_ALL);
+
+while(TRUE)
+{
+OUTPUT_32LED_4BYTE(0XFF,0XFF,0XFF,0XFF);
+delay_ms(300);
+
+OUTPUT_32LED_4BYTE(0,0,0,0);
+delay_ms(300);
+}
+}
+
+
+

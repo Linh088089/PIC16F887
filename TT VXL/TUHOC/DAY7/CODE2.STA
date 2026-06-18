@@ -1,0 +1,62 @@
+
+ROM used:   1968/131072 (2%)
+            1968/131072 (2%) including unused fragments
+
+            0.6 Average locations per line
+            3.2 Average locations per statement
+
+RAM used:   44/3936 (1%) at main() level
+            53/3936 (1%) worst case
+
+Stack used: 1 worst case (1 in main + 0 for interrupts)
+Stack size: 31
+
+Lines Stmts  %   Files
+----- ----- ---  -----
+  158    68  11  CODE2.c
+  912     0   0  C:\Program Files (x86)\PICC\Devices\18F6722.h
+ 1351   359  58  C:\Program Files (x86)\PICC\Drivers\stdlib.h
+   32     0   0  C:\Program Files (x86)\PICC\Drivers\stddef.h
+  423   125  20  C:\Program Files (x86)\PICC\Drivers\string.h
+   28     0   0  C:\Program Files (x86)\PICC\Drivers\ctype.h
+   49    12   2  C:\Program Files (x86)\PICC\Drivers\74595_32LED.c
+   92    31   5  C:\Program Files (x86)\PICC\Drivers\74595_32LEDR.c
+   49    12   2  C:\Program Files (x86)\PICC\Drivers\74595_BUZZER.c
+   49    12   2  C:\Program Files (x86)\PICC\Drivers\74595_7DOAN.c
+----- -----
+ 3143   619 Total
+
+Page ROM  %  RAM   Vol Diff  Functions:
+---- --- --- ---   --- ----  ----------
+0    346   9   14             @DIVFF
+0     40   1    1             @delay_ms1
+0     92   2    4   461  6.3  write_expanded_outputs_32LED
+0     88   2    4   453  6.9  write_expanded_outputs_BUZZER
+0    102   3    4   461  6.3  write_expanded_outputs_7DOAN
+0     32   1    0             @const1000
+0   1008  26    9  2661  9.3  MAIN
+0     52   1    4             @DTOF
+0     62   2    5             @FTOSD
+0    142   4   13             @DIV3232
+ Inline         0             @cinit1
+
+Program metrics:
+    Functions               4
+    Statements              619
+    Comments                1046
+    Volume (V)              5012
+    Difficulty (D)          29.1
+    Effort to implement (E) 145592
+    Time to implement (T)   2 hours, 15 minutes
+    Est Delivered Bugs (B)  1
+    Cyclomatic Complexity   13
+    Maintainability (MI)    47
+
+ Segment     Used  Free
+-----------  ----  ----
+00000-00002     4  0  
+00004-0FFFE  1964  63568  
+10000-1FFFE     0  65536  
+
+
+

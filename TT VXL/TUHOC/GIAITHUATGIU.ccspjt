@@ -1,0 +1,21 @@
+[PROJECT]
+Target=GIAITHUATGIU.hex
+Processor_Text=PIC18F6722
+CCSVersion=5.015
+Compiler=PCH
+[Target Data]
+FileList=GIAITHUATGIU.c
+[Directories]
+Include=C:\Program Files (x86)\PICC\Devices\;C:\Program Files (x86)\PICC\Drivers\
+[GIAITHUATGIU.c]
+Type=4
+[mru-list]
+1=GIAITHUATGIU.c
+[Opened Files]
+1=CK.c
+2=GIAITHUATGIU.c
+3=..\DAY8\CODE\YC2.c
+4=
+[Units]
+Count=1
+1=GIAITHUATGIU (main)

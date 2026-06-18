@@ -1,0 +1,47 @@
+[PROJECT]
+Target=DONGCODC.hex
+Processor_Text=PIC18F6722
+CCSVersion=5.051
+Compiler=PCH
+[Target Data]
+FileList=DONGCODC.c
+[DONGCODC.c]
+Type=4
+[mru-list]
+1=DONGCODC.c
+
+[defines]
+buildcount=10
+
+[Opened Files]
+1=..\DAY2\CODE\NHAYXENKE.c
+t1=1
+2=DONGCOBUOC.c
+t2=1
+3=..\..\..\Program Files\PICC\Devices\18F6722.h
+t3=409
+4=DONGCODC.c
+t4=409
+Count=4
+
+[ProjectLog]
+Days=1
+D1=03-09-2025
+D1_L=10
+D1_L1=[35183]Started Editing.
+D1_L2=[35482]Stopped Editing.
+TotalEdit=16
+TotalDebug=0
+D1_E=16
+D1_D=0
+D1_L3=[35547]Started Editing.
+D1_L4=[36084]Stopped Editing.
+D1_L5=[36182]Started Editing.
+D1_L6=[36283]Stopped Editing.
+D1_L7=[36335]Started Editing.
+D1_L8=[36934]Stopped Editing.
+D1_L9=[38039]Started Editing.
+D1_L10=[38045]Project Closed.
+[Units]
+Count=1
+1=DONGCODC (main)

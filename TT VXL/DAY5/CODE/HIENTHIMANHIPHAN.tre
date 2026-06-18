@@ -1,0 +1,9 @@
+ÀÄHIENTHIMANHIPHAN
+   ÀÄMAIN  0/220  Ram=5
+      ÃÄ@cinit1  (Inline)  Ram=0
+      ÃÄwrite_expanded_outputs_BUZZER  0/90  Ram=4
+      ÃÄ@const727  0/30  Ram=0
+      ÃÄOUTPUT_32LEDR_1DW  0/28  Ram=8
+      ³  ÀÄwrite_expanded_outputs_32LEDR  0/90  Ram=5
+      ÃÄwrite_expanded_outputs_7DOAN  0/102  Ram=4
+      ÀÄ@delay_ms1  0/42  Ram=1

@@ -1,0 +1,68 @@
+#include <18F6722.h>
+#fuses HS,MCLR
+#use delay(clock=40MHz)
+
+#define EXP_OUT_ENABLE_7DOAN  PIN_F6  
+#define EXP_OUT_ENABLE_32LED  PIN_B3   
+#define EXP_OUT_ENABLE_32LEDR PIN_B3   
+#define EXP_OUT_ENABLE_BUZZER PIN_F4   
+#define EXP_OUT_CLOCK         PIN_D6   
+#define EXP_OUT_DO            PIN_D4   
+#define G_ALL                 PIN_C5 
+
+#define NUMBER_OF_74595_32LED 4
+#include <74595_32LED.c>
+
+#define NUMBER_OF_74595_32LEDR 4
+#include <74595_32LEDR.c>
+
+#define NUMBER_OF_74595_BUZZER 2
+#include <74595_BUZZER.c>
+
+#define NUMBER_OF_74595_7DOAN 8
+#include <74595_7DOAN.c>
+
+// Mã hi?n th? 7 do?n (ki?u common cathode)
+CONST UNSIGNED CHAR MA7DOAN[10]={0x3F,0x06,0x5B,0x4F,0x66,0x6D,0x7D,0x07,0x7F,0x6F};
+
+UNSIGNED INT8 LED[4];
+UNSIGNED INT8 BUZZER[2];
+UNSIGNED INT8 L7D[8];
+UNSIGNED INT8 I=0;
+
+void main() 
+{
+   output_low(G_ALL);
+
+   // b?t enable
+   output_low(EXP_OUT_ENABLE_32LEDR);
+   output_low(EXP_OUT_ENABLE_7DOAN);
+   //output_low(EXP_OUT_ENABLE_BUZZER);
+
+   // buzzer off
+   BUZZER[0] = 0;
+   BUZZER[1] = 0;
+   write_expanded_outputs_BUZZER(BUZZER);
+
+   while(TRUE)
+   {
+      for(I=0; I<256; I++)
+      {
+         // 7 do?n: hi?n th? s? I
+         L7D[0] = MA7DOAN[I % 10];
+         L7D[1] = MA7DOAN[(I / 10) % 10];
+         L7D[2] = MA7DOAN[(I / 100) % 10];
+         write_expanded_outputs_7DOAN(L7D);
+
+         // LED: hi?n th? nh? phân 8 bit
+         LED[0] = I;   // IC d?u tiên = 8 LED nh? phân
+         LED[1] = 0;
+         LED[2] = 0;
+         LED[3] = 0;
+         write_expanded_outputs_32LED(LED);
+
+         delay_ms(200);
+      }
+   }
+}
+

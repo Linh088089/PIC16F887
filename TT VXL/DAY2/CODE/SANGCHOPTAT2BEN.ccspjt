@@ -1,0 +1,40 @@
+[PROJECT]
+Target=SANGCHOPTAT2BEN.hex
+Processor_Text=PIC18F6722
+CCSVersion=5.051
+Compiler=PCH
+[Target Data]
+FileList=SANGCHOPTAT2BEN.c
+[SANGCHOPTAT2BEN.c]
+Type=4
+[mru-list]
+1=SANGCHOPTAT2BEN.c
+
+[defines]
+buildcount=2
+
+[Opened Files]
+1=Test595-V1.c
+t1=29
+2=SANGDAN.c
+t2=15
+3=SANGDANTU2BEN.c
+t3=15
+4=SANGCHOPTAT2BEN.c
+t4=14
+Count=4
+
+[ProjectLog]
+Days=1
+D1=27-08-2025
+D1_L=3
+D1_L1=[49159]Started Editing.
+D1_L2=[49307]Stopped Editing.
+TotalEdit=3
+TotalDebug=0
+D1_E=3
+D1_D=0
+D1_L3=[49308]Project Closed.
+[Units]
+Count=1
+1=SANGCHOPTAT2BEN (main)

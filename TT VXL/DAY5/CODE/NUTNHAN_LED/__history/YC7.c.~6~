@@ -1,0 +1,82 @@
+#include <18F6722.h>
+#fuses HS,MCLR
+#use delay(clock=40MHz)
+
+#define EXP_OUT_ENABLE_7DOAN  PIN_F6  
+#define EXP_OUT_ENABLE_32LED  PIN_B3   
+#define EXP_OUT_ENABLE_32LEDR PIN_B3   
+#define EXP_OUT_ENABLE_BUZZER PIN_F4   
+#define EXP_OUT_CLOCK         PIN_D6   
+#define EXP_OUT_DO            PIN_D4   
+#define G_ALL                 PIN_C5 
+#define NUMBER_OF_74595_32LED 4
+#include <74595_32LED.c>
+
+#define NUMBER_OF_74595_32LEDR 4
+#include <74595_32LEDR.c>
+
+#define NUMBER_OF_74595_BUZZER 2
+#include <74595_BUZZER.c>
+
+#define NUMBER_OF_74595_7DOAN 8
+#include <74595_7DOAN.c>
+
+#DEFINE BTN0 PIN_B6
+#DEFINE BTN1 PIN_F1
+
+UNSIGNED INT8 LED[4];
+UNSIGNED INT8 BUZZER[2];
+unsigned int8 L7D[8];
+UNSIGNED INT8 X;
+UNSIGNED INT8 MODE=3;
+
+void main() 
+{
+   output_low(G_ALL);
+   output_low(EXP_OUT_ENABLE_32LEDR);
+   output_low(EXP_OUT_ENABLE_7DOAN);
+
+   // T?t Buzzer
+   BUZZER[0] = 0;
+   BUZZER[1] = 0;
+   write_expanded_outputs_BUZZER(BUZZER);
+
+   // M?c d?nh sáng D5 (bit s? 4)
+   X = 0b00010000;
+   LED[0] = X;
+   LED[1] = LED[2] = LED[3] = 0;
+   write_expanded_outputs_32LED(LED);
+
+   while(TRUE)
+   {
+      // BT0: d?ch ph?i
+      if(!input(BTN0)) {
+         delay_ms(20);            // ch?ng d?i
+         if(!input(BTN0)) {
+            while(!input(BTN0));  // ch? nh? nút
+            delay_ms(20);
+
+            if(X < 0b10000000)    // chua t?i D8 thì m?i d?ch
+               X <<= 1;
+            LED[0] = X;
+            LED[1] = LED[2] = LED[3] = 0;
+            write_expanded_outputs_32LED(LED);
+         }
+      }
+
+      // BT1: v? D1
+      if(!input(BTN1)) {
+         delay_ms(20);
+         if(!input(BTN1)) {
+            while(!input(BTN1));
+            delay_ms(20);
+
+            X = 0b00000001;       // v? D1
+            LED[0] = X;
+            LED[1] = LED[2] = LED[3] = 0;
+            write_expanded_outputs_32LED(LED);
+         }
+      }
+   }
+}
+

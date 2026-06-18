@@ -1,0 +1,64 @@
+
+ROM used:   1504/131072 (1%)
+            1504/131072 (1%) including unused fragments
+
+            0.5 Average locations per line
+            2.4 Average locations per statement
+
+RAM used:   35/3936 (1%) at main() level
+            51/3936 (1%) worst case
+
+Stack used: 2 worst case (2 in main + 0 for interrupts)
+Stack size: 31
+
+Lines Stmts  %   Files
+----- ----- ---  -----
+  179   105  17  CK.c
+  912     0   0  C:\Program Files (x86)\PICC\Devices\18F6722.H
+ 1351   359  57  C:\Program Files (x86)\PICC\Drivers\STDLIB.H
+   32     0   0  C:\Program Files (x86)\PICC\Drivers\stddef.h
+  423   125  20  C:\Program Files (x86)\PICC\Drivers\string.h
+   28     0   0  C:\Program Files (x86)\PICC\Drivers\ctype.h
+   49    12   2  C:\Program Files (x86)\PICC\Drivers\74595_7DOAN.C
+   49    12   2  C:\Program Files (x86)\PICC\Drivers\74595_BUZZER.C
+   49    12   2  C:\Program Files (x86)\PICC\Drivers\74595_32LED.C
+----- -----
+ 3072   625 Total
+
+Page ROM  %  RAM   Vol Diff  Functions:
+---- --- --- ---   --- ----  ----------
+0     86   3   14             @MUL3232
+0    106   4    4   101  3.8  rand
+0     66   2    5             @DIV1616
+0     20   1    4    39  2.1  srand
+0     32   1    5             @MUL1616
+0     40   1    1             @delay_ms1
+0    100   3    4   453  6.9  write_expanded_outputs_7DOAN
+0     88   3    4   453  6.9  write_expanded_outputs_BUZZER
+0     94   3    4   448  7.3  write_expanded_outputs_32LED
+0     36   1    0   129  3.0  @const979
+0     46   2    3   129  3.0  HIEN_SO
+0     82   3    2   679  5.4  HIEN_CHU
+0    704  23    4  3207 12.6  MAIN
+ Inline         0             @cinit1
+
+Program metrics:
+    Functions               9
+    Statements              625
+    Comments                1003
+    Volume (V)              7737
+    Difficulty (D)          51.5
+    Effort to implement (E) 398397
+    Time to implement (T)   6 hours, 9 minutes
+    Est Delivered Bugs (B)  2
+    Cyclomatic Complexity   26
+    Maintainability (MI)    36
+
+ Segment     Used  Free
+-----------  ----  ----
+00000-00002     4  0  
+00004-0FFFE  1500  64032  
+10000-1FFFE     0  65536  
+
+
+

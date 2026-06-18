@@ -1,0 +1,23 @@
+[PROJECT]
+Target=1NUT2LED.hex
+Processor_Text=PIC18F6722
+CCSVersion=5.015
+Compiler=PCH
+[Target Data]
+FileList=1NUT2LED.c
+[Directories]
+Include=C:\Program Files (x86)\PICC\Devices\;C:\Program Files (x86)\PICC\Drivers\
+[1NUT2LED.c]
+Type=4
+[mru-list]
+1=1NUT2LED.c
+[Opened Files]
+1=2NUT17D.c
+2=1NUT2LED.c
+3=TEST.c
+4=
+5=..\DAY8\CODE\GK.c
+6=
+[Units]
+Count=1
+1=1NUT2LED (main)

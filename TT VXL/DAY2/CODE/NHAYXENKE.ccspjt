@@ -1,0 +1,63 @@
+[PROJECT]
+Target=NHAYXENKE.hex
+Processor_Text=PIC18F6722
+CCSVersion=5.051
+Compiler=PCH
+[Target Data]
+FileList=NHAYXENKE.c
+[NHAYXENKE.c]
+Type=4
+[mru-list]
+1=NHAYXENKE.c
+
+[defines]
+buildcount=24
+
+[ProjectLog]
+Days=1
+D1=03-09-2025
+D1_L=28
+D1_L1=[29512]Started Editing.
+D1_L2=[29547]Stopped Editing.
+TotalEdit=41
+TotalDebug=0
+D1_E=41
+D1_D=0
+D1_L3=[29589]Started Editing.
+D1_L4=[29647]Stopped Editing.
+D1_L5=[29685]Started Editing.
+D1_L6=[29733]Stopped Editing.
+D1_L7=[29794]Started Editing.
+D1_L8=[29960]Stopped Editing.
+D1_L9=[29978]Started Editing.
+D1_L10=[30323]Stopped Editing.
+D1_L11=[30327]Started Editing.
+D1_L12=[30545]Stopped Editing.
+D1_L13=[30835]Started Editing.
+D1_L14=[30850]Stopped Editing.
+D1_L15=[30873]Started Editing.
+D1_L16=[31159]Stopped Editing.
+D1_L17=[31191]Started Editing.
+D1_L18=[32014]Stopped Editing.
+D1_L19=[32059]Started Editing.
+D1_L20=[32110]Stopped Editing.
+D1_L21=[32118]Project Closed.
+D1_L22=[32483]Project Opened.
+D1_L23=[32491]Started Editing.
+D1_L24=[32656]Stopped Editing.
+D1_L25=[32684]Started Editing.
+D1_L26=[32711]Stopped Editing.
+D1_L27=[33552]Started Editing.
+D1_L28=[33619]Project Closed.
+
+[Opened Files]
+1=NHAYXENKE.c
+t1=2
+2=..\CODE TH\SangDanD1-D32.c
+t2=21
+Count=1
+3=SANGDAN.c
+t3=13
+[Units]
+Count=1
+1=NHAYXENKE (main)

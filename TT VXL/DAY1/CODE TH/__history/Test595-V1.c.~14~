@@ -1,0 +1,25 @@
+#include <18F6722.h>
+#fuses HS, MCLR
+#use delay(clock=40000000)
+
+// Ð?nh ngh?a l?i chân theo m?ch c?a b?n
+#define EXP_OUT_ENABLE_32LEDR  PIN_B3   // LE
+#define EXP_OUT_CLOCK          PIN_D6   // SCK
+#define EXP_OUT_DO             PIN_D4   // SDI
+#define G_ALL                  PIN_C5   // OE
+
+#define NUMBER_OF_74595_32LEDR 4
+#include <74595_32LEDR.c>
+
+void main() {
+   output_low(G_ALL);   // cho phép LED
+
+   while(TRUE) {
+      OUTPUT_32LEDR_4BYTE(0XFF,0XFF,0XFF,0XFF);   // sáng h?t 32 LED
+      delay_ms(300);
+
+      OUTPUT_32LEDR_4BYTE(0,0,0,0);  // t?t h?t 32 LED
+      delay_ms(300);
+   }
+}
+

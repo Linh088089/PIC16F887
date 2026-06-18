@@ -1,0 +1,44 @@
+#include <18F6722.h>
+#fuses HS,MCLR
+#use delay(clock=40MHz)
+
+#define EXP_OUT_ENABLE_7DOAN  PIN_F6  
+#define NUMBER_OF_74595_7DOAN 8
+#include <74595_7DOAN.c>
+
+#DEFINE BTN0 PIN_B6
+#DEFINE BTN1 PIN_F1
+#DEFINE BTN2 PIN_B4
+#DEFINE BTN3 PIN_B7
+#DEFINE RESET PIN_G5
+
+// Mã 7 do?n cho các s? 0-9
+CONST UNSIGNED CHAR MA7DOAN[11] = {0x3F,0x06,0x5B,0x4F,0x66,0x6D,0x7D,0x07,0x7F,0x6F};
+
+UNSIGNED INT8 L7D[8];
+UNSIGNED INT16 X;
+static unsigned int16 r = 123; // seed gi? giá tr? gi?a các vòng
+
+void main()
+{
+    OUTPUT_LOW(EXP_OUT_ENABLE_7DOAN);
+
+    while(TRUE)
+    {
+        // Sinh s? ng?u nhiên 0-999
+        r = (r * 75 + 74) % 1000;
+        X = r;
+
+        // Hi?n th? trên 3 LED d?u
+        L7D[0] = MA7DOAN[X % 10];
+        L7D[1] = MA7DOAN[X / 10 % 10];
+        L7D[2] = MA7DOAN[X / 100 % 10];
+        L7D[3] = 0; L7D[4] = 0; L7D[5] = 0; L7D[6] = 0; L7D[7] = 0;
+
+        WRITE_EXPANDED_OUTPUTS_7DOAN(L7D);
+
+        // Delay 1 giây
+        DELAY_MS(1000);
+    }
+}
+

@@ -1,0 +1,10 @@
+>>> Warning 225 "C:\Program Files (x86)\PICC\Drivers\74595_32LEDR.c" Line 4(30,46): Duplicate #define
+>>> Warning 225 "C:\Program Files (x86)\PICC\Drivers\74595_32LEDR.c" Line 5(22,47): Duplicate #define
+>>> Warning 225 "C:\Program Files (x86)\PICC\Drivers\74595_32LEDR.c" Line 6(19,47): Duplicate #define
+>>> Warning 225 "C:\Program Files (x86)\PICC\Drivers\74595_32LEDR.c" Line 7(31,33): Duplicate #define
+>>> Warning 202 "CODE3.c" Line 49(15,16): Variable never used:   i
+>>> Warning 202 "CODE3.c" Line 50(15,21): Variable never used:   BLINK1
+>>> Warning 202 "CODE3.c" Line 50(23,29): Variable never used:   BLINK2
+      Memory usage:   ROM=1%      RAM=1% - 1%
+      0 Errors,  7 Warnings.
+Build Successful.

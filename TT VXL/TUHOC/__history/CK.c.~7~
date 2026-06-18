@@ -1,0 +1,151 @@
+#include <18F6722.h>
+#device ADC=10
+#include <stdlib.h>
+#fuses HS, MCLR
+#use delay(clock=40MHz)
+
+#define EXP_OUT_ENABLE_7DOAN  PIN_F6 
+#define EXP_OUT_CLOCK         PIN_D6   
+#define EXP_OUT_DO            PIN_D4   
+#define G_ALL                 PIN_C5 
+#define BUZZER_PIN            PIN_F4   // Chân di?u khi?n còi
+#define MOTOR_PIN             PIN_C2
+#define BTN0                  PIN_B6
+
+#define NUMBER_OF_74595_7DOAN 8
+#include <74595_7DOAN.c>
+
+const unsigned char MA7DOAN[16] = {
+   0x3F,0x06,0x5B,0x4F,0x66,0x6D,0x7D,0x07,0x7F,0x6F, // 0–9
+   0x79, // E
+   0x3D, // G
+   0x3F, // O (dùng l?i 0)
+   0x40  // -
+};
+
+unsigned int8 L7D[8];
+unsigned int8 MODE = 0;
+unsigned int16 reaction_time = 0;
+unsigned int16 delay_random = 0;
+unsigned int16 pwm_value = 0;
+
+//-----------------------------------
+void hien_so(unsigned int8 chuc, unsigned int8 donvi) {
+   L7D[1] = MA7DOAN[chuc];
+   L7D[0] = MA7DOAN[donvi];
+   write_expanded_outputs_7DOAN(L7D);
+}
+
+void hien_chu(char c1, char c2) {
+   switch(c1) {
+      case 'E': L7D[1] = MA7DOAN[10]; break;
+      case 'G': L7D[1] = MA7DOAN[11]; break;
+      case '-': L7D[1] = MA7DOAN[13]; break;
+      default: L7D[1] = 0; break;
+   }
+   switch(c2) {
+      case 'E': L7D[0] = MA7DOAN[10]; break;
+      case 'O': L7D[0] = MA7DOAN[12]; break;
+      case '-': L7D[0] = MA7DOAN[13]; break;
+      default: L7D[0] = 0; break;
+   }
+   write_expanded_outputs_7DOAN(L7D);
+}
+
+//-----------------------------------
+void main() {
+   unsigned int16 t = 0;
+   output_low(G_ALL);
+   output_low(BUZZER_PIN);
+   hien_so(0,0);
+   srand(get_timer0());
+
+   // --- PWM setup ---
+   setup_timer_2(T2_DIV_BY_16, 249, 1);   // PWM ~1kHz
+   setup_ccp1(CCP_PWM);
+   set_pwm1_duty(0); // Motor ban d?u t?t
+   output_low(MOTOR_PIN);
+
+   while(TRUE) {
+      if(!input(BTN0)) {
+         delay_ms(50);
+         while(!input(BTN0));
+         delay_ms(50);
+
+         // ----------------- B?t d?u trò choi -----------------
+         if(MODE == 0) {
+            MODE = 1;
+            hien_chu('-', '-');
+            delay_random = (rand() % 5 + 1) * 1000; // 1–5 giây
+            t = 0;
+
+            while(t < delay_random) {
+               delay_ms(10);
+               t += 10;
+               if(!input(BTN0)) { // Nh?n s?m
+                  hien_chu('E','E');
+                  delay_ms(1000);
+                  MODE = 0;
+                  hien_so(0,0);
+                  break;
+               }
+            }
+
+            if(MODE == 1) {
+               hien_chu('G','O');
+               MODE = 2;
+               reaction_time = 0;
+            }
+         }
+
+         // ----------------- Khi GO dã hi?n th? -----------------
+         else if(MODE == 2) {
+            unsigned int8 chuc, donvi;
+            chuc = (reaction_time/10)%10;
+            donvi = reaction_time%10;
+
+            // Hi?n th? k?t qu?
+            hien_so(chuc, donvi);
+
+            // --- Tính t?c d? PWM ---
+            pwm_value = 1000 - (reaction_time * 8);
+            if(pwm_value < 200) pwm_value = 200;
+            if(pwm_value > 1000) pwm_value = 1000;
+            set_pwm1_duty(pwm_value);
+
+            // --- Motor quay + LED nh?p nháy trong 5 giây ---
+            for(int i=0; i<10; i++) { // 10 l?n x 500ms = 5 giây
+               // LED hi?n th? / t?t xen k?
+               if(i % 2 == 0) hien_so(chuc, donvi);
+               else {
+                  L7D[0] = 0; L7D[1] = 0;
+                  write_expanded_outputs_7DOAN(L7D);
+               }
+
+               // N?u ph?n x? nhanh <30 ? buzzer nh?p nháy cùng LED
+               if(reaction_time < 30) {
+                  output_toggle(BUZZER_PIN);
+               } else {
+                  output_low(BUZZER_PIN);
+               }
+
+               delay_ms(500);
+            }
+
+            // --- T?t m?i th? sau 5 giây ---
+            set_pwm1_duty(0);            // T?t motor
+            output_low(BUZZER_PIN);      // T?t buzzer
+            hien_so(0,0);                // Reset màn hình
+            MODE = 0;
+         }
+      }
+
+      // --- Ð?m th?i gian ph?n x? (khi GO dang hi?n th?) ---
+      if(MODE == 2) {
+         delay_ms(10);
+         reaction_time++;
+         if(reaction_time > 99) reaction_time = 99;
+      }
+   }
+}
+

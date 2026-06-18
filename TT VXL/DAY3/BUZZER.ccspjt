@@ -1,0 +1,86 @@
+[PROJECT]
+Target=BUZZER.hex
+Processor_Text=PIC18F6722
+CCSVersion=5.051
+Compiler=PCH
+[Target Data]
+FileList=BUZZER.c
+[BUZZER.c]
+Type=4
+[mru-list]
+1=BUZZER.c
+
+[defines]
+buildcount=29
+
+[ProjectLog]
+Days=1
+D1=03-09-2025
+D1_L=51
+D1_L1=[38097]Started Editing.
+D1_L2=[38509]Stopped Editing.
+D1_L3=[38839]Started Editing.
+D1_L4=[39093]Stopped Editing.
+TotalEdit=42
+TotalDebug=0
+D1_E=42
+D1_D=0
+D1_L5=[39093]Project Closed.
+D1_L6=[39542]Project Opened.
+D1_L7=[39872]Started Editing.
+D1_L8=[40469]Stopped Editing.
+D1_L9=[40553]Project Closed.
+D1_L10=[46882]Project Opened.
+D1_L11=[47883]Started Editing.
+D1_L12=[47887]Stopped Editing.
+D1_L13=[48047]Started Editing.
+D1_L14=[48050]Stopped Editing.
+D1_L15=[48050]Project Closed.
+D1_L16=[48463]Project Opened.
+D1_L17=[48515]Started Editing.
+D1_L18=[49143]Stopped Editing.
+D1_L19=[49232]Started Editing.
+D1_L20=[49477]Stopped Editing.
+D1_L21=[49477]Project Closed.
+D1_L22=[50440]Project Opened.
+D1_L23=[50447]Started Editing.
+D1_L24=[50495]Stopped Editing.
+D1_L25=[50537]Started Editing.
+D1_L26=[50754]Project Closed.
+D1_L27=[50777]Project Opened.
+D1_L28=[50817]Project Closed.
+D1_L29=[52558]Project Opened.
+D1_L30=[52572]Started Editing.
+D1_L31=[52611]Stopped Editing.
+D1_L32=[52915]Started Editing.
+D1_L33=[52947]Stopped Editing.
+D1_L34=[53262]Started Editing.
+D1_L35=[53287]Stopped Editing.
+D1_L36=[53329]Started Editing.
+D1_L37=[53436]Stopped Editing.
+D1_L38=[53475]Started Editing.
+D1_L39=[53682]Project Closed.
+D1_L40=[53793]Project Opened.
+D1_L41=[53858]Started Editing.
+D1_L42=[53865]Project Closed.
+D1_L43=[53867]Project Opened.
+D1_L44=[53873]Started Editing.
+D1_L45=[54367]Project Closed.
+D1_L46=[57080]Project Opened.
+D1_L47=[57159]Started Editing.
+D1_L48=[57270]Stopped Editing.
+D1_L49=[57337]Started Editing.
+D1_L50=[57404]Stopped Editing.
+D1_L51=[57404]Project Closed.
+
+[Opened Files]
+1=LEDTHU8_16BATBUZZER.c
+t1=1
+Count=2
+2=BUZZER.c
+t2=1
+3=74595_BUZZER.c
+t3=1
+[Units]
+Count=1
+1=BUZZER (main)

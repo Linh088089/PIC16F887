@@ -1,0 +1,124 @@
+#include <18F6722.h>
+#DEVICE ADC=10           // Ð? phân gi?i ADC 10 bit
+#include <stdlib.h>
+#fuses HS, MCLR
+#use delay(clock=40MHz)
+
+//==================== CÁC CHÂN K?T N?I ====================//
+#define EXP_OUT_ENABLE_7DOAN  PIN_F6  
+#define EXP_OUT_ENABLE_32LED  PIN_B3   
+#define EXP_OUT_ENABLE_32LEDR PIN_B3   
+#define EXP_OUT_ENABLE_BUZZER PIN_F4   
+#define EXP_OUT_CLOCK         PIN_D6   
+#define EXP_OUT_DO            PIN_D4   
+#define G_ALL                 PIN_C5 
+
+//==================== S? LU?NG IC 74HC595 ====================//
+#define NUMBER_OF_74595_32LED   4
+#include <74595_32LED.c>
+
+#define NUMBER_OF_74595_32LEDR  4
+#include <74595_32LEDR.c>
+
+#define NUMBER_OF_74595_BUZZER  2
+#include <74595_BUZZER.c>
+
+#define NUMBER_OF_74595_7DOAN   8
+#include <74595_7DOAN.c>
+
+//==================== Ð?NH NGHIA NÚT VÀ KÊNH ADC ====================//
+#DEFINE BTN0  PIN_B6
+#DEFINE BTN1  PIN_F1
+#DEFINE BTN2  PIN_B4
+#DEFINE BTN3  PIN_B7
+#DEFINE RESET PIN_G5
+
+#define EEPROM  0 
+
+// Kênh ADC cho LM35
+#define LM35A 0   // AN0
+#define LM35B 4   // AN4 (n?u dùng thêm sau)
+
+// B?ng mã 7 do?n (0–9)
+const unsigned char MA7DOAN[11]={
+   0x3F, // 0
+   0x06, // 1
+   0x5B, // 2
+   0x4F, // 3
+   0x66, // 4
+   0x6D, // 5
+   0x7D, // 6
+   0x07, // 7
+   0x7F, // 8
+   0x6F  // 9
+};
+
+//==================== BI?N TOÀN C?C ====================//
+unsigned int8  LED[4];
+unsigned int8  BUZZER[2];
+unsigned int8  L7D[8];      // d? li?u cho 8 LED 7 do?n
+unsigned int8  I;
+unsigned int32 ND;         // dùng 32 bit d? tránh tràn khi c?ng 200 m?u
+
+//==================== CHUONG TRÌNH CHÍNH ====================//
+void main() 
+{
+    // T?t toàn b? ngõ ra m? r?ng
+    output_low(G_ALL);
+
+    // B?t LED 7 do?n
+    output_low(EXP_OUT_ENABLE_7DOAN);
+
+    // T?t Buzzer
+    BUZZER[0] = 0;
+    BUZZER[1] = 0;
+    write_expanded_outputs_BUZZER(BUZZER);
+
+    // T?t toàn b? LED thanh
+    LED[0] = LED[1] = LED[2] = LED[3] = 0;
+    write_expanded_outputs_32LED(LED);
+
+    // T?t các LED 7 do?n ban d?u
+    for (I = 0; I < 8; I++)
+        L7D[I] = 0;
+    write_expanded_outputs_7doan(L7D);
+
+    //==================== C?U HÌNH ADC ====================//
+    setup_adc(ADC_CLOCK_DIV_32);
+    // B?t AN0 và AN4 làm ngõ vào analog
+    setup_adc_ports((1 << LM35A) | (1 << LM35B) | VSS_VDD);
+
+    while(TRUE)
+    {
+        // Ch?n kênh LM35A (AN0)
+        set_adc_channel(LM35A);
+        ND = 0;
+
+        // L?y 200 m?u ADC
+        for(I = 0; I < 200; I++)
+        {
+            ND += read_adc();
+            delay_ms(1);
+        }
+
+        // Trung bình + chuy?n d?i sang d? C
+        ND = ND / 200;        // trung bình
+        ND = ND / 2.046;      // 1°C ˜ 2.046 giá tr? ADC (5V/1023 * 100)
+
+        if (ND > 99) ND = 99; // gi?i h?n hi?n th? 2 ch? s?
+
+        // Gán d? li?u cho 2 LED 7 do?n
+        L7D[0] = MA7DOAN[ND % 10];
+        L7D[1] = MA7DOAN[ND / 10];
+
+        // T?t các LED còn l?i d? tránh hi?n rác
+        for (I = 2; I < 8; I++)
+            L7D[I] = 0;
+
+        // Xu?t d? li?u ra 7 do?n
+        write_expanded_outputs_7doan(L7D);
+
+        delay_ms(300);
+    }
+}
+

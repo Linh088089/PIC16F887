@@ -1,0 +1,130 @@
+000     @SCRATCH
+001     @SCRATCH
+001     _RETURN_
+002     @SCRATCH
+003     @SCRATCH
+004-007 LED
+008-009 BUZZER
+00A-011 L7D
+012-015 ND1
+016-019 ND2
+01A     mode
+01B     S
+01C     LAST_BTN0
+01D-01E PRESS_MS
+01F-020 BLINK_MS
+021.0   BLINK_ON
+022     MAIN.i
+023-024 write_expanded_outputs_BUZZER.eo
+023     @delay_ms1.P1
+023-024 write_expanded_outputs_7DOAN.eo
+023-024 write_expanded_outputs_32LED.eo
+023-026 @FTOSD.P1
+023     MAIN.@SCRATCH1
+024     MAIN.@SCRATCH2
+025-028 @DIVFF.P1
+025     write_expanded_outputs_BUZZER.i
+025-026 @ITOF.P1
+025     write_expanded_outputs_7DOAN.i
+025     write_expanded_outputs_32LED.i
+025     MAIN.@SCRATCH3
+026     write_expanded_outputs_32LED.@SCRATCH1
+026     write_expanded_outputs_BUZZER.@SCRATCH1
+026     write_expanded_outputs_7DOAN.@SCRATCH1
+026     MAIN.@SCRATCH4
+027     MAIN.@SCRATCH5
+027     @FTOSD.@SCRATCH1
+028     MAIN.@SCRATCH6
+029-02C @DIVFF.P1
+029     MAIN.@SCRATCH7
+02A     MAIN.@SCRATCH8
+02B-02E @DIV3232.P1
+02B     MAIN.@SCRATCH9
+02D     @DIVFF.@SCRATCH1
+02E     @DIVFF.@SCRATCH2
+02F-032 @DIV3232.P1
+02F     @DIVFF.@SCRATCH3
+030     @DIVFF.@SCRATCH4
+031     @DIVFF.@SCRATCH5
+032     @DIVFF.@SCRATCH6
+033     @DIV3232.@SCRATCH1
+034     @DIV3232.@SCRATCH2
+035     @DIV3232.@SCRATCH3
+036     @DIV3232.@SCRATCH4
+037     @DIV3232.@SCRATCH5
+F71     CCP_5
+F71     CCP_5_LOW
+F72     CCP_5_HIGH
+F74     CCP_4
+F74     CCP_4_LOW
+F75     CCP_4_HIGH
+F83     PSP_DATA
+FB4.6   C1OUT
+FB4.7   C2OUT
+FB8     CCP_3_LOW
+FB8     CCP_3
+FB9     CCP_3_HIGH
+FBB     CCP_2
+FBB     CCP_2_LOW
+FBC     CCP_2_HIGH
+FBE     CCP_1_LOW
+FBE     CCP_1
+FBF     CCP_1_HIGH
+FE1-FE2 @WRITE_PACKED_MEMORY.P1
+FE1-FE2 @READ_PACKED_MEMORY.P2
+FE9-FEA @READ_PROGRAM_MEMORY.P1
+FE9-FEA @READ_PACKED_MEMORY.P2
+FE9-FEA @WRITE_PROGRAM_MEMORY.P3
+FE9-FEA @WRITE_PACKED_MEMORY.P4
+FF6-FF8 @READ_PROGRAM_MEMORY.P1
+FF6-FF8 @WRITE_PROGRAM_MEMORY.P2
+
+ROM Allocation:
+000004  MA7DOAN.call
+000018  MA7DOAN.data
+000022  write_expanded_outputs_BUZZER
+00007C  write_expanded_outputs_32LED
+0000DA  write_expanded_outputs_7DOAN
+00013E  @delay_ms1
+000166  @ITOF
+00019C  @DIVFF
+0002F6  @FTOSD
+000334  @DIV3232
+0003C2  MAIN
+0003C2  @cinit1
+0003F6  @cinit2
+
+Project Directory:
+    D:\CCS\TT VXL\TUHOC\
+
+Project Files:
+    GIAITHUATGIU.c                                          [29-Thg10-25 18:09  CRC=7E5CB4BC]
+    C:\Program Files (x86)\PICC\Devices\18F6722.h           [12-Thg11-13 14:36  CRC=43CDFBAD]
+    C:\Program Files (x86)\PICC\Drivers\74595_32LED.c       [09-Thg9-25 20:24  CRC=E803150F]
+    C:\Program Files (x86)\PICC\Drivers\74595_BUZZER.c      [09-Thg9-25 20:23  CRC=82BCBCBB]
+    C:\Program Files (x86)\PICC\Drivers\74595_7DOAN.c       [10-Thg9-25 07:48  CRC=7C7B2582]
+
+Source signature=25E0CD37
+
+Units:
+    GIAITHUATGIU (main)
+
+Compiler Settings:
+    Processor:      PIC18F6722
+    Pointer Size:   16
+    ADC Range:      0-1023
+    Opt Level:      9
+    Short,Int,Long: UNSIGNED: 1,8,16
+    Float,Double:   32,32
+
+Output Files:
+    XREF file:   GIAITHUATGIU.xsym
+    Errors:      GIAITHUATGIU.err
+    Ext Symbols: GIAITHUATGIU.esym
+    INHX32:      GIAITHUATGIU.hex
+    Symbols:     GIAITHUATGIU.sym
+    List:        GIAITHUATGIU.lst
+    Debug/COFF:  GIAITHUATGIU.cof
+    Project:     GIAITHUATGIU.ccspjt
+    Call Tree:   GIAITHUATGIU.tre
+    Statistics:  GIAITHUATGIU.STA

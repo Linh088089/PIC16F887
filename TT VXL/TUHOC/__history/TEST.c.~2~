@@ -1,0 +1,125 @@
+#include <18F6722.h>
+#DEVICE ADC=10
+#fuses HS,MCLR  //neu dung mclr thi khai bao no, chuc nangw reset #fuses HS,MCLR
+#use delay(clock=40MHz)
+#define EXP_OUT_ENABLE        PIN_B3   //MBI_LE0
+#define EXP_OUT_ENABLE_8L7D_MBI     PIN_F6
+#define EXP_OUT_CLOCK         PIN_D6   //MBI_SCK
+#define EXP_OUT_DO            PIN_D4   //MBI_SDI
+#define G_ALL                 PIN_C5   //MBI_OE
+#define EXP_OUT_ENABLE_BUZZER  PIN_F4 //coi chip
+#define NUMBER_OF_74595       4
+#define NUMBER_OF_74595_8L7D_MBI    8
+#define BT0 PIN_B6
+#define BT1 PIN_F1
+#define LAST_VOLUME 10
+#define NUMBER_OF_74595_BUZZER 2
+#include <74595.c>
+#include<74595_8L7D_MBI.c>
+#include<stdlib.h>
+#include<BUZZER.c>
+const unsigned char ma7doan[10]={0X3F,0X06,0X5B,0X4F,0X66,0X6D,0X7D,0X07,0X7F,0X6F};
+unsigned int8 varCode[4];
+unsigned int8 code[8];
+int8 a=0;
+int16 sp,nd,maxnd=0;
+int16 i=0;
+
+void delay_msx(unsigned int16 t)
+{
+for(i=0; i<t;i++)
+{
+delay_ms(1);
+if(!input(BT0)) break;
+}
+}
+void main() 
+{
+output_low(G_ALL);
+SETUP_ADC(ADC_CLOCK_internal);
+SETUP_ADC_PORTS(0x0a);
+SET_ADC_CHANNEL(0);
+setup_timer_2(T2_DIV_BY_16,249,1);
+set_timer2(0);
+setup_ccp1(ccp_off);
+output_low(pin_c2);
+setup_ccp2(ccp_off);
+output_low(pin_c1);
+set_pwm1_duty(0);
+set_pwm2_duty(0);
+write_expanded_outputs_BUZZER(0x0000);
+maxnd=read_eeprom(0x01);
+while(TRUE)
+{
+if(!input(BT0))
+   {
+   delay_ms(20);
+   a=a+1;
+   if(a>2) a=0;   
+   while(!input(BT0));
+   delay_ms(20);
+   }
+if(a==0)
+   { ////nhanmax
+   varcode[0]=0x01;
+   write_expanded_outputs(varCode);
+   setup_ccp1(ccp_off);
+output_low(pin_c2);
+   if(!input(bt1))
+   {
+   delay_ms(20);
+   maxnd=maxnd+1;
+   if(maxnd>40) maxnd=0;
+   while(!input(bt1));
+   delay_ms(20);
+   }
+   write_eeprom(0x01,maxnd); //luu
+   code[0]=ma7doan[maxnd%10];
+   code[1]=ma7doan[(maxnd/10)%10];
+   write_expanded_outputs_8L7D_MBI(code);
+   }
+else if(a==1)
+   {
+   varcode[0]=0x02;
+   write_expanded_outputs(varCode);
+   for(int c=0; c<100; c++)
+   {
+   nd=nd+read_adc();
+   delay_msx(20);
+   }   
+   nd=nd/100/2.046;
+   delay_msx(20);
+   //if(nd>maxnd) write_expanded_outputs_BUZZER(0xffff);
+   code[0]=ma7doan[nd%10];
+   code[1]=ma7doan[(nd/10)%10];
+   write_expanded_outputs_8L7D_MBI(code);
+   if(nd>maxnd)
+   {
+  
+   setup_ccp1(ccp_pwm);
+   set_pwm1_duty(500);
+   }
+   else {
+   setup_ccp1(ccp_off);
+output_low(pin_c2);
+   }
+   }
+   else if(a==2)
+   {
+   varcode[0]=0x04;
+   write_expanded_outputs(varCode);
+   if(!input(bt1)) 
+   {
+   if(sp>=3) sp=0;
+   else sp=sp+1;
+   while(!input(bt1));
+   delay_ms(50);
+   }
+   code[0]=ma7doan[sp%10];
+   code[1]=ma7doan[sp/10];
+   write_expanded_outputs_8L7D_MBI(code);
+   setup_ccp1(ccp_pwm);
+   set_pwm1_duty(sp*200);
+   }
+}
+}

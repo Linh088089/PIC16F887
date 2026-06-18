@@ -1,0 +1,19 @@
+[PROJECT]
+Target=LEDSANGTAT.hex
+Processor_Text=PIC18F6722
+CCSVersion=5.015
+Compiler=PCH
+[Target Data]
+FileList=LEDSANGTAT.c
+[Directories]
+Include=C:\Program Files (x86)\PICC\Devices\;C:\Program Files (x86)\PICC\Drivers\
+[LEDSANGTAT.c]
+Type=4
+[mru-list]
+1=LEDSANGTAT.c
+[Opened Files]
+1=LEDSANGTAT.c
+2=
+[Units]
+Count=1
+1=LEDSANGTAT (main)

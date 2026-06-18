@@ -1,0 +1,84 @@
+000     @SCRATCH
+001     @SCRATCH
+001     _RETURN_
+002     @SCRATCH
+003     @SCRATCH
+004-007 varCode
+008     i
+009     J
+00A-00D S
+00E-00F write_expanded_outputs.eo
+00E     @delay_ms1.P1
+00E     MAIN.@SCRATCH1
+010     write_expanded_outputs.i
+011     write_expanded_outputs.@SCRATCH1
+F71     CCP_5
+F71     CCP_5_LOW
+F72     CCP_5_HIGH
+F74     CCP_4
+F74     CCP_4_LOW
+F75     CCP_4_HIGH
+F83     PSP_DATA
+FB4.6   C1OUT
+FB4.7   C2OUT
+FB8     CCP_3_LOW
+FB8     CCP_3
+FB9     CCP_3_HIGH
+FBB     CCP_2
+FBB     CCP_2_LOW
+FBC     CCP_2_HIGH
+FBE     CCP_1
+FBE     CCP_1_LOW
+FBF     CCP_1_HIGH
+FE1-FE2 @WRITE_PACKED_MEMORY.P1
+FE1-FE2 @READ_PACKED_MEMORY.P2
+FE9-FEA @READ_PACKED_MEMORY.P1
+FE9-FEA @WRITE_PACKED_MEMORY.P2
+FE9-FEA @READ_PROGRAM_MEMORY.P3
+FE9-FEA @WRITE_PROGRAM_MEMORY.P4
+FF6-FF8 @READ_PROGRAM_MEMORY.P1
+FF6-FF8 @WRITE_PROGRAM_MEMORY.P2
+
+ROM Allocation:
+000004  write_expanded_outputs
+000060  @delay_ms1
+000088  MAIN
+000088  @cinit1
+0000A4  @cinit2
+
+Project Directory:
+    D:\CCS\TT VXL\DAY2\CODE\
+
+Project Files:
+    NHAYXENKE.c                                             [03-Thg9-25 09:05  CRC=45D22C04]
+    ..\..\..\..\Program Files\PICC\Devices\18F6722.h        [22-Thg10-15 10:31  CRC=FDDCBE99]
+    ..\..\..\..\Program Files\PICC\Drivers\74595.c          [27-Thg6-05 06:42  CRC=B55D3A3B]
+
+Source signature=AE695F13
+Program memory checksum=0000
+Program memory CRC=0000
+Hex file CRC=11C7
+
+Units:
+    NHAYXENKE (main)
+
+Compiler Settings:
+    Processor:      PIC18F6722
+    Pointer Size:   16
+    ADC Range:      0-255
+    Opt Level:      9
+    Short,Int,Long: UNSIGNED: 1,8,16
+    Float,Double:   32,32
+    Compile Mode:       CCS5
+
+Output Files:
+    XREF file:   NHAYXENKE.xsym
+    Errors:      NHAYXENKE.err
+    Ext Symbols: NHAYXENKE.esym
+    INHX32:      NHAYXENKE.hex
+    Symbols:     NHAYXENKE.sym
+    List:        NHAYXENKE.lst
+    Debug/COFF:  NHAYXENKE.cof
+    Project:     NHAYXENKE.ccspjt
+    Call Tree:   NHAYXENKE.tre
+    Statistics:  NHAYXENKE.STA

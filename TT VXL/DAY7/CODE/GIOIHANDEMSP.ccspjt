@@ -1,0 +1,21 @@
+[PROJECT]
+Target=GIOIHANDEMSP.hex
+Processor_Text=PIC18F6722
+CCSVersion=5.015
+Compiler=PCH
+[Target Data]
+FileList=GIOIHANDEMSP.c
+[Directories]
+Include=C:\Program Files (x86)\PICC\Devices\;C:\Program Files (x86)\PICC\Drivers\
+[GIOIHANDEMSP.c]
+Type=4
+[mru-list]
+1=GIOIHANDEMSP.c
+[Opened Files]
+1=GIOIHANDEMSP.c
+2=
+3=..\..\DAY6\CODE\YC2_EEPROM.c
+4=
+[Units]
+Count=1
+1=GIOIHANDEMSP (main)

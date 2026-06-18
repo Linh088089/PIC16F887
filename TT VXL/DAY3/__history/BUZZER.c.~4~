@@ -1,0 +1,46 @@
+#include <18F6722.h>
+#fuses HS,MCLR,NOWDT,NOPROTECT
+#use delay(clock=40MHz)
+
+#define EXP_OUT_ENABLE   PIN_B3   // MBI_LE0
+#define EXP_OUT_CLOCK    PIN_D6   // MBI_SCK
+#define EXP_OUT_DO       PIN_D4   // MBI_SDI
+#define G_ALL            PIN_C5   // MBI_OE
+
+#define NUMBER_OF_74595  4
+#include <74595.c>
+
+unsigned int8 varCode[NUMBER_OF_74595];
+
+// Buzzer ? varCode[2], bit s? 5
+#define BUZZER_BYTE   2
+#define BUZZER_BIT    5
+
+void buzzer_on() {
+   bit_set(varCode[BUZZER_BYTE], BUZZER_BIT);   // b?t bit 5
+   write_expanded_outputs(varCode);
+}
+
+void buzzer_off() {
+   bit_clear(varCode[BUZZER_BYTE], BUZZER_BIT); // t?t bit 5
+   write_expanded_outputs(varCode);
+}
+
+void main() {
+   output_low(G_ALL);   // Cho phép output
+
+   // Kh?i t?o các byte v? 0
+   varCode[0] = 0;
+   varCode[1] = 0;
+   varCode[2] = 0;
+   varCode[3] = 0;
+   write_expanded_outputs(varCode);
+
+   while(TRUE) {
+      buzzer_on();      
+      delay_ms(500);    // Kêu 0.5s
+      buzzer_off();
+      delay_ms(500);    // T?t 0.5s
+   }
+}
+

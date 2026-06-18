@@ -1,0 +1,20 @@
+[PROJECT]
+Target=SANGDICHNVT.hex
+Processor_Text=PIC18F6722
+CCSVersion=5.015
+Compiler=PCH
+[Target Data]
+FileList=SANGDICHNVT.c
+[Directories]
+Include=C:\Program Files (x86)\PICC\Devices\;C:\Program Files (x86)\PICC\Drivers\
+[SANGDICHNVT.c]
+Type=4
+[mru-list]
+1=SANGDICHNVT.c
+[Units]
+Count=1
+1=SANGDICHNVT (main)
+[Opened Files]
+1=..\..\..\DAY4\CODE\7DOANDEMCUNG32LED.c
+2=..\..\..\DAY5\CODE\HIENTHIMANHIPHAN.c
+3=

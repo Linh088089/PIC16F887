@@ -1,0 +1,66 @@
+#include <18F6722.h>
+#fuses HS,MCLR
+#use delay(clock=40MHz)
+
+#define EXP_OUT_ENABLE_7DOAN  PIN_F6  
+#define EXP_OUT_ENABLE_32LED  PIN_B3   
+#define EXP_OUT_ENABLE_BUZZER PIN_F4   
+#define EXP_OUT_CLOCK         PIN_D6   
+#define EXP_OUT_DO            PIN_D4   
+#define G_ALL                 PIN_C5 
+
+#define NUMBER_OF_74595_32LED 4
+#include <74595_32LED.c>
+
+#define NUMBER_OF_74595_BUZZER 2
+#include <74595_BUZZER.c>
+
+#define NUMBER_OF_74595_7DOAN 8
+#include <74595_7DOAN.c>
+
+#DEFINE BTN0 PIN_B6
+#DEFINE BTN1 PIN_F1
+#DEFINE BTN2 PIN_B4
+#DEFINE BTN3 PIN_B7
+
+CONST UNSIGNED CHAR MA7DOAN[10]={0x3F,0x06,0x5B,0x4F,0x66,0x6D,0x7D,0x07,0x7F,0x6F};
+//CONST UNSIGNED CHAR MA7DOAN[10]={0XC0,0XF9,0XA4,0XB0,0X99,0X92,0X82,0XF8,0X80,0X90};
+
+UNSIGNED INT8 VARCODE0[4];
+UNSIGNED INT8 VARCODE1[2];
+unsigned int8 VARCODE2[8];
+unsigned int8 I=0;
+UNSIGNED INT32 S=0;
+
+void main() 
+{
+    output_low(G_ALL);
+    output_HIGH(PIN_B3);
+    output_LOW(PIN_F4);
+    OUTPUT_HIGH(PIN_F6);
+
+    while(TRUE)
+    {
+IF(!INPUT(BTN0))
+{
+DELAY_MS(50);
+VARCODE0[0]=0X01;
+write_expanded_outputs_32LED(VARCODE0);
+DELAY_MS(300);
+VARCODE0[0]=0;
+write_expanded_outputs_32LED(VARCODE0);
+DELAY_MS(300);
+WHILE(!INPUT(BTN0));
+DELAY_MS(50);
+}
+/*ELSE IF(!INPUT(BTN1))
+{
+VARCODE0[0]=0;
+write_expanded_outputs_32LED(VARCODE0);
+DELAY_MS(300);
+}*/
+   
+    }
+
+}
+

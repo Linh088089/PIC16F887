@@ -1,0 +1,30 @@
+while(TRUE)
+{
+    // Hi?n th? LINH 89
+    VARCODE2[0] = 0x38; // L
+    VARCODE2[1] = 0x06; // I
+    VARCODE2[2] = 0x54; // N
+    VARCODE2[3] = 0x76; // H
+    VARCODE2[4] = 0x7F; // 8
+    VARCODE2[5] = 0x6F; // 9
+    VARCODE2[6] = 0x00; // tr?ng
+    VARCODE2[7] = 0x00; // tr?ng
+
+    // Hi?u ?ng sáng d?n
+    for(int bright=1; bright<=10; bright++) // 10 m?c sáng
+    {
+        for(int t=0; t<bright; t++)
+        {
+            write_expanded_outputs_7DOAN(VARCODE2); // b?t
+            delay_ms(5);
+        }
+        for(int t=bright; t<10; t++)
+        {
+            write_expanded_outputs_7DOAN(0x00); // t?t
+            delay_ms(5);
+        }
+    }
+
+    DELAY_MS(300); // gi? hi?n th? sau khi sáng d?n
+}
+

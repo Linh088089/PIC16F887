@@ -1,0 +1,8 @@
+>>> Warning 225 "C:\Program Files (x86)\PICC\Drivers\74595_32LEDR.c" Line 4(30,46): Duplicate #define
+>>> Warning 225 "C:\Program Files (x86)\PICC\Drivers\74595_32LEDR.c" Line 5(22,47): Duplicate #define
+>>> Warning 225 "C:\Program Files (x86)\PICC\Drivers\74595_32LEDR.c" Line 6(19,47): Duplicate #define
+>>> Warning 225 "C:\Program Files (x86)\PICC\Drivers\74595_32LEDR.c" Line 7(31,33): Duplicate #define
+>>> Warning 202 "TEST.c" Line 40(21,28): Variable never used:   MA7DOAN
+      Memory usage:   ROM=1%      RAM=1% - 1%
+      0 Errors,  5 Warnings.
+Build Successful.

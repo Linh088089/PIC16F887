@@ -1,0 +1,124 @@
+000     @SCRATCH
+001     @SCRATCH
+001     _RETURN_
+002     @SCRATCH
+003     @SCRATCH
+004-00B L7D
+00C-00F LED
+010-011 BUZZER
+012-015 ND1
+016-019 ND2
+01A     mode
+01B-01C write_expanded_outputs_32LED.eo
+01B-01C write_expanded_outputs_7DOAN.eo
+01B-01C write_expanded_outputs_BUZZER.eo
+01B-01E @FTOSD.P1
+01B     MAIN.@SCRATCH1
+01C     @delay_ms1.P1
+01C     MAIN.@SCRATCH2
+01D     write_expanded_outputs_7DOAN.i
+01D-020 @DIVFF.P1
+01D     write_expanded_outputs_32LED.i
+01D-01E @ITOF.P1
+01D     write_expanded_outputs_BUZZER.i
+01D     MAIN.@SCRATCH3
+01E     write_expanded_outputs_32LED.@SCRATCH1
+01E     write_expanded_outputs_BUZZER.@SCRATCH1
+01E     write_expanded_outputs_7DOAN.@SCRATCH1
+01E     MAIN.@SCRATCH4
+01F-022 @DIV3232.P1
+01F     MAIN.@SCRATCH5
+01F     @FTOSD.@SCRATCH1
+020     MAIN.@SCRATCH6
+021-024 @DIVFF.P1
+021     MAIN.@SCRATCH7
+022     MAIN.@SCRATCH8
+023-026 @DIV3232.P1
+023     MAIN.@SCRATCH9
+025     @DIVFF.@SCRATCH1
+026     @DIVFF.@SCRATCH2
+027     @DIVFF.@SCRATCH3
+027     @DIV3232.@SCRATCH1
+028     @DIVFF.@SCRATCH4
+028     @DIV3232.@SCRATCH2
+029     @DIVFF.@SCRATCH5
+029     @DIV3232.@SCRATCH3
+02A     @DIVFF.@SCRATCH6
+02A     @DIV3232.@SCRATCH4
+02B     @DIV3232.@SCRATCH5
+F71     CCP_5_LOW
+F71     CCP_5
+F72     CCP_5_HIGH
+F74     CCP_4
+F74     CCP_4_LOW
+F75     CCP_4_HIGH
+F83     PSP_DATA
+FB4.6   C1OUT
+FB4.7   C2OUT
+FB8     CCP_3_LOW
+FB8     CCP_3
+FB9     CCP_3_HIGH
+FBB     CCP_2_LOW
+FBB     CCP_2
+FBC     CCP_2_HIGH
+FBE     CCP_1
+FBE     CCP_1_LOW
+FBF     CCP_1_HIGH
+FE1-FE2 @WRITE_PACKED_MEMORY.P1
+FE1-FE2 @READ_PACKED_MEMORY.P2
+FE9-FEA @WRITE_PACKED_MEMORY.P1
+FE9-FEA @READ_PACKED_MEMORY.P2
+FE9-FEA @READ_PROGRAM_MEMORY.P3
+FE9-FEA @WRITE_PROGRAM_MEMORY.P4
+FF6-FF8 @WRITE_PROGRAM_MEMORY.P1
+FF6-FF8 @READ_PROGRAM_MEMORY.P2
+
+ROM Allocation:
+000004  MA7DOAN.call
+000018  MA7DOAN.data
+000024  write_expanded_outputs_BUZZER
+00007C  write_expanded_outputs_32LED
+0000D8  write_expanded_outputs_7DOAN
+00013C  @delay_ms1
+000164  @ITOF
+00019A  @DIVFF
+0002F4  @FTOSD
+000332  @DIV3232
+0003C0  MAIN
+0003C0  @cinit1
+0003D4  @cinit2
+
+Project Directory:
+    D:\CCS\TT VXL\TUHOC\
+
+Project Files:
+    1NUT2LED_1.c                                            [15-Thg10-25 13:14  CRC=03333963]
+    C:\Program Files (x86)\PICC\Devices\18F6722.h           [12-Thg11-13 14:36  CRC=43CDFBAD]
+    C:\Program Files (x86)\PICC\Drivers\74595_32LED.c       [09-Thg9-25 20:24  CRC=E803150F]
+    C:\Program Files (x86)\PICC\Drivers\74595_BUZZER.c      [09-Thg9-25 20:23  CRC=82BCBCBB]
+    C:\Program Files (x86)\PICC\Drivers\74595_7DOAN.c       [10-Thg9-25 07:48  CRC=7C7B2582]
+
+Source signature=AAB751DE
+
+Units:
+    1NUT2LED_1 (main)
+
+Compiler Settings:
+    Processor:      PIC18F6722
+    Pointer Size:   16
+    ADC Range:      0-1023
+    Opt Level:      9
+    Short,Int,Long: UNSIGNED: 1,8,16
+    Float,Double:   32,32
+
+Output Files:
+    XREF file:   1NUT2LED_1.xsym
+    Errors:      1NUT2LED_1.err
+    Ext Symbols: 1NUT2LED_1.esym
+    INHX32:      1NUT2LED_1.hex
+    Symbols:     1NUT2LED_1.sym
+    List:        1NUT2LED_1.lst
+    Debug/COFF:  1NUT2LED_1.cof
+    Project:     1NUT2LED_1.ccspjt
+    Call Tree:   1NUT2LED_1.tre
+    Statistics:  1NUT2LED_1.STA

@@ -1,0 +1,61 @@
+
+ROM used:   674/131072 (1%)
+            674/131072 (1%) including unused fragments
+
+            0.2 Average locations per line
+            1.1 Average locations per statement
+
+RAM used:   40/3936 (1%) at main() level
+            45/3936 (1%) worst case
+
+Stack used: 2 worst case (2 in main + 0 for interrupts)
+Stack size: 31
+
+Lines Stmts  %   Files
+----- ----- ---  -----
+  160    60  10  YC4.c
+  912     0   0  C:\Program Files (x86)\PICC\Devices\18F6722.h
+ 1351   359  59  C:\Program Files (x86)\PICC\Drivers\stdlib.h
+   32     0   0  C:\Program Files (x86)\PICC\Drivers\stddef.h
+  423   125  20  C:\Program Files (x86)\PICC\Drivers\string.h
+   28     0   0  C:\Program Files (x86)\PICC\Drivers\ctype.h
+   49    12   2  C:\Program Files (x86)\PICC\Drivers\74595_32LED.c
+   92    31   5  C:\Program Files (x86)\PICC\Drivers\74595_32LEDR.c
+   49    12   2  C:\Program Files (x86)\PICC\Drivers\74595_BUZZER.c
+   49    12   2  C:\Program Files (x86)\PICC\Drivers\74595_7DOAN.c
+----- -----
+ 3145   611 Total
+
+Page ROM  %  RAM   Vol Diff  Functions:
+---- --- --- ---   --- ----  ----------
+0     42   3    1             @delay_ms1
+0     94   7    4   461  6.3  write_expanded_outputs_32LED
+0     90   7    4   453  6.9  write_expanded_outputs_BUZZER
+0    102   8    4   461  6.3  write_expanded_outputs_7DOAN
+0     16   1    0    67  1.2  DUNG
+0     34   3    0    76  1.2  THUAN
+0     34   3    0    76  1.2  NGHICH
+0     44   3    4   185  5.0  DUNGNUT
+0    214  16    0  1306  5.4  MAIN
+ Inline         0             @cinit1
+
+Program metrics:
+    Functions               8
+    Statements              611
+    Comments                1049
+    Volume (V)              4456
+    Difficulty (D)          33.6
+    Effort to implement (E) 149825
+    Time to implement (T)   2 hours, 19 minutes
+    Est Delivered Bugs (B)  1
+    Cyclomatic Complexity   15
+    Maintainability (MI)    23
+
+ Segment     Used  Free
+-----------  ----  ----
+00000-00002     4  0  
+00004-0FFFE   670  64862  
+10000-1FFFE     0  65536  
+
+
+

@@ -1,0 +1,48 @@
+
+ROM used:   214/131072 (0%)
+            214/131072 (0%) including unused fragments
+
+            0.2 Average locations per line
+            9.3 Average locations per statement
+
+RAM used:   7/3936 (0%) at main() level
+            10/3936 (0%) worst case
+
+Stack used: 0 worst case (0 in main + 0 for interrupts)
+Stack size: 31
+
+Lines Stmts  %   Files
+----- ----- ---  -----
+   33    11  48  BUZZER.c
+  915     0   0  ..\..\..\Program Files\PICC\Devices\18F6722.h
+   49    12  52  ..\..\..\Program Files\PICC\Drivers\74595_BUZZER.c
+----- -----
+  997    23 Total
+
+Page ROM  %  RAM    Vol Diff  Functions:
+---- --- --- ---    --- ----  ----------
+0     40   9    1             @delay_ms1
+0     88  21    4    448  7.3  write_expanded_outputs_BUZZER
+0     82  19    1    223  2.7  MAIN
+ Inline         0    448  7.1  @cinit1
+
+Program metrics:
+    Functions               3
+    Statements              23
+    Comments                178
+    Volume (V)              1437
+    Difficulty (D)          16.9
+    Effort to implement (E) 24250
+    Time to implement (T)   22 minutes
+    Est Delivered Bugs (B)  0
+    Cyclomatic Complexity   4
+    Maintainability (MI)    76
+
+ Segment     Used  Free
+-----------  ----  ----
+00000-00002     4  0  
+00004-0FFFE   210  65322  
+10000-1FFFE     0  65536  
+
+
+

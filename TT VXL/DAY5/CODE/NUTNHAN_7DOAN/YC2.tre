@@ -1,0 +1,17 @@
+ÀÄYC2
+   ÀÄMAIN  0/428  Ram=9
+      ÃÄ@cinit1  (Inline)  Ram=0
+      ÃÄwrite_expanded_outputs_BUZZER  0/90  Ram=4
+      ÃÄRAND  0/40  Ram=2
+      ³  ÀÄ@MUL1616  0/32  Ram=5
+      ÃÄ@DIV1616  0/68  Ram=5
+      ÃÄ@DIV3232  0/142  Ram=13
+      ÃÄ@const727  0/32  Ram=0
+      ÃÄ@DIV3232  0/142  Ram=13
+      ÃÄ@DIV3232  0/142  Ram=13
+      ÃÄ@const727  0/32  Ram=0
+      ÃÄ@DIV3232  0/142  Ram=13
+      ÃÄ@DIV3232  0/142  Ram=13
+      ÃÄ@const727  0/32  Ram=0
+      ÃÄwrite_expanded_outputs_7DOAN  0/102  Ram=4
+      ÀÄ@delay_ms1  0/42  Ram=1

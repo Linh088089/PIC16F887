@@ -1,0 +1,94 @@
+000     @SCRATCH
+001     @SCRATCH
+001     _RETURN_
+002     @SCRATCH
+003     @SCRATCH
+004-007 LED
+008-009 BUZZER
+00A-011 L7D
+012-013 C1
+014-015 C2
+016     i
+017     mode
+018-01B x
+01C.0   S
+01D-01E write_expanded_outputs_7DOAN.eo
+01D-01E write_expanded_outputs_BUZZER.eo
+01D     MAIN.@SCRATCH1
+01E     @delay_ms1.P1
+01F     write_expanded_outputs_7DOAN.i
+01F     write_expanded_outputs_BUZZER.i
+020     write_expanded_outputs_BUZZER.@SCRATCH1
+020     write_expanded_outputs_7DOAN.@SCRATCH1
+F71     CCP_5_LOW
+F71     CCP_5
+F72     CCP_5_HIGH
+F74     CCP_4_LOW
+F74     CCP_4
+F75     CCP_4_HIGH
+F83     PSP_DATA
+FB4.6   C1OUT
+FB4.7   C2OUT
+FB8     CCP_3
+FB8     CCP_3_LOW
+FB9     CCP_3_HIGH
+FBB     CCP_2
+FBB     CCP_2_LOW
+FBC     CCP_2_HIGH
+FBE     CCP_1
+FBE     CCP_1_LOW
+FBF     CCP_1_HIGH
+FE1-FE2 @READ_PACKED_MEMORY.P1
+FE1-FE2 @WRITE_PACKED_MEMORY.P2
+FE9-FEA @WRITE_PROGRAM_MEMORY.P1
+FE9-FEA @READ_PACKED_MEMORY.P2
+FE9-FEA @READ_PROGRAM_MEMORY.P3
+FE9-FEA @WRITE_PACKED_MEMORY.P4
+FF6-FF8 @READ_PROGRAM_MEMORY.P1
+FF6-FF8 @WRITE_PROGRAM_MEMORY.P2
+
+ROM Allocation:
+000004  MA7DOAN.call
+000018  MA7DOAN.data
+000024  write_expanded_outputs_BUZZER
+00007E  @delay_ms1
+0000A6  write_expanded_outputs_7DOAN
+00010C  MAIN
+00010C  @cinit1
+00012C  @cinit2
+
+Project Directory:
+    D:\CCS\TT VXL\DAY5\CODE\NUTNHAN_7DOAN\
+
+Project Files:
+    YC6.c                                                   [17-Thg9-25 16:19  CRC=222D198F]
+    C:\Program Files (x86)\PICC\Devices\18F6722.h           [12-Thg11-13 14:36  CRC=43CDFBAD]
+    C:\Program Files (x86)\PICC\Drivers\74595_32LED.c       [09-Thg9-25 20:24  CRC=E803150F]
+    C:\Program Files (x86)\PICC\Drivers\74595_32LEDR.c      [09-Thg9-25 22:22  CRC=1D15CE33]
+    C:\Program Files (x86)\PICC\Drivers\74595_BUZZER.c      [09-Thg9-25 20:23  CRC=82BCBCBB]
+    C:\Program Files (x86)\PICC\Drivers\74595_7DOAN.c       [10-Thg9-25 07:48  CRC=7C7B2582]
+
+Source signature=E6C7003D
+
+Units:
+    YC6 (main)
+
+Compiler Settings:
+    Processor:      PIC18F6722
+    Pointer Size:   16
+    ADC Range:      0-255
+    Opt Level:      9
+    Short,Int,Long: UNSIGNED: 1,8,16
+    Float,Double:   32,32
+
+Output Files:
+    XREF file:   YC6.xsym
+    Errors:      YC6.err
+    Ext Symbols: YC6.esym
+    INHX32:      YC6.hex
+    Symbols:     YC6.sym
+    List:        YC6.lst
+    Debug/COFF:  YC6.cof
+    Project:     YC6.ccspjt
+    Call Tree:   YC6.tre
+    Statistics:  YC6.STA

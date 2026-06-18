@@ -1,0 +1,42 @@
+#include <18F6722.h>
+#fuses HS,MCLR
+#use delay(clock=40MHz)
+
+// --- d?nh nghia 4 chân di?u khi?n d?ng co bu?c ---
+#define STEP1   PIN_B0
+#define STEP2   PIN_B1
+#define STEP3   PIN_B2
+#define STEP4   PIN_B3
+
+// --- B?ng m?u cho d?ng co bu?c (Full-step 4 pha) ---
+// M?i hàng là m?t bu?c: STEP1,STEP2,STEP3,STEP4
+const int stepSequence[4][4] = {
+   {1,0,0,1},   // bu?c 1
+   {1,1,0,0},   // bu?c 2
+   {0,1,1,0},   // bu?c 3
+   {0,0,1,1}    // bu?c 4
+};
+
+unsigned int8 I=0;
+
+void setStep(int s1, int s2, int s3, int s4)
+{
+   output_bit(STEP1, s1);
+   output_bit(STEP2, s2);
+   output_bit(STEP3, s3);
+   output_bit(STEP4, s4);
+}
+
+void main()
+{
+   while(TRUE)
+   {
+      // Quay thu?n
+      for(I=0; I<4; I++)
+      {
+         setStep(stepSequence[I][0], stepSequence[I][1], stepSequence[I][2], stepSequence[I][3]);
+         delay_ms(10);   // t?c d? quay, gi?m s? này thì quay nhanh hon
+      }
+   }
+}
+

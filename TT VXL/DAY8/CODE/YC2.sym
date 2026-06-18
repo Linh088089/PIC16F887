@@ -1,0 +1,102 @@
+000     @SCRATCH
+001     @SCRATCH
+001     _RETURN_
+002     @SCRATCH
+003     @SCRATCH
+004-005 strtok.save
+006-009 _Randseed
+00A-00D LED
+00E-00F BUZZER
+010-017 L7D
+018-01B ND1
+01C-01F ND2
+020     i
+021     BLINK1
+022     BLINK2
+023     mode
+024-027 V
+028-029 write_expanded_outputs_7DOAN.eo
+028-029 write_expanded_outputs_BUZZER.eo
+028-029 write_expanded_outputs_32LED.eo
+02A     write_expanded_outputs_7DOAN.i
+02A     write_expanded_outputs_32LED.i
+02A     write_expanded_outputs_BUZZER.i
+02B     write_expanded_outputs_32LED.@SCRATCH1
+02B     write_expanded_outputs_BUZZER.@SCRATCH1
+02B     write_expanded_outputs_7DOAN.@SCRATCH1
+F71     CCP_5_LOW
+F71     CCP_5
+F72     CCP_5_HIGH
+F74     CCP_4
+F74     CCP_4_LOW
+F75     CCP_4_HIGH
+F83     PSP_DATA
+FB4.6   C1OUT
+FB4.7   C2OUT
+FB8     CCP_3
+FB8     CCP_3_LOW
+FB9     CCP_3_HIGH
+FBB     CCP_2_LOW
+FBB     CCP_2
+FBC     CCP_2_HIGH
+FBE     CCP_1_LOW
+FBE     CCP_1
+FBF     CCP_1_HIGH
+FE1-FE2 @READ_PACKED_MEMORY.P1
+FE1-FE2 @WRITE_PACKED_MEMORY.P2
+FE9-FEA @WRITE_PACKED_MEMORY.P1
+FE9-FEA @READ_PACKED_MEMORY.P2
+FE9-FEA @WRITE_PROGRAM_MEMORY.P3
+FE9-FEA @READ_PROGRAM_MEMORY.P4
+FF6-FF8 @READ_PROGRAM_MEMORY.P1
+FF6-FF8 @WRITE_PROGRAM_MEMORY.P2
+
+ROM Allocation:
+000004  write_expanded_outputs_BUZZER
+00005E  write_expanded_outputs_32LED
+0000BC  write_expanded_outputs_7DOAN
+000122  MAIN
+000122  @cinit1
+000136  @cinit2
+0136  StrtoulGO
+0136  StrtolGO
+
+Project Directory:
+    D:\CCS\TT VXL\DAY8\CODE\
+
+Project Files:
+    YC2.c                                                   [08-Thg10-25 09:03  CRC=6B21038E]
+    C:\Program Files (x86)\PICC\Devices\18F6722.h           [12-Thg11-13 14:36  CRC=43CDFBAD]
+    C:\Program Files (x86)\PICC\Drivers\stdlib.h            [08-Thg6-11 14:39  CRC=0B6669CF]
+    C:\Program Files (x86)\PICC\Drivers\stddef.h            [16-Thg7-10 09:27  CRC=897CEC6C]
+    C:\Program Files (x86)\PICC\Drivers\string.h            [14-Thg7-11 10:13  CRC=23EDEC8F]
+    C:\Program Files (x86)\PICC\Drivers\ctype.h             [03-Thg1-08 13:55  CRC=2D1F019F]
+    C:\Program Files (x86)\PICC\Drivers\74595_32LED.c       [09-Thg9-25 20:24  CRC=E803150F]
+    C:\Program Files (x86)\PICC\Drivers\74595_32LEDR.c      [09-Thg9-25 22:22  CRC=1D15CE33]
+    C:\Program Files (x86)\PICC\Drivers\74595_BUZZER.c      [09-Thg9-25 20:23  CRC=82BCBCBB]
+    C:\Program Files (x86)\PICC\Drivers\74595_7DOAN.c       [10-Thg9-25 07:48  CRC=7C7B2582]
+
+Source signature=15AB2EA5
+
+Units:
+    YC2 (main)
+
+Compiler Settings:
+    Processor:      PIC18F6722
+    Pointer Size:   16
+    ADC Range:      0-1023
+    Opt Level:      9
+    Short,Int,Long: UNSIGNED: 1,8,16
+    Float,Double:   32,32
+
+Output Files:
+    XREF file:   YC2.xsym
+    Errors:      YC2.err
+    Ext Symbols: YC2.esym
+    INHX32:      YC2.hex
+    Symbols:     YC2.sym
+    List:        YC2.lst
+    Debug/COFF:  YC2.cof
+    Project:     YC2.ccspjt
+    Call Tree:   YC2.tre
+    Statistics:  YC2.STA

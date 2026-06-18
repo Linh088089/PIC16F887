@@ -1,0 +1,11 @@
+ÀÄCOUNTER1
+   ÀÄMAIN  0/150  Ram=1
+      ÃÄ@cinit1  (Inline)  Ram=0
+      ÃÄwrite_expanded_outputs_BUZZER  0/90  Ram=4
+      ÃÄwrite_expanded_outputs_32LED  0/94  Ram=4
+      ÃÄ@DIV88  0/40  Ram=3
+      ÃÄ@const1000  0/32  Ram=0
+      ÃÄ@DIV88  0/40  Ram=3
+      ÃÄ@const1000  0/32  Ram=0
+      ÃÄwrite_expanded_outputs_7DOAN  0/102  Ram=4
+      ÀÄ@delay_ms1  0/42  Ram=1

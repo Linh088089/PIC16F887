@@ -1,0 +1,107 @@
+[PROJECT]
+Target=SANGDAN.hex
+Processor_Text=PIC18F6722
+CCSVersion=5.051
+Compiler=PCH
+[Target Data]
+FileList=SANGDAN.c
+[SANGDAN.c]
+Type=4
+[mru-list]
+1=SANGDAN.c
+
+[defines]
+buildcount=28
+
+[ProjectLog]
+Days=2
+D1=27-08-2025
+D1_L=11
+D1_L1=[47572]Started Editing.
+D1_L2=[47925]Project Closed.
+D1_L3=[51618]Project Opened.
+D1_L4=[51623]Started Editing.
+D1_L5=[51717]Stopped Editing.
+TotalEdit=36
+TotalDebug=0
+D1_E=2
+D1_D=0
+D1_L6=[51750]Started Editing.
+D1_L7=[52613]Stopped Editing.
+D1_L8=[53257]Started Editing.
+D1_L9=[53745]Stopped Editing.
+D1_L10=[55152]Started Editing.
+D1_L11=[55312]Project Closed.
+D2=03-09-2025
+D2_L=55
+D2_L1=[28593]Project Opened.
+D2_L2=[28608]Started Editing.
+D2_L3=[28688]Stopped Editing.
+D2_E=34
+D2_D=0
+D2_L4=[28716]Project Closed.
+D2_L5=[39093]Project Opened.
+D2_L6=[39161]Started Editing.
+D2_L7=[39542]Stopped Editing.
+D2_L8=[39542]Project Closed.
+D2_L9=[49477]Project Opened.
+D2_L10=[49497]Started Editing.
+D2_L11=[49571]Project Closed.
+D2_L12=[50063]Project Opened.
+D2_L13=[50068]Started Editing.
+D2_L14=[50111]Stopped Editing.
+D2_L15=[50149]Started Editing.
+D2_L16=[50161]Project Closed.
+D2_L17=[50168]Project Opened.
+D2_L18=[50178]Started Editing.
+D2_L19=[50207]Project Closed.
+D2_L20=[50292]Project Opened.
+D2_L21=[50299]Started Editing.
+D2_L22=[50371]Project Closed.
+D2_L23=[50817]Project Opened.
+D2_L24=[50980]Project Closed.
+D2_L25=[51640]Project Opened.
+D2_L26=[51663]Started Editing.
+D2_L27=[51676]Stopped Editing.
+D2_L28=[51698]Project Closed.
+D2_L29=[51700]Project Opened.
+D2_L30=[51737]Started Editing.
+D2_L31=[51762]Stopped Editing.
+D2_L32=[51779]Started Editing.
+D2_L33=[51834]Stopped Editing.
+D2_L34=[51843]Started Editing.
+D2_L35=[51901]Stopped Editing.
+D2_L36=[51927]Started Editing.
+D2_L37=[51988]Stopped Editing.
+D2_L38=[51998]Started Editing.
+D2_L39=[52191]Stopped Editing.
+D2_L40=[52511]Started Editing.
+D2_L41=[52515]Stopped Editing.
+D2_L42=[52558]Project Closed.
+D2_L43=[54978]Project Opened.
+D2_L44=[55016]Started Editing.
+D2_L45=[55031]Stopped Editing.
+D2_L46=[55059]Started Editing.
+D2_L47=[55092]Stopped Editing.
+D2_L48=[55171]Started Editing.
+D2_L49=[55208]Stopped Editing.
+D2_L50=[55801]Started Editing.
+D2_L51=[55804]Stopped Editing.
+D2_L52=[55804]Project Closed.
+D2_L53=[56088]Project Opened.
+D2_L54=[56117]Started Editing.
+D2_L55=[56154]Project Closed.
+
+[Opened Files]
+1=..\..\DAY3\LEDTHU8_16BATBUZZER.c
+t1=1
+2=SANGDAN.c
+t2=1
+3=SANGDAN.c
+t3=31
+Count=2
+4=..\..\..\..\Program Files\PICC\Drivers\74595_32LED.c
+t4=1
+[Units]
+Count=1
+1=SANGDAN (main)

@@ -1,0 +1,20 @@
+[PROJECT]
+Target=GIOPHUGIAY.hex
+Processor_Text=PIC18F6722
+CCSVersion=5.015
+Compiler=PCH
+[Target Data]
+FileList=GIOPHUGIAY.c
+[Directories]
+Include=C:\Program Files (x86)\PICC\Devices\;C:\Program Files (x86)\PICC\Drivers\
+[GIOPHUGIAY.c]
+Type=4
+[mru-list]
+1=GIOPHUGIAY.c
+[Opened Files]
+1=GIOPHUGIAY.c
+2=TEN_NTNS.c
+3=
+[Units]
+Count=1
+1=GIOPHUGIAY (main)

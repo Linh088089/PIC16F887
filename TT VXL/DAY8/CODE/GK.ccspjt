@@ -1,0 +1,22 @@
+[PROJECT]
+Target=GK.hex
+Processor_Text=PIC18F6722
+CCSVersion=5.015
+Compiler=PCH
+[Target Data]
+FileList=GK.c
+[Directories]
+Include=C:\Program Files (x86)\PICC\Devices\;C:\Program Files (x86)\PICC\Drivers\
+[GK.c]
+Type=4
+[mru-list]
+1=GK.c
+[Opened Files]
+1=GK.c
+2=YC4.c
+3=
+4=..\..\DAY7\CODE\ALARM.c
+5=
+[Units]
+Count=1
+1=GK (main)

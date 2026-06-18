@@ -1,0 +1,6 @@
+>>> Warning 225 "C:\Program Files (x86)\PICC\Drivers\74595_32LEDR.c" Line 4(30,46): Duplicate #define
+>>> Warning 225 "C:\Program Files (x86)\PICC\Drivers\74595_32LEDR.c" Line 5(22,47): Duplicate #define
+>>> Warning 225 "C:\Program Files (x86)\PICC\Drivers\74595_32LEDR.c" Line 6(19,47): Duplicate #define
+>>> Warning 225 "C:\Program Files (x86)\PICC\Drivers\74595_32LEDR.c" Line 7(31,33): Duplicate #define
+>>> Warning 206 "THAPPHANNHIPHAN.c" Line 85(1,1): Variable of this data type is never greater than this constant
+>>> Warning 204 "THAPPHANNHIPHAN.c" Line 85(1,1): Condition always FALSE

@@ -1,0 +1,6 @@
+ÀÄSANGDICHNVT
+   ÀÄMAIN  0/102  Ram=1
+      ÃÄ@cinit1  (Inline)  Ram=0
+      ÃÄOUTPUT_32LEDR_2WORD  0/28  Ram=8
+      ³  ÀÄwrite_expanded_outputs_32LEDR  0/90  Ram=5
+      ÀÄ@delay_ms1  0/42  Ram=1

@@ -1,0 +1,85 @@
+#include <18F6722.h>
+#fuses HS,MCLR
+#use delay(clock=40MHz)
+
+#define EXP_OUT_ENABLE_7DOAN  PIN_F6  
+#define EXP_OUT_ENABLE_32LED  PIN_B3   
+#define EXP_OUT_ENABLE_BUZZER PIN_F4   
+#define EXP_OUT_CLOCK         PIN_D6   
+#define EXP_OUT_DO            PIN_D4   
+#define G_ALL                 PIN_C5 
+#define NUMBER_OF_74595_32LED 4
+#include <74595_32LED.c>
+
+#define NUMBER_OF_74595_BUZZER 2
+#include <74595_BUZZER.c>
+
+#define NUMBER_OF_74595_7DOAN 8
+#include <74595_7DOAN.c>
+
+CONST UNSIGNED CHAR MA7DOAN[10]={0x3F,0x06,0x5B,0x4F,0x66,0x6D,0x7D,0x07,0x7F,0x6F};
+//CONST UNSIGNED CHAR MA7DOAN[10]={0XC0,0XF9,0XA4,0XB0,0X99,0X92,0X82,0XF8,0X80,0X90};
+
+UNSIGNED INT8 LED[4];
+UNSIGNED INT8 BUZZER[2];
+unsigned int8 L7D[8];
+unsigned int8 I=0;
+UNSIGNED INT32 S=0;
+UNSIGNED INT8 J=0;
+UNSIGNED INT8 BIT;
+void main() 
+{
+output_low(G_ALL);
+// LED ON
+OUTPUT_LOW(EXP_OUT_ENABLE_32LED);
+//7DOAN ON
+OUTPUT_LOW(EXP_OUT_ENABLE_7DOAN);
+//BUZZER ON
+//OUTPUT_LOW(EXP_OUT_ENABLE_BUZZER);
+//BUZZER OFF
+BUZZER[0] = 0;
+BUZZER[1] = 0;
+write_expanded_outputs_BUZZER(BUZZER);
+// LED OFF
+/*LED[0]=0;
+LED[1]=0;
+LED[2]=0;
+LED[3]=0;
+write_expanded_outputs_32LED(LED);*/
+//7DOAN OFF
+/*L7D[0]=0;
+L7D[1]=0;
+L7D[2]=0;
+L7D[3]=0;
+L7D[4]=0;
+L7D[5]=0;
+L7D[6]=0;
+L7D[7]=0;
+WRITE_EXPANDED_OUTPUTS_7DOAN(L7D);*/
+//BEGIN
+while(TRUE)
+{
+S=0X00000001;
+ FOR(I=1;I<33;I++)
+ {
+
+ LED[0]=S>>0;
+ LED[1]=S>>8;
+ LED[2]=S>>16;
+ LED[3]=S>>24;
+ write_expanded_outputs_32LED(LED);
+ DELAY_MS(200);
+  S=(S<<1);
+ }
+   FOR(J=0;J<8;J++)
+   {
+   BIT=((I)>>J)&0X01;
+   L7D[J]=MA7DOAN[BIT];
+   WRITE_EXPANDED_OUTPUTS_7DOAN(L7D);
+   DELAY_MS(200);
+   }
+ 
+}
+
+}
+

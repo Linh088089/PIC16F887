@@ -1,0 +1,23 @@
+[PROJECT]
+Target=2NUT17D.hex
+Processor_Text=PIC18F6722
+CCSVersion=5.015
+Compiler=PCH
+[Target Data]
+FileList=2NUT17D.c
+[Directories]
+Include=C:\Program Files (x86)\PICC\Devices\;C:\Program Files (x86)\PICC\Drivers\
+[2NUT17D.c]
+Type=4
+[mru-list]
+1=2NUT17D.c
+[Opened Files]
+1=TEST.c
+2=2NUT17D.c
+3=
+4=1NUT2LED.c
+5=TEST.c
+6=
+[Units]
+Count=1
+1=2NUT17D (main)

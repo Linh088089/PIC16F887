@@ -1,0 +1,32 @@
+#IFNDEF BUZZER_OUT_ENABLE
+
+#define BUZZER_OUT_ENABLE  PIN_B0
+#define BUZZER_OUT_CLOCK   PIN_B1
+#define BUZZER_OUT_DO      PIN_B2
+#define NUMBER_OF_74595_BUZZER 1
+
+#ENDIF
+
+
+void write_expanded_outputs_BUZZER(BYTE* eo) {
+  BYTE i;
+
+  output_low(BUZZER_OUT_CLOCK);
+  output_low(BUZZER_OUT_ENABLE);
+
+  for(i=1;i<=NUMBER_OF_74595_BUZZER*8;++i) {  
+    if((*(eo+(NUMBER_OF_74595_BUZZER-1))&0x80)==0)
+      output_low(BUZZER_OUT_DO);
+    else
+      output_high(BUZZER_OUT_DO);
+
+    shift_left(eo,NUMBER_OF_74595_BUZZER,0);
+
+    output_high(BUZZER_OUT_CLOCK);
+    output_low(BUZZER_OUT_CLOCK);
+  }
+
+  output_high(BUZZER_OUT_ENABLE);
+  output_low(BUZZER_OUT_ENABLE);
+}
+

@@ -1,0 +1,53 @@
+#include <18F6722.h>
+#fuses HS,MCLR
+#use delay(clock=40MHz)
+
+#define EXP_OUT_ENABLE_32LED  PIN_B3   
+#define EXP_OUT_ENABLE_BUZZER PIN_F4   
+#define EXP_OUT_CLOCK         PIN_D6   
+#define EXP_OUT_DO            PIN_D4   
+#define G_ALL                 PIN_C5 
+
+#define NUMBER_OF_74595_32LED 4
+#include <74595_32LED.c>
+
+#define NUMBER_OF_74595_BUZZER 2
+#include <74595_BUZZER.c>
+
+unsigned int8 varCode[4];
+unsigned int8 varCode1[2];
+unsigned int8 I = 0;
+unsigned int32 S = 0;
+
+void main() 
+{
+    output_low(G_ALL);
+    output_high(PIN_B3);
+    output_high(PIN_F4);
+
+    // Kh?i t?o m?ng
+    varCode1[0] = 0x00;
+    varCode1[1] = 0x00;
+
+    while(TRUE)
+    {
+        S = 0;  // reset tru?c khi b?t d?u
+        for(I=0; I<16; I++)
+        {
+            S = (S << 1) | 0x01;   
+            varCode[0] = S & 0xFF;
+            varCode[1] = (S >> 8) & 0xFF;
+            write_expanded_outputs_32LED(varCode);
+            delay_ms(300);
+
+            // B?t buzzer khi LED d?n I=8 ho?c I=16
+            if(I==7 || I==15)
+            {
+                varCode1[1] = 0b00100000;  // Buzzer ON
+                write_expanded_outputs_BUZZER(varCode1);
+               
+            }
+        }
+    }
+}
+

@@ -1,0 +1,21 @@
+[PROJECT]
+Target=COUNTER0.hex
+Processor_Text=PIC18F6722
+CCSVersion=5.015
+Compiler=PCH
+[Target Data]
+FileList=COUNTER0.c
+[Directories]
+Include=C:\Program Files (x86)\PICC\Devices\;C:\Program Files (x86)\PICC\Drivers\
+[COUNTER0.c]
+Type=4
+[mru-list]
+1=COUNTER0.c
+[Opened Files]
+1=GIOIHANDEMSP.c
+2=COUNTER0.c
+3=COUNTER1.c
+4=
+[Units]
+Count=1
+1=COUNTER0 (main)

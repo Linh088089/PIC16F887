@@ -1,0 +1,49 @@
+
+ROM used:   332/131072 (0%)
+            332/131072 (0%) including unused fragments
+
+            0.3 Average locations per line
+            7.2 Average locations per statement
+
+RAM used:   15/3936 (0%) at main() level
+            27/3936 (1%) worst case
+
+Stack used: 2 worst case (2 in main + 0 for interrupts)
+Stack size: 31
+
+Lines Stmts  %   Files
+----- ----- ---  -----
+   40    15  33  SDNVT.c
+  912     0   0  C:\Program Files (x86)\PICC\Devices\18F6722.h
+   92    31  67  C:\Program Files (x86)\PICC\Drivers\74595_32LEDR.c
+----- -----
+ 1044    46 Total
+
+Page ROM  %  RAM   Vol Diff  Functions:
+---- --- --- ---   --- ----  ----------
+0     40   6    1             @delay_ms1
+0     90  14    5   509  7.5  write_expanded_outputs_32LEDR
+0     26   4    8   290  2.9  OUTPUT_32LEDR_2WORD
+0    172  26    2   499  5.7  MAIN
+ Inline         0             @cinit1
+
+Program metrics:
+    Functions               3
+    Statements              46
+    Comments                186
+    Volume (V)              1663
+    Difficulty (D)          15.8
+    Effort to implement (E) 26210
+    Time to implement (T)   24 minutes
+    Est Delivered Bugs (B)  0
+    Cyclomatic Complexity   5
+    Maintainability (MI)    76
+
+ Segment     Used  Free
+-----------  ----  ----
+00000-00002     4  0  
+00004-0FFFE   328  65204  
+10000-1FFFE     0  65536  
+
+
+

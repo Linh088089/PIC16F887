@@ -1,0 +1,7 @@
+ÀÄTest595-V1
+   ÀÄMAIN  0/184  Ram=5
+      ÃÄ@cinit1  (Inline)  Ram=0
+      ÃÄwrite_expanded_outputs  0/92  Ram=4
+      ÃÄ@delay_ms1  0/40  Ram=1
+      ÃÄwrite_expanded_outputs  0/92  Ram=4
+      ÀÄ@delay_ms1  0/40  Ram=1

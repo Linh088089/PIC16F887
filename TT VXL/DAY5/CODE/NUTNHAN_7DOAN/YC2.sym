@@ -1,0 +1,120 @@
+000     @SCRATCH
+001     @SCRATCH
+001     _RETURN_
+002     @SCRATCH
+003     @SCRATCH
+004-007 LED
+008-009 BUZZER
+00A-011 L7D
+012     i
+013     mode
+014-017 x
+018-019 r
+01A.0   S
+01B-01C write_expanded_outputs_7DOAN.eo
+01B-01C @MUL1616.P1
+01B-01C write_expanded_outputs_BUZZER.eo
+01B     RAND.@SCRATCH1
+01B     MAIN.@SCRATCH1
+01C     @delay_ms1.P1
+01C     RAND.@SCRATCH2
+01C     MAIN.@SCRATCH2
+01D     write_expanded_outputs_BUZZER.i
+01D-01E @MUL1616.P1
+01D     write_expanded_outputs_7DOAN.i
+01D-01E @DIV1616.P1
+01D     MAIN.@SCRATCH3
+01E     write_expanded_outputs_BUZZER.@SCRATCH1
+01E     write_expanded_outputs_7DOAN.@SCRATCH1
+01E     MAIN.@SCRATCH4
+01F-020 @DIV1616.P1
+01F     @MUL1616.@SCRATCH1
+01F     MAIN.@SCRATCH5
+020     MAIN.@SCRATCH6
+021     MAIN.@SCRATCH7
+021     @DIV1616.@SCRATCH1
+022     MAIN.@SCRATCH8
+023-026 @DIV3232.P1
+023     MAIN.@SCRATCH9
+027-02A @DIV3232.P1
+02B     @DIV3232.@SCRATCH1
+02C     @DIV3232.@SCRATCH2
+02D     @DIV3232.@SCRATCH3
+02E     @DIV3232.@SCRATCH4
+02F     @DIV3232.@SCRATCH5
+F71     CCP_5_LOW
+F71     CCP_5
+F72     CCP_5_HIGH
+F74     CCP_4_LOW
+F74     CCP_4
+F75     CCP_4_HIGH
+F83     PSP_DATA
+FB4.6   C1OUT
+FB4.7   C2OUT
+FB8     CCP_3_LOW
+FB8     CCP_3
+FB9     CCP_3_HIGH
+FBB     CCP_2_LOW
+FBB     CCP_2
+FBC     CCP_2_HIGH
+FBE     CCP_1_LOW
+FBE     CCP_1
+FBF     CCP_1_HIGH
+FE1-FE2 @WRITE_PACKED_MEMORY.P1
+FE1-FE2 @READ_PACKED_MEMORY.P2
+FE9-FEA @WRITE_PROGRAM_MEMORY.P1
+FE9-FEA @READ_PACKED_MEMORY.P2
+FE9-FEA @READ_PROGRAM_MEMORY.P3
+FE9-FEA @WRITE_PACKED_MEMORY.P4
+FF6-FF8 @WRITE_PROGRAM_MEMORY.P1
+FF6-FF8 @READ_PROGRAM_MEMORY.P2
+
+ROM Allocation:
+000004  MA7DOAN.call
+000018  MA7DOAN.data
+000024  write_expanded_outputs_BUZZER
+00007E  @MUL1616
+00009E  RAND
+0000C6  @DIV1616
+00010A  @DIV3232
+000198  write_expanded_outputs_7DOAN
+0001FE  @delay_ms1
+000228  @cinit1
+000228  MAIN
+000246  @cinit2
+
+Project Directory:
+    D:\CCS\TT VXL\DAY5\CODE\NUTNHAN_7DOAN\
+
+Project Files:
+    YC2.c                                                   [17-Thg9-25 14:48  CRC=3929B4D4]
+    C:\Program Files (x86)\PICC\Devices\18F6722.h           [12-Thg11-13 14:36  CRC=43CDFBAD]
+    C:\Program Files (x86)\PICC\Drivers\74595_32LED.c       [09-Thg9-25 20:24  CRC=E803150F]
+    C:\Program Files (x86)\PICC\Drivers\74595_32LEDR.c      [09-Thg9-25 22:22  CRC=1D15CE33]
+    C:\Program Files (x86)\PICC\Drivers\74595_BUZZER.c      [09-Thg9-25 20:23  CRC=82BCBCBB]
+    C:\Program Files (x86)\PICC\Drivers\74595_7DOAN.c       [10-Thg9-25 07:48  CRC=7C7B2582]
+
+Source signature=FDC39B82
+
+Units:
+    YC2 (main)
+
+Compiler Settings:
+    Processor:      PIC18F6722
+    Pointer Size:   16
+    ADC Range:      0-255
+    Opt Level:      9
+    Short,Int,Long: UNSIGNED: 1,8,16
+    Float,Double:   32,32
+
+Output Files:
+    XREF file:   YC2.xsym
+    Errors:      YC2.err
+    Ext Symbols: YC2.esym
+    INHX32:      YC2.hex
+    Symbols:     YC2.sym
+    List:        YC2.lst
+    Debug/COFF:  YC2.cof
+    Project:     YC2.ccspjt
+    Call Tree:   YC2.tre
+    Statistics:  YC2.STA

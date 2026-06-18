@@ -1,0 +1,114 @@
+000     @SCRATCH
+001     @SCRATCH
+001     _RETURN_
+002     @SCRATCH
+003     @SCRATCH
+004-007 LED
+008-00F L7D
+010.0   S
+010.1   C
+011     mode
+012     i
+013-016 x
+017-018 MAIN.LT
+019-01A MAIN.LP
+01B-01E OUTPUT_32LEDR_1DW.x
+01B-01C DUNGNUT.T
+01B-01C write_expanded_outputs_32LED.eo
+01B-01C OUTPUT_32LEDR_2WORD.X1
+01B     MAIN.@SCRATCH1
+01C     MAIN.@SCRATCH2
+01D-01E OUTPUT_32LEDR_2WORD.X0
+01D-01E DUNGNUT.i
+01D     write_expanded_outputs_32LED.i
+01D     MAIN.@SCRATCH3
+01E     write_expanded_outputs_32LED.@SCRATCH1
+01E     MAIN.@SCRATCH4
+01F-022 OUTPUT_32LEDR_2WORD.leds
+01F-022 OUTPUT_32LEDR_1DW.leds
+01F-020 write_expanded_outputs_7DOAN.eo
+01F     DUNGNUT.@SCRATCH1
+01F     MAIN.@SCRATCH5
+020     @delay_ms1.P1
+021     write_expanded_outputs_7DOAN.i
+022     write_expanded_outputs_7DOAN.@SCRATCH1
+023-024 write_expanded_outputs_32LEDR.eo
+025     write_expanded_outputs_32LEDR.i
+026     write_expanded_outputs_32LEDR.j
+027     write_expanded_outputs_32LEDR.data
+028     write_expanded_outputs_32LEDR.@SCRATCH1
+F71     CCP_5
+F71     CCP_5_LOW
+F72     CCP_5_HIGH
+F74     CCP_4
+F74     CCP_4_LOW
+F75     CCP_4_HIGH
+F83     PSP_DATA
+FB4.6   C1OUT
+FB4.7   C2OUT
+FB8     CCP_3_LOW
+FB8     CCP_3
+FB9     CCP_3_HIGH
+FBB     CCP_2
+FBB     CCP_2_LOW
+FBC     CCP_2_HIGH
+FBE     CCP_1
+FBE     CCP_1_LOW
+FBF     CCP_1_HIGH
+FE1-FE2 @WRITE_PACKED_MEMORY.P1
+FE1-FE2 @READ_PACKED_MEMORY.P2
+FE9-FEA @WRITE_PACKED_MEMORY.P1
+FE9-FEA @READ_PROGRAM_MEMORY.P2
+FE9-FEA @WRITE_PROGRAM_MEMORY.P3
+FE9-FEA @READ_PACKED_MEMORY.P4
+FF6-FF8 @READ_PROGRAM_MEMORY.P1
+FF6-FF8 @WRITE_PROGRAM_MEMORY.P2
+
+ROM Allocation:
+000004  MA7DOAN.call
+000018  MA7DOAN.data
+000024  write_expanded_outputs_32LED
+000082  write_expanded_outputs_7DOAN
+0000E6  @delay_ms1
+00010E  write_expanded_outputs_32LEDR
+000166  OUTPUT_32LEDR_1DW
+000180  DUNGNUT
+000204  OUTPUT_32LEDR_2WORD
+00021E  @cinit1
+00021E  MAIN
+00023E  @cinit2
+
+Project Directory:
+    D:\CCS\TT VXL\TUHOC\
+
+Project Files:
+    2NUT17D.c                                               [15-Thg10-25 09:33  CRC=5D0C3957]
+    C:\Program Files (x86)\PICC\Devices\18F6722.h           [12-Thg11-13 14:36  CRC=43CDFBAD]
+    C:\Program Files (x86)\PICC\Drivers\74595_32LED.c       [09-Thg9-25 20:24  CRC=E803150F]
+    C:\Program Files (x86)\PICC\Drivers\74595_32LEDR.c      [09-Thg9-25 22:22  CRC=1D15CE33]
+    C:\Program Files (x86)\PICC\Drivers\74595_7DOAN.c       [10-Thg9-25 07:48  CRC=7C7B2582]
+
+Source signature=9EE9634A
+
+Units:
+    2NUT17D (main)
+
+Compiler Settings:
+    Processor:      PIC18F6722
+    Pointer Size:   16
+    ADC Range:      0-1023
+    Opt Level:      9
+    Short,Int,Long: UNSIGNED: 1,8,16
+    Float,Double:   32,32
+
+Output Files:
+    XREF file:   2NUT17D.xsym
+    Errors:      2NUT17D.err
+    Ext Symbols: 2NUT17D.esym
+    INHX32:      2NUT17D.hex
+    Symbols:     2NUT17D.sym
+    List:        2NUT17D.lst
+    Debug/COFF:  2NUT17D.cof
+    Project:     2NUT17D.ccspjt
+    Call Tree:   2NUT17D.tre
+    Statistics:  2NUT17D.STA

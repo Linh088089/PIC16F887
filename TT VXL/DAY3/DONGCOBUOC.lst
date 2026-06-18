@@ -1,0 +1,220 @@
+CCS PCH C Compiler, Version 5.051, 43599               03-Thg9-25 09:20
+
+               Filename:   D:\CCS\TT VXL\DAY3\DONGCOBUOC.lst
+
+               ROM used:   294 bytes (0%)
+                           Largest free fragment is 65536
+               RAM used:   12 (0%) at main() level
+                           15 (0%) worst case
+               Stack used: 0 locations
+               Stack size: 31
+
+*
+00000:  GOTO   0086
+.................... #include <18F6722.h> 
+.................... //////////// Standard Header file for the PIC18F6722 device //////////////// 
+.................... /////////////////////////////////////////////////////////////////////////// 
+.................... ////        (C) Copyright 1996, 2014 Custom Computer Services          //// 
+.................... //// This source code may only be used by licensed users of the CCS C  //// 
+.................... //// compiler.  This source code may only be distributed to other      //// 
+.................... //// licensed users of the CCS C compiler.  No other use, reproduction //// 
+.................... //// or distribution is permitted without written permission.          //// 
+.................... //// Derivative programs created using this software in object code    //// 
+.................... //// form are not restricted in any way.                               //// 
+.................... /////////////////////////////////////////////////////////////////////////// 
+.................... #device PIC18F6722 
+00004:  CLRF   FF7
+00006:  ADDLW  18
+00008:  MOVWF  FF6
+0000A:  MOVLW  00
+0000C:  ADDWFC FF7,F
+0000E:  MOVLW  00
+00010:  MOVWF  FF8
+00012:  TBLRD*+
+00014:  MOVF   FF5,W
+00016:  RETURN 0
+00018:  DATA 01,00
+0001A:  DATA 00,01
+0001C:  DATA 01,01
+0001E:  DATA 00,00
+00020:  DATA 00,01
+00022:  DATA 01,00
+00024:  DATA 00,00
+00026:  DATA 01,01
+....................  
+.................... #list 
+....................  
+.................... #fuses HS,MCLR 
+.................... #use delay(clock=40MHz) 
+*
+0005C:  CLRF   FEA
+0005E:  MOVLW  05
+00060:  MOVWF  FE9
+00062:  MOVF   FEF,W
+00064:  BZ    0082
+00066:  MOVLW  0C
+00068:  MOVWF  01
+0006A:  CLRF   00
+0006C:  DECFSZ 00,F
+0006E:  BRA    006C
+00070:  DECFSZ 01,F
+00072:  BRA    006A
+00074:  MOVLW  F7
+00076:  MOVWF  00
+00078:  DECFSZ 00,F
+0007A:  BRA    0078
+0007C:  BRA    007E
+0007E:  DECFSZ FEF,F
+00080:  BRA    0066
+00082:  GOTO   011E (RETURN)
+....................  
+.................... // --- d?nh nghia 4 chân di?u khi?n d?ng co bu?c --- 
+.................... #define STEP1   PIN_B0 
+.................... #define STEP2   PIN_B1 
+.................... #define STEP3   PIN_B2 
+.................... #define STEP4   PIN_B3 
+....................  
+.................... // --- B?ng m?u cho d?ng co bu?c (Full-step 4 pha) --- 
+.................... // M?i hàng là m?t bu?c: STEP1,STEP2,STEP3,STEP4 
+.................... const int stepSequence[4][4] = { 
+....................    {1,0,0,1},   // bu?c 1 
+....................    {1,1,0,0},   // bu?c 2 
+....................    {0,1,1,0},   // bu?c 3 
+....................    {0,0,1,1}    // bu?c 4 
+.................... }; 
+....................  
+.................... unsigned int8 I=0; 
+....................  
+.................... void setStep(int s1, int s2, int s3, int s4) 
+.................... { 
+....................    output_bit(STEP1, s1); 
+*
+00028:  MOVF   0B,F
+0002A:  BNZ   0030
+0002C:  BCF    F8A.0
+0002E:  BRA    0032
+00030:  BSF    F8A.0
+00032:  BCF    F93.0
+....................    output_bit(STEP2, s2); 
+00034:  MOVF   0C,F
+00036:  BNZ   003C
+00038:  BCF    F8A.1
+0003A:  BRA    003E
+0003C:  BSF    F8A.1
+0003E:  BCF    F93.1
+....................    output_bit(STEP3, s3); 
+00040:  MOVF   0D,F
+00042:  BNZ   0048
+00044:  BCF    F8A.2
+00046:  BRA    004A
+00048:  BSF    F8A.2
+0004A:  BCF    F93.2
+....................    output_bit(STEP4, s4); 
+0004C:  MOVF   0E,F
+0004E:  BNZ   0054
+00050:  BCF    F8A.3
+00052:  BRA    0056
+00054:  BSF    F8A.3
+00056:  BCF    F93.3
+00058:  GOTO   0118 (RETURN)
+.................... } 
+....................  
+.................... void main() 
+*
+00086:  CLRF   FF8
+00088:  BCF    FD0.7
+0008A:  CLRF   04
+0008C:  MOVF   FC1,W
+0008E:  ANDLW  C0
+00090:  IORLW  0F
+00092:  MOVWF  FC1
+00094:  MOVLW  07
+00096:  MOVWF  FB4
+.................... { 
+....................    while(TRUE) 
+....................    { 
+....................       // Quay thu?n 
+....................       for(I=0; I<4; I++) 
+00098:  CLRF   04
+0009A:  MOVF   04,W
+0009C:  SUBLW  03
+0009E:  BNC   0122
+....................       { 
+....................          setStep(stepSequence[I][0], stepSequence[I][1], stepSequence[I][2], stepSequence[I][3]); 
+000A0:  MOVF   04,W
+000A2:  MULLW  04
+000A4:  MOVF   FF3,W
+000A6:  CLRF   06
+000A8:  MOVWF  05
+000AA:  MOVFF  06,03
+000AE:  MOVF   05,W
+000B0:  RCALL  0004
+000B2:  MOVWF  07
+000B4:  MOVF   04,W
+000B6:  MULLW  04
+000B8:  MOVF   FF3,W
+000BA:  CLRF   09
+000BC:  MOVWF  08
+000BE:  MOVLW  01
+000C0:  ADDWF  08,W
+000C2:  MOVWF  01
+000C4:  MOVLW  00
+000C6:  ADDWFC 09,W
+000C8:  MOVWF  03
+000CA:  MOVF   01,W
+000CC:  RCALL  0004
+000CE:  MOVWF  08
+000D0:  MOVF   04,W
+000D2:  MULLW  04
+000D4:  MOVF   FF3,W
+000D6:  CLRF   0A
+000D8:  MOVWF  09
+000DA:  MOVLW  02
+000DC:  ADDWF  09,W
+000DE:  MOVWF  01
+000E0:  MOVLW  00
+000E2:  ADDWFC 0A,W
+000E4:  MOVWF  03
+000E6:  MOVF   01,W
+000E8:  RCALL  0004
+000EA:  MOVWF  09
+000EC:  MOVF   04,W
+000EE:  MULLW  04
+000F0:  MOVF   FF3,W
+000F2:  CLRF   0B
+000F4:  MOVWF  0A
+000F6:  MOVLW  03
+000F8:  ADDWF  0A,W
+000FA:  MOVWF  01
+000FC:  MOVLW  00
+000FE:  ADDWFC 0B,W
+00100:  MOVWF  03
+00102:  MOVF   01,W
+00104:  RCALL  0004
+00106:  MOVWF  0A
+00108:  MOVFF  07,0B
+0010C:  MOVFF  08,0C
+00110:  MOVFF  09,0D
+00114:  MOVWF  0E
+00116:  BRA    0028
+....................          delay_ms(10);   // t?c d? quay, gi?m s? này thì quay nhanh hon 
+00118:  MOVLW  0A
+0011A:  MOVWF  05
+0011C:  BRA    005C
+0011E:  INCF   04,F
+00120:  BRA    009A
+....................       } 
+00122:  BRA    0098
+....................    } 
+.................... } 
+....................  
+00124:  SLEEP 
+
+Configuration Fuses:
+   Word  1: C200   HS FCMEN IESO
+   Word  2: 1E1E   PUT BROWNOUT BORV21 NOWDT WDT32768
+   Word  3: 8503   CCP2C1 LPT1OSC MCLR
+   Word  4: 00B1   STVREN NOLVP NOXINST NODEBUG
+   Word  5: C0FF   NOPROTECT NOCPB NOCPD
+   Word  6: E0FF   NOWRT NOWRTC NOWRTB NOWRTD
+   Word  7: 40FF   NOEBTR NOEBTRB

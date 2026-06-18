@@ -1,0 +1,21 @@
+[PROJECT]
+Target=NUTNHAN.hex
+Processor_Text=PIC18F6722
+CCSVersion=5.015
+Compiler=PCH
+[Target Data]
+FileList=NUTNHAN.c
+[Directories]
+Include=C:\Program Files (x86)\PICC\Devices\;C:\Program Files (x86)\PICC\Drivers\
+[NUTNHAN.c]
+Type=4
+[mru-list]
+1=NUTNHAN.c
+[Opened Files]
+1=NUTNHANDEM.c
+2=NUTNHAN.c
+3=
+4=
+[Units]
+Count=1
+1=NUTNHAN (main)

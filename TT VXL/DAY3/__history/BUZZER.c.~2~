@@ -1,0 +1,47 @@
+#include <18F6722.h>
+#fuses HS, NOWDT, NOPROTECT
+#use delay(clock=40000000)
+
+// Ð?nh nghia chân di?u khi?n 74HC595
+#define DS    PIN_B0     // Data
+#define SH_CP PIN_B1     // Shift Clock
+#define ST_CP PIN_B2     // Latch Clock
+
+// G?i 1 bit vào 74HC595
+void shift595_send_bit(int1 bit_val) {
+   output_bit(DS, bit_val);
+   output_high(SH_CP);
+   output_low(SH_CP);
+}
+
+// G?i 1 byte vào 74HC595
+void shift595_send_byte(int8 data) {
+   int i;
+   for(i=7; i>=0; i--) {
+      shift595_send_bit( bit_test(data, i) );
+   }
+   // Kích latch d? xu?t d? li?u ra Q0..Q7
+   output_high(ST_CP);
+   output_low(ST_CP);
+}
+
+// B?t buzzer (Q0 = 1 ? qua 74HC240 ? buzzer kêu)
+void buzzer_on() {
+   shift595_send_byte(0b00000001);   // Q0 = 1
+}
+
+// T?t buzzer (Q0 = 0 ? buzzer t?t)
+void buzzer_off() {
+   shift595_send_byte(0b00000000);   // Q0 = 0
+}
+
+void main() {
+   while(TRUE) {
+      buzzer_on();
+      delay_ms(1000);    // Kêu 1 giây
+
+      buzzer_off();
+      delay_ms(1000);    // T?t 1 giây
+   }
+}
+

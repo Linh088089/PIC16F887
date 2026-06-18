@@ -1,0 +1,32 @@
+#include <18F6722.h>          // Thu vi?n c?a PIC18F6722
+#fuses HS,NOWDT,NOPROTECT     // C?u hình fuse: dùng th?ch anh ngoài, t?t watchdog
+#use delay(clock=40000000)    // T?n s? th?ch anh 20MHz
+
+#define BTN PIN_B1           // Nút nh?n ? PORTB.0
+ int16 duty = 0;
+
+// ================== CHUONG TRÌNH CHÍNH ==================
+void main() {
+     // Giá tr? duty cycle PWM (0–1023)
+
+ 
+   set_tris_b(0x01);     // RB0 là input, còn l?i output
+   output_low(PIN_C2);   // CCP1 ban d?u t?t
+
+   // --- C?u hình PWM CCP1 ---
+   setup_timer_2(T2_DIV_BY_16, 255, 1);   // Timer2: prescaler 16, period 255
+   setup_ccp1(CCP_PWM);                   // CCP1 ho?t d?ng ? ch? d? PWM
+
+   set_pwm1_duty(duty);   // Ban d?u duty = 0 (d?ng co t?t)
+
+   while(TRUE) {
+      // N?u nh?n nút -> tang t?c d?ng co
+      if(!input(BTN)) {          // Nh?n nút (active low)
+         duty += 100;            // Tang duty
+         if(duty > 1023) duty = 0;   // Quay l?i 0 n?u vu?t quá
+         set_pwm1_duty(duty);    // C?p nh?t duty cycle PWM
+         delay_ms(300);          // Ch?ng d?i + tránh tang quá nhanh
+      }
+   }
+}
+

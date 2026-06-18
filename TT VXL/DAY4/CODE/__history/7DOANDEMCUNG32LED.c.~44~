@@ -1,0 +1,80 @@
+#include <18F6722.h>
+#fuses HS,MCLR
+#use delay(clock=40MHz)
+
+#define EXP_OUT_ENABLE_7DOAN  PIN_F6  
+#define EXP_OUT_ENABLE_32LED  PIN_B3   
+#define EXP_OUT_ENABLE_BUZZER PIN_F4   
+#define EXP_OUT_CLOCK         PIN_D6   
+#define EXP_OUT_DO            PIN_D4   
+#define G_ALL                 PIN_C5 
+#define NUMBER_OF_74595_32LED 4
+#include <74595_32LED.c>
+
+#define NUMBER_OF_74595_BUZZER 2
+#include <74595_BUZZER.c>
+
+#define NUMBER_OF_74595_7DOAN 8
+#include <74595_7DOAN.c>
+
+CONST UNSIGNED CHAR MA7DOAN[10]={0x3F,0x06,0x5B,0x4F,0x66,0x6D,0x7D,0x07,0x7F,0x6F};
+
+UNSIGNED INT8 VARCODE0[4];
+UNSIGNED INT8 VARCODE1[2];
+unsigned int8 VARCODE2[8];
+unsigned int8 I=0;
+UNSIGNED INT32 S=0;
+
+void main() 
+{
+    output_low(G_ALL);
+    output_LOW(PIN_B3);
+    output_LOW(PIN_F4);
+    OUTPUT_HIGH(PIN_F6);
+
+    while(TRUE)
+    {
+        // Chu?i LINH 89
+        VARCODE2[0] = 0x38; // L
+        VARCODE2[1] = 0x06; // I
+        VARCODE2[2] = 0x54; // N
+        VARCODE2[3] = 0x76; // H
+        VARCODE2[4] = 0x7F; // 8
+        VARCODE2[5] = 0x6F; // 9
+        VARCODE2[6] = 0x00; // tr?ng
+        VARCODE2[7] = 0x00; // tr?ng
+
+        // Fade in: sáng d?n
+        for(int8 bright=1; bright<=20; bright++)
+        {
+            for(int8 t=0; t<bright; t++)
+            {
+                write_expanded_outputs_7DOAN(VARCODE2); // b?t
+                delay_ms(2);
+            }
+            for(int8 t=bright; t<20; t++)
+            {
+                write_expanded_outputs_7DOAN(0x00); // t?t
+                delay_ms(2);
+            }
+        }
+
+        // Fade out: t?t d?n
+        for(int8 bright=20; bright>=1; bright--)
+        {
+            for(int8 t=0; t<bright; t++)
+            {
+                write_expanded_outputs_7DOAN(VARCODE2); // b?t
+                delay_ms(2);
+            }
+            for(int8 t=bright; t<20; t++)
+            {
+                write_expanded_outputs_7DOAN(0x00); // t?t
+                delay_ms(2);
+            }
+        }
+
+        delay_ms(300); // gi? hi?n th? sau fade
+    }
+}
+

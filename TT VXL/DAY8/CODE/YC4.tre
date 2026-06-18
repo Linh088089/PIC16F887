@@ -1,0 +1,15 @@
+ÀÄYC4
+   ÀÄMAIN  0/214  Ram=0
+      ÃÄ@cinit1  (Inline)  Ram=0
+      ÃÄwrite_expanded_outputs_BUZZER  0/90  Ram=4
+      ÃÄwrite_expanded_outputs_32LED  0/94  Ram=4
+      ÃÄwrite_expanded_outputs_7DOAN  0/102  Ram=4
+      ÃÄDUNG  0/16  Ram=0
+      ÃÄTHUAN  0/34  Ram=0
+      ÃÄDUNGNUT  0/44  Ram=4
+      ³  ÀÄ@delay_ms1  0/42  Ram=1
+      ÃÄDUNG  0/16  Ram=0
+      ÃÄNGHICH  0/34  Ram=0
+      ÃÄDUNGNUT  0/44  Ram=4
+      ³  ÀÄ*
+      ÀÄDUNG  0/16  Ram=0

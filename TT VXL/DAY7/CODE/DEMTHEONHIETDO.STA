@@ -1,0 +1,62 @@
+
+ROM used:   1294/131072 (1%)
+            1294/131072 (1%) including unused fragments
+
+            0.4 Average locations per line
+            2.2 Average locations per statement
+
+RAM used:   29/3936 (1%) at main() level
+            43/3936 (1%) worst case
+
+Stack used: 1 worst case (1 in main + 0 for interrupts)
+Stack size: 31
+
+Lines Stmts  %   Files
+----- ----- ---  -----
+  115    40   7  DEMTHEONHIETDO.c
+  912     0   0  C:\Program Files (x86)\PICC\Devices\18F6722.h
+ 1351   359  61  C:\Program Files (x86)\PICC\Drivers\stdlib.h
+   32     0   0  C:\Program Files (x86)\PICC\Drivers\stddef.h
+  423   125  21  C:\Program Files (x86)\PICC\Drivers\string.h
+   28     0   0  C:\Program Files (x86)\PICC\Drivers\ctype.h
+   49    12   2  C:\Program Files (x86)\PICC\Drivers\74595_32LED.c
+   92    31   5  C:\Program Files (x86)\PICC\Drivers\74595_32LEDR.c
+   49    12   2  C:\Program Files (x86)\PICC\Drivers\74595_BUZZER.c
+   49    12   2  C:\Program Files (x86)\PICC\Drivers\74595_7DOAN.c
+----- -----
+ 3100   591 Total
+
+Page ROM  %  RAM   Vol Diff  Functions:
+---- --- --- ---   --- ----  ----------
+0     56   2    2             @ITOF
+0    348  13   14             @DIVFF
+0     42   2    1             @delay_ms1
+0     94   4    4   461  6.3  write_expanded_outputs_32LED
+0     90   3    4   453  6.9  write_expanded_outputs_BUZZER
+0    102   4    4   461  6.3  write_expanded_outputs_7DOAN
+0     32   1    0             @const1000
+0    428  17    2  1473  7.3  MAIN
+0     58   2    4             @SFTOI
+0     40   2    3             @DIV88
+ Inline         0             @cinit1
+
+Program metrics:
+    Functions               4
+    Statements              591
+    Comments                1035
+    Volume (V)              3694
+    Difficulty (D)          26.5
+    Effort to implement (E) 97913
+    Time to implement (T)   1 hours, 31 minutes
+    Est Delivered Bugs (B)  1
+    Cyclomatic Complexity   9
+    Maintainability (MI)    43
+
+ Segment     Used  Free
+-----------  ----  ----
+00000-00002     4  0  
+00004-0FFFE  1290  64242  
+10000-1FFFE     0  65536  
+
+
+

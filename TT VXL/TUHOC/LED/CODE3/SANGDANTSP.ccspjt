@@ -1,0 +1,16 @@
+[PROJECT]
+Target=SANGDANTSP.hex
+Processor_Text=PIC18F6722
+CCSVersion=5.015
+Compiler=PCH
+[Target Data]
+FileList=SANGDANTSP.c
+[Directories]
+Include=C:\Program Files (x86)\PICC\Devices\;C:\Program Files (x86)\PICC\Drivers\
+[SANGDANTSP.c]
+Type=4
+[mru-list]
+1=SANGDANTSP.c
+[Units]
+Count=1
+1=SANGDANTSP (main)

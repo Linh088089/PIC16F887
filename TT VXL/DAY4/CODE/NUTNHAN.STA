@@ -1,0 +1,52 @@
+
+ROM used:   360/131072 (0%)
+            360/131072 (0%) including unused fragments
+
+            0.3 Average locations per line
+            6.8 Average locations per statement
+
+RAM used:   25/3936 (1%) at main() level
+            28/3936 (1%) worst case
+
+Stack used: 1 worst case (1 in main + 0 for interrupts)
+Stack size: 31
+
+Lines Stmts  %   Files
+----- ----- ---  -----
+   90    17  32  NUTNHAN.c
+  912     0   0  C:\Program Files (x86)\PICC\Devices\18F6722.h
+   49    12  23  C:\Program Files (x86)\PICC\Drivers\74595_32LED.c
+   49    12  23  C:\Program Files (x86)\PICC\Drivers\74595_BUZZER.c
+   49    12  23  C:\Program Files (x86)\PICC\Drivers\74595_7DOAN.c
+----- -----
+ 1149    53 Total
+
+Page ROM  %  RAM   Vol Diff  Functions:
+---- --- --- ---   --- ----  ----------
+0     42   6    1             @delay_ms1
+0    102  14    4   457  6.6  write_expanded_outputs_7DOAN
+0     30   4    0             @const706
+0    140  19    1   374  5.6  MAIN
+0     42   6    3             @DIV88
+ Inline         0             @cinit1
+
+Program metrics:
+    Functions               2
+    Statements              53
+    Comments                242
+    Volume (V)              988
+    Difficulty (D)          11.5
+    Effort to implement (E) 11376
+    Time to implement (T)   11 minutes
+    Est Delivered Bugs (B)  0
+    Cyclomatic Complexity   5
+    Maintainability (MI)    36
+
+ Segment     Used  Free
+-----------  ----  ----
+00000-00002     4  0  
+00004-0FFFE   356  65176  
+10000-1FFFE     0  65536  
+
+
+

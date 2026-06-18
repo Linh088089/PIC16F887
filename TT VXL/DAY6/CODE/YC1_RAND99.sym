@@ -1,0 +1,128 @@
+000     @SCRATCH
+001     @SCRATCH
+001     _RETURN_
+002     @SCRATCH
+003     @SCRATCH
+004-005 strtok.save
+006-009 _Randseed
+00A-00D LED
+00E-00F BUZZER
+010-017 L7D
+018-019 C1
+01A-01B C2
+01C     i
+01D     mode
+01E-021 x
+022.0   s
+023     R
+024-025 write_expanded_outputs_7DOAN.eo
+024-025 write_expanded_outputs_BUZZER.eo
+024-027 @MUL3232.P1
+024     @DIV88.P2
+024     rand.@SCRATCH1
+024     MAIN.@SCRATCH1
+025     @delay_ms1.P1
+025     @DIV88.P2
+025     rand.@SCRATCH2
+025     MAIN.@SCRATCH2
+026-029 srand.seed
+026     write_expanded_outputs_7DOAN.i
+026     write_expanded_outputs_BUZZER.i
+026     rand.@SCRATCH3
+026     @DIV88.@SCRATCH1
+027-028 @DIV1616.P1
+027     rand.@SCRATCH4
+027     write_expanded_outputs_BUZZER.@SCRATCH1
+027     write_expanded_outputs_7DOAN.@SCRATCH1
+028-02B @MUL3232.P1
+029-02A @DIV1616.P1
+02B     @DIV1616.@SCRATCH1
+02C     @MUL3232.@SCRATCH1
+02D     @MUL3232.@SCRATCH2
+02E     @MUL3232.@SCRATCH3
+02F     @MUL3232.@SCRATCH4
+030     @MUL3232.@SCRATCH5
+031     @MUL3232.@SCRATCH6
+F71     CCP_5
+F71     CCP_5_LOW
+F72     CCP_5_HIGH
+F74     CCP_4
+F74     CCP_4_LOW
+F75     CCP_4_HIGH
+F83     PSP_DATA
+FB4.6   C1OUT
+FB4.7   C2OUT
+FB8     CCP_3_LOW
+FB8     CCP_3
+FB9     CCP_3_HIGH
+FBB     CCP_2
+FBB     CCP_2_LOW
+FBC     CCP_2_HIGH
+FBE     CCP_1_LOW
+FBE     CCP_1
+FBF     CCP_1_HIGH
+FE1-FE2 @WRITE_PACKED_MEMORY.P1
+FE1-FE2 @READ_PACKED_MEMORY.P2
+FE9-FEA @READ_PACKED_MEMORY.P1
+FE9-FEA @WRITE_PACKED_MEMORY.P2
+FE9-FEA @WRITE_PROGRAM_MEMORY.P3
+FE9-FEA @READ_PROGRAM_MEMORY.P4
+FF6-FF8 @WRITE_PROGRAM_MEMORY.P1
+FF6-FF8 @READ_PROGRAM_MEMORY.P2
+
+ROM Allocation:
+000004  MA7DOAN.call
+000018  MA7DOAN.data
+000024  write_expanded_outputs_BUZZER
+00007E  srand
+000092  @MUL3232
+0000E8  @DIV1616
+00012A  rand
+000194  @DIV88
+0001BC  write_expanded_outputs_7DOAN
+000222  @delay_ms1
+00024C  MAIN
+00024C  @cinit1
+00026C  @cinit2
+0136  StrtoulGO
+0136  StrtolGO
+
+Project Directory:
+    D:\CCS\TT VXL\DAY6\CODE\
+
+Project Files:
+    YC1_RAND99.c                                            [24-Thg9-25 09:01  CRC=9F698AEF]
+    C:\Program Files (x86)\PICC\Devices\18F6722.h           [12-Thg11-13 14:36  CRC=43CDFBAD]
+    C:\Program Files (x86)\PICC\Drivers\stdlib.h            [08-Thg6-11 14:39  CRC=0B6669CF]
+    C:\Program Files (x86)\PICC\Drivers\stddef.h            [16-Thg7-10 09:27  CRC=897CEC6C]
+    C:\Program Files (x86)\PICC\Drivers\string.h            [14-Thg7-11 10:13  CRC=23EDEC8F]
+    C:\Program Files (x86)\PICC\Drivers\ctype.h             [03-Thg1-08 13:55  CRC=2D1F019F]
+    C:\Program Files (x86)\PICC\Drivers\74595_32LED.c       [09-Thg9-25 20:24  CRC=E803150F]
+    C:\Program Files (x86)\PICC\Drivers\74595_32LEDR.c      [09-Thg9-25 22:22  CRC=1D15CE33]
+    C:\Program Files (x86)\PICC\Drivers\74595_BUZZER.c      [09-Thg9-25 20:23  CRC=82BCBCBB]
+    C:\Program Files (x86)\PICC\Drivers\74595_7DOAN.c       [10-Thg9-25 07:48  CRC=7C7B2582]
+
+Source signature=49F3B606
+
+Units:
+    YC1_RAND99 (main)
+
+Compiler Settings:
+    Processor:      PIC18F6722
+    Pointer Size:   16
+    ADC Range:      0-255
+    Opt Level:      9
+    Short,Int,Long: UNSIGNED: 1,8,16
+    Float,Double:   32,32
+
+Output Files:
+    XREF file:   YC1_RAND99.xsym
+    Errors:      YC1_RAND99.err
+    Ext Symbols: YC1_RAND99.esym
+    INHX32:      YC1_RAND99.hex
+    Symbols:     YC1_RAND99.sym
+    List:        YC1_RAND99.lst
+    Debug/COFF:  YC1_RAND99.cof
+    Project:     YC1_RAND99.ccspjt
+    Call Tree:   YC1_RAND99.tre
+    Statistics:  YC1_RAND99.STA

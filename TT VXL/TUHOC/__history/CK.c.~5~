@@ -1,0 +1,127 @@
+#include <18F6722.h>
+#device ADC=10
+#include <stdlib.h>
+#fuses HS, MCLR
+#use delay(clock=40MHz)
+
+#define EXP_OUT_ENABLE_7DOAN  PIN_F6 
+#define EXP_OUT_CLOCK         PIN_D6   
+#define EXP_OUT_DO            PIN_D4   
+#define G_ALL                 PIN_C5 
+
+#define NUMBER_OF_74595_7DOAN 8
+#include <74595_7DOAN.c>
+
+#define BTN0 PIN_B6
+
+const unsigned char MA7DOAN[16] = {
+   0x3F,0x06,0x5B,0x4F,0x66,0x6D,0x7D,0x07,0x7F,0x6F, // 0–9
+   0x79, // E
+   0x3D, // G
+   0x3F, // O
+   0x40  // -
+};
+
+unsigned int8 L7D[8];
+unsigned int8 MODE = 0;
+unsigned int16 reaction_time = 0;
+unsigned int16 delay_random = 0;
+unsigned int16 pwm_value = 0;
+
+void hien_so(unsigned int8 chuc, unsigned int8 donvi) {
+   L7D[1] = MA7DOAN[chuc];
+   L7D[0] = MA7DOAN[donvi];
+   write_expanded_outputs_7DOAN(L7D);
+}
+
+void hien_chu(char c1, char c2) {
+   switch(c1) {
+      case 'E': L7D[1] = MA7DOAN[10]; break;
+      case 'G': L7D[1] = MA7DOAN[11]; break;
+      case '-': L7D[1] = MA7DOAN[13]; break;
+      default: L7D[1] = 0; break;
+   }
+   switch(c2) {
+      case 'E': L7D[0] = MA7DOAN[10]; break;
+      case 'O': L7D[0] = MA7DOAN[12]; break;
+      case '-': L7D[0] = MA7DOAN[13]; break;
+      default: L7D[0] = 0; break;
+   }
+   write_expanded_outputs_7DOAN(L7D);
+}
+
+void main() {
+   unsigned int16 t = 0;
+   output_low(G_ALL);
+   hien_so(0,0);
+   srand(get_timer0());
+
+   // --- PWM setup ---
+   setup_timer_2(T2_DIV_BY_16, 249, 1);   // T?n s? PWM kho?ng 1kHz
+   setup_ccp1(CCP_PWM);
+   set_pwm1_duty(0); // Ban d?u motor d?ng
+   output_low(PIN_C2);
+
+   while(TRUE) {
+      if(!input(BTN0)) {
+         delay_ms(50);
+         while(!input(BTN0));
+         delay_ms(50);
+
+         if(MODE == 0) {
+            MODE = 1;
+            hien_chu('-', '-');
+            delay_random = (rand() % 5 + 1) * 1000; // 1–5 giây
+            t = 0;
+
+            while(t < delay_random) {
+               delay_ms(10);
+               t += 10;
+               if(!input(BTN0)) { // Nh?n s?m
+                  hien_chu('E','E');
+                  delay_ms(1000);
+                  MODE = 0;
+                  hien_so(0,0);
+                  break;
+               }
+            }
+
+            if(MODE == 1) {
+               hien_chu('G','O');
+               MODE = 2;
+               reaction_time = 0;
+            }
+         }
+
+         else if(MODE == 2) {
+            // Hi?n th? th?i gian ph?n x?
+            hien_so((reaction_time/10)%10, reaction_time%10);
+            delay_ms(2000);
+
+            // --- Áp d?ng vào PWM ---
+            pwm_value = 1000 - (reaction_time * 8);
+            if(pwm_value < 200) pwm_value = 200; // Gi?i h?n t?i thi?u
+            if(pwm_value > 1000) pwm_value = 1000; // Gi?i h?n t?i da
+            set_pwm1_duty(pwm_value);
+
+            // Hi?n th? "GO" nh?p nháy báo motor ch?y
+            for(int i=0;i<3;i++) {
+               hien_chu('G','O');
+               delay_ms(300);
+               hien_so((pwm_value/100)%10, (pwm_value/10)%10);
+               delay_ms(300);
+            }
+
+            MODE = 0;
+            hien_so(0,0);
+         }
+      }
+
+      if(MODE == 2) {
+         delay_ms(10);
+         reaction_time++;
+         if(reaction_time > 99) reaction_time = 99;
+      }
+   }
+}
+

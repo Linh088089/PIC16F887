@@ -1,0 +1,26 @@
+[PROJECT]
+Target=DONGCOBUOC.hex
+Processor_Text=PIC18F6722
+CCSVersion=5.051
+Compiler=PCH
+[Target Data]
+FileList=DONGCOBUOC.c
+[DONGCOBUOC.c]
+Type=4
+[mru-list]
+1=DONGCOBUOC.c
+[Units]
+Count=1
+1=DONGCOBUOC (main)
+
+[defines]
+buildcount=1
+
+[ProjectLog]
+Days=1
+D1=03-09-2025
+D1_L=4
+D1_L1=[33823]Started Editing.
+D1_L2=[34162]Stopped Editing.
+D1_L3=[34947]Started Editing.
+D1_L4=[35103]Project Closed.

@@ -1,0 +1,51 @@
+#include <18F6722.h>
+#fuses HS,MCLR
+#use delay(clock=40MHz)
+
+#define EXP_OUT_ENABLE  PIN_B3   //MBI_LE0
+#define EXP_OUT_CLOCK   PIN_D6   //MBI_SCK
+#define EXP_OUT_DO      PIN_D4   //MBI_SDI
+#define G_ALL           PIN_C5   //MBI_OE
+
+#define NUMBER_OF_74595 4
+#include <74595.c>
+
+unsigned int8 varCode[NUMBER_OF_74595];
+unsigned int32 S=0;  
+unsigned int8 I=0;
+
+void main() 
+{
+   output_low(G_ALL);
+
+   while(TRUE)
+   {
+      for(I=0; I<3; I++)
+      {
+         S = (S << 8) | 0xFF;   // thêm 8 LED sáng (0xFF)
+         
+         varCode[0] = (S >> 0)  & 0xFF;   // byte th?p nh?t
+         varCode[1] = (S >> 8)  & 0xFF;
+         varCode[2] = (S >> 16) & 0xFF;
+         varCode[3] = (S >> 24) & 0xFF;   // byte cao nh?t
+         
+         write_expanded_outputs(varCode);
+         delay_ms(100);
+      }
+
+      // d?ch sang ph?i: t?t d?n t?ng c?m 8 LED
+      for(I=0; I<3; I++)
+      {
+         S = S >> 8;   // b? di 8 LED (t?t d?n t?ng c?m)
+         
+         varCode[0] = (S >> 0)  & 0xFF;
+         varCode[1] = (S >> 8)  & 0xFF;
+         varCode[2] = (S >> 16) & 0xFF;
+         varCode[3] = (S >> 24) & 0xFF;
+         
+         write_expanded_outputs(varCode);
+         delay_ms(100);
+      }
+   }
+}
+

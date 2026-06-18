@@ -1,0 +1,4 @@
+>>> Warning 225 "C:\Program Files (x86)\PICC\Drivers\74595_32LEDR.c" Line 4(31,61): Duplicate #define
+      Memory usage:   ROM=0%      RAM=0% - 0%
+      0 Errors,  1 Warnings.
+Build Successful.

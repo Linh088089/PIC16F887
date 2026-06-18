@@ -1,0 +1,83 @@
+000     @SCRATCH
+001     @SCRATCH
+001     _RETURN_
+002     @SCRATCH
+003     @SCRATCH
+005-006 led_chop_tat.dl
+007-00A OUTPUT_32LEDR_1DW.x
+007     led_chop_tat.@SCRATCH1
+008     @delay_ms1.P1
+00B-00E OUTPUT_32LEDR_1DW.leds
+00F-010 write_expanded_outputs_32LEDR.eo
+011     write_expanded_outputs_32LEDR.i
+012     write_expanded_outputs_32LEDR.j
+013     write_expanded_outputs_32LEDR.data
+014     write_expanded_outputs_32LEDR.@SCRATCH1
+F71     CCP_5_LOW
+F71     CCP_5
+F72     CCP_5_HIGH
+F74     CCP_4
+F74     CCP_4_LOW
+F75     CCP_4_HIGH
+F83     PSP_DATA
+FB4.6   C1OUT
+FB4.7   C2OUT
+FB8     CCP_3_LOW
+FB8     CCP_3
+FB9     CCP_3_HIGH
+FBB     CCP_2
+FBB     CCP_2_LOW
+FBC     CCP_2_HIGH
+FBE     CCP_1
+FBE     CCP_1_LOW
+FBF     CCP_1_HIGH
+FE1-FE2 @READ_PACKED_MEMORY.P1
+FE1-FE2 @WRITE_PACKED_MEMORY.P2
+FE9-FEA @READ_PROGRAM_MEMORY.P1
+FE9-FEA @WRITE_PACKED_MEMORY.P2
+FE9-FEA @READ_PACKED_MEMORY.P3
+FE9-FEA @WRITE_PROGRAM_MEMORY.P4
+FF6-FF8 @WRITE_PROGRAM_MEMORY.P1
+FF6-FF8 @READ_PROGRAM_MEMORY.P2
+
+ROM Allocation:
+000004  write_expanded_outputs_32LEDR
+00005E  OUTPUT_32LEDR_1DW
+000078  @delay_ms1
+0000A0  led_chop_tat
+0000E8  @cinit1
+0000E8  MAIN
+0000F8  @cinit2
+
+Project Directory:
+    D:\CCS\TT VXL\TUHOC\CODE1\
+
+Project Files:
+    LEDSANGTAT.c                                            [09-Thg9-25 22:20  CRC=B4F48C63]
+    C:\Program Files (x86)\PICC\Devices\18F6722.h           [12-Thg11-13 14:36  CRC=43CDFBAD]
+    C:\Program Files (x86)\PICC\Drivers\74595_32LEDR.c      [09-Thg9-25 22:22  CRC=1D15CE33]
+
+Source signature=32EE2476
+
+Units:
+    LEDSANGTAT (main)
+
+Compiler Settings:
+    Processor:      PIC18F6722
+    Pointer Size:   16
+    ADC Range:      0-255
+    Opt Level:      9
+    Short,Int,Long: UNSIGNED: 1,8,16
+    Float,Double:   32,32
+
+Output Files:
+    XREF file:   LEDSANGTAT.xsym
+    Errors:      LEDSANGTAT.err
+    Ext Symbols: LEDSANGTAT.esym
+    INHX32:      LEDSANGTAT.hex
+    Symbols:     LEDSANGTAT.sym
+    List:        LEDSANGTAT.lst
+    Debug/COFF:  LEDSANGTAT.cof
+    Project:     LEDSANGTAT.ccspjt
+    Call Tree:   LEDSANGTAT.tre
+    Statistics:  LEDSANGTAT.STA

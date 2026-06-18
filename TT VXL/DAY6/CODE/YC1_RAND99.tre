@@ -1,0 +1,15 @@
+ÀÄYC1_RAND99
+   ÀÄMAIN  0/200  Ram=2
+      ÃÄ@cinit1  (Inline)  Ram=0
+      ÃÄwrite_expanded_outputs_BUZZER  0/90  Ram=4
+      ÃÄsrand  0/20  Ram=4
+      ÃÄrand  0/106  Ram=4
+      ³  ÃÄ@MUL3232  0/86  Ram=14
+      ³  ÀÄ@DIV1616  0/66  Ram=5
+      ÃÄ@DIV1616  0/66  Ram=5
+      ÃÄ@DIV88  0/40  Ram=3
+      ÃÄ@const1000  0/32  Ram=0
+      ÃÄ@DIV88  0/40  Ram=3
+      ÃÄ@const1000  0/32  Ram=0
+      ÃÄwrite_expanded_outputs_7DOAN  0/102  Ram=4
+      ÀÄ@delay_ms1  0/42  Ram=1

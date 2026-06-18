@@ -1,0 +1,21 @@
+[PROJECT]
+Target=CODE2.hex
+Processor_Text=PIC18F6722
+CCSVersion=5.015
+Compiler=PCH
+[Target Data]
+FileList=CODE2.c
+[Directories]
+Include=C:\Program Files (x86)\PICC\Devices\;C:\Program Files (x86)\PICC\Drivers\
+[CODE2.c]
+Type=4
+[mru-list]
+1=CODE2.c
+[Opened Files]
+1=CODE1.c
+2=CODE2.c
+3=..\..\DAY7\CODE\ALARM.c
+4=
+[Units]
+Count=1
+1=CODE2 (main)

@@ -1,0 +1,20 @@
+[PROJECT]
+Target=SANGDANPST.hex
+Processor_Text=PIC18F6722
+CCSVersion=5.015
+Compiler=PCH
+[Target Data]
+FileList=SANGDANPST.c
+[Directories]
+Include=C:\Program Files (x86)\PICC\Devices\;C:\Program Files (x86)\PICC\Drivers\
+[SANGDANPST.c]
+Type=4
+[mru-list]
+1=SANGDANPST.c
+[Units]
+Count=1
+1=SANGDANPST (main)
+[Opened Files]
+1=SANGDANPST.c
+2=SANGDANTSP.c
+3=

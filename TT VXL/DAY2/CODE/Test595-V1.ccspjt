@@ -1,0 +1,47 @@
+[PROJECT]
+Target=Test595-V1.hex
+Processor_Text=PIC18F6722
+CCSVersion=5.051
+Compiler=PCH
+[Target Data]
+FileList=Test595-V1.c
+[Test595-V1.c]
+Type=4
+[mru-list]
+1=Test595-V1.c
+
+[defines]
+buildcount=10
+
+[ProjectLog]
+Days=1
+D1=27-08-2025
+D1_L=14
+D1_L1=[38865]Started Editing.
+D1_L2=[39055]Stopped Editing.
+TotalEdit=13
+TotalDebug=0
+D1_E=13
+D1_D=0
+D1_L3=[39055]Project Closed.
+D1_L4=[39292]Project Opened.
+D1_L5=[39371]Started Editing.
+D1_L6=[40164]Stopped Editing.
+D1_L7=[40179]Started Editing.
+D1_L8=[40479]Stopped Editing.
+D1_L9=[40778]Project Closed.
+D1_L10=[46920]Project Opened.
+D1_L11=[46979]Started Editing.
+D1_L12=[47336]Stopped Editing.
+D1_L13=[47417]Started Editing.
+D1_L14=[47557]Project Closed.
+
+[Opened Files]
+1=Test595-V1.c
+t1=21
+Count=2
+2=SANGDAN.c
+t2=21
+[Units]
+Count=1
+1=Test595-V1 (main)

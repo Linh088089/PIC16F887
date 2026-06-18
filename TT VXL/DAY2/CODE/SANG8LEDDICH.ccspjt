@@ -1,0 +1,51 @@
+[PROJECT]
+Target=SANG8LEDDICH.hex
+Processor_Text=PIC18F6722
+CCSVersion=5.051
+Compiler=PCH
+[Target Data]
+FileList=SANG8LEDDICH.c
+[SANG8LEDDICH.c]
+Type=4
+[mru-list]
+1=SANG8LEDDICH.c
+
+[defines]
+buildcount=18
+
+[ProjectLog]
+Days=2
+D1=27-08-2025
+D1_L=8
+D1_L1=[56892]Stopped Editing.
+TotalEdit=21
+TotalDebug=0
+D1_E=18
+D1_D=0
+D1_L2=[56934]Started Editing.
+D1_L3=[57608]Stopped Editing.
+D1_L4=[57897]Started Editing.
+D1_L5=[58518]Stopped Editing.
+D1_L6=[58518]Project Closed.
+D1_L7=[68387]Project Opened.
+D1_L8=[68915]Project Closed.
+D2=03-09-2025
+D2_L=6
+D2_L1=[27705]Project Opened.
+D2_L2=[28114]Project Closed.
+D2_L3=[48050]Project Opened.
+D2_L4=[48339]Started Editing.
+D2_L5=[48462]Stopped Editing.
+D2_E=3
+D2_D=0
+D2_L6=[48463]Project Closed.
+
+[Opened Files]
+1=..\..\DAY3\BUZZER.c
+t1=1
+2=SANG8LEDDICH.c
+t2=1
+Count=2
+[Units]
+Count=1
+1=SANG8LEDDICH (main)

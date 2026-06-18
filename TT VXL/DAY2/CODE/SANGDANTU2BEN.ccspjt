@@ -1,0 +1,50 @@
+[PROJECT]
+Target=SANGDANTU2BEN.hex
+Processor_Text=PIC18F6722
+CCSVersion=5.051
+Compiler=PCH
+[Target Data]
+FileList=SANGDANTU2BEN.c
+[SANGDANTU2BEN.c]
+Type=4
+[mru-list]
+1=SANGDANTU2BEN.c
+
+[defines]
+buildcount=27
+
+[ProjectLog]
+Days=2
+D1=27-08-2025
+D1_L=8
+D1_L1=[47968]Started Editing.
+D1_L2=[48856]Stopped Editing.
+D1_L3=[48932]Started Editing.
+D1_L4=[49125]Project Closed.
+D1_L5=[49308]Project Opened.
+D1_L6=[49354]Started Editing.
+D1_L7=[51617]Stopped Editing.
+TotalEdit=38
+TotalDebug=0
+D1_E=38
+D1_D=0
+D1_L8=[51618]Project Closed.
+D2=03-09-2025
+D2_L=3
+D2_L1=[29005]Project Opened.
+D2_L2=[29150]Started Editing.
+D2_L3=[29479]Project Closed.
+
+[Opened Files]
+1=SANGDANTU2BEN.c
+t1=1
+2=NHAYXENKE.c
+t2=1
+3=SANGDANTU2BEN.c
+t3=17
+Count=2
+4=SANGCHOPTAT2BEN.c
+t4=14
+[Units]
+Count=1
+1=SANGDANTU2BEN (main)

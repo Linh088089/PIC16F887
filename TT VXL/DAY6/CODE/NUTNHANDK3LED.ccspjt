@@ -1,0 +1,20 @@
+[PROJECT]
+Target=NUTNHANDK3LED.hex
+Processor_Text=PIC18F6722
+CCSVersion=5.015
+Compiler=PCH
+[Target Data]
+FileList=NUTNHANDK3LED.c
+[Directories]
+Include=C:\Program Files (x86)\PICC\Devices\;C:\Program Files (x86)\PICC\Drivers\
+[NUTNHANDK3LED.c]
+Type=4
+[mru-list]
+1=NUTNHANDK3LED.c
+[Opened Files]
+1=YC2_EEPROM.c
+2=NUTNHANDK3LED.c
+3=
+[Units]
+Count=1
+1=NUTNHANDK3LED (main)

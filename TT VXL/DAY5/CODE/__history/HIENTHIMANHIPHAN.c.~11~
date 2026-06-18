@@ -1,0 +1,92 @@
+#include <18F6722.h>
+#fuses HS, MCLR
+#use delay(clock=40MHz)
+
+// Khai báo chân di?u khi?n 74HC595
+#define EXP_OUT_ENABLE_7DOAN  PIN_F6  
+#define EXP_OUT_ENABLE_32LED  PIN_B3   
+#define EXP_OUT_ENABLE_BUZZER PIN_F4   
+#define EXP_OUT_CLOCK         PIN_D6   
+#define EXP_OUT_DO            PIN_D4   
+#define G_ALL                 PIN_C5 
+
+#define NUMBER_OF_74595_32LED 4
+#include <74595_32LED.c>
+
+#define NUMBER_OF_74595_BUZZER 2
+#include <74595_BUZZER.c>
+
+#define NUMBER_OF_74595_7DOAN 8
+#include <74595_7DOAN.c>
+
+// B?ng mã hi?n th? cho common cathode
+const unsigned char MA7DOAN[10] = {
+   0x3F, // 0
+   0x06, // 1
+   0x5B, // 2
+   0x4F, // 3
+   0x66, // 4
+   0x6D, // 5
+   0x7D, // 6
+   0x07, // 7
+   0x7F, // 8
+   0x6F  // 9
+};
+
+// N?u dùng common anode thì thay b?ng sau:
+// const unsigned char MA7DOAN[10] = {0xC0,0xF9,0xA4,0xB0,0x99,0x92,0x82,0xF8,0x80,0x90};
+
+unsigned int8 LED[4];
+unsigned int8 BUZZER[2];
+unsigned int8 L7D[8];
+unsigned int8 I, J, BIT;
+unsigned int32 S;
+
+void main() 
+{
+   output_low(G_ALL);
+
+   // BUZZER OFF
+   BUZZER[0] = 0;
+   BUZZER[1] = 0;
+   write_expanded_outputs_BUZZER(BUZZER);
+
+   // LED OFF
+   LED[0] = LED[1] = LED[2] = LED[3] = 0;
+   write_expanded_outputs_32LED(LED);
+
+   // 7DOAN OFF
+   for(I=0; I<8; I++) L7D[I] = 0;
+   WRITE_EXPANDED_OUTPUTS_7DOAN(L7D);
+
+   // CHUONG TRÌNH CHÍNH
+   while(TRUE)
+   {
+      S = 0x00000001;   // LED1 sáng tru?c
+
+      for(I=1; I<=32; I++)
+      {
+         // --- Ði?u khi?n LED ---
+         LED[0] = (unsigned int8)(S >> 0);
+         LED[1] = (unsigned int8)(S >> 8);
+         LED[2] = (unsigned int8)(S >> 16);
+         LED[3] = (unsigned int8)(S >> 24);
+         write_expanded_outputs_32LED(LED);
+
+         // --- Hi?n th? s? I ? d?ng nh? phân 8 bit lên 7 do?n ---
+         for(J=0; J<8; J++)
+         {
+            BIT = (I >> J) & 0x01;   // L?y t?ng bit
+            L7D[J] = MA7DOAN[BIT];   // Hi?n th? 0 ho?c 1
+         }
+         output_low(EXP_OUT_ENABLE_7DOAN); // b?t cho phép xu?t
+         WRITE_EXPANDED_OUTPUTS_7DOAN(L7D);
+
+         delay_ms(200);
+
+         // D?ch LED sang v? trí k? ti?p
+         S = (S << 1);
+      }
+   }
+}
+

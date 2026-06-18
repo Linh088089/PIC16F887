@@ -1,0 +1,15 @@
+#include <16F877A.h>
+#fuses HS,NOWDT,NOPROTECT,NOLVP
+#use delay(clock=20000000)
+
+#include <74595_32LEDR.c>
+
+void main() {
+   while(TRUE) {
+      OUTPUT_32LEDR_1BYTE(0xFF);   // LEDR0 ? LEDR7 sáng
+      delay_ms(500);
+      OUTPUT_32LEDR_1DW(0x80000001); // Sáng LEDR0 và LEDR31
+      delay_ms(500);
+   }
+}
+

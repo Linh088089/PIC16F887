@@ -1,0 +1,222 @@
+CCS PCH C Compiler, Version 5.051, 43599               03-Thg9-25 15:54
+
+               Filename:   D:\CCS\TT VXL\DAY3\BUZZER.lst
+
+               ROM used:   214 bytes (0%)
+                           Largest free fragment is 65536
+               RAM used:   7 (0%) at main() level
+                           10 (0%) worst case
+               Stack used: 0 locations
+               Stack size: 31
+
+*
+00000:  GOTO   0084
+.................... #include <18F6722.h> 
+.................... //////////// Standard Header file for the PIC18F6722 device //////////////// 
+.................... /////////////////////////////////////////////////////////////////////////// 
+.................... ////        (C) Copyright 1996, 2014 Custom Computer Services          //// 
+.................... //// This source code may only be used by licensed users of the CCS C  //// 
+.................... //// compiler.  This source code may only be distributed to other      //// 
+.................... //// licensed users of the CCS C compiler.  No other use, reproduction //// 
+.................... //// or distribution is permitted without written permission.          //// 
+.................... //// Derivative programs created using this software in object code    //// 
+.................... //// form are not restricted in any way.                               //// 
+.................... /////////////////////////////////////////////////////////////////////////// 
+.................... #device PIC18F6722 
+....................  
+.................... #list 
+....................  
+.................... #fuses HS,MCLR 
+.................... #use delay(clock=40MHz) 
+*
+0005C:  CLRF   FEA
+0005E:  MOVLW  07
+00060:  MOVWF  FE9
+00062:  MOVF   FEF,W
+00064:  BZ    0082
+00066:  MOVLW  0C
+00068:  MOVWF  01
+0006A:  CLRF   00
+0006C:  DECFSZ 00,F
+0006E:  BRA    006C
+00070:  DECFSZ 01,F
+00072:  BRA    006A
+00074:  MOVLW  F7
+00076:  MOVWF  00
+00078:  DECFSZ 00,F
+0007A:  BRA    0078
+0007C:  BRA    007E
+0007E:  DECFSZ FEF,F
+00080:  BRA    0066
+00082:  RETURN 0
+.................... #define EXP_OUT_ENABLE_BUZZER       PIN_F4   
+.................... #define EXP_OUT_CLOCK         PIN_D6    
+.................... #define EXP_OUT_DO            PIN_D4   
+.................... #define G_ALL                 PIN_C5    
+....................  
+.................... #define NUMBER_OF_74595_BUZZER 2 
+.................... #include <74595_BUZZER.c> 
+.................... /////////////////////////////////////////////////////////////////////////// 
+.................... ////   Library for a 74595 Expanded Output Chip                        //// 
+.................... ////                                                                   //// 
+.................... ////   Any number of these chips may be connected in serise to get     //// 
+.................... ////   8 additional outputs per chip.  The cost is 3 I/O pins for      //// 
+.................... ////   any number of chips.                                            //// 
+.................... ////                                                                   //// 
+.................... ////   write_expanded_outputs(eo);  Writes the array eo to the chips   //// 
+.................... ////                                                                   //// 
+.................... /////////////////////////////////////////////////////////////////////////// 
+.................... ////        (C) Copyright 1996,2003 Custom Computer Services           //// 
+.................... //// This source code may only be used by licensed users of the CCS C  //// 
+.................... //// compiler.  This source code may only be distributed to other      //// 
+.................... //// licensed users of the CCS C compiler.  No other use, reproduction //// 
+.................... //// or distribution is permitted without written permission.          //// 
+.................... //// Derivative programs created using this software in object code    //// 
+.................... //// form are not restricted in any way.                               //// 
+.................... /////////////////////////////////////////////////////////////////////////// 
+....................  
+.................... #IFNDEF EXP_OUT_ENABLE_BUZZER 
+....................  
+.................... #define EXP_OUT_ENABLE_BUZZER  PIN_B0 
+.................... #define EXP_OUT_CLOCK   PIN_B1 
+.................... #define EXP_OUT_DO      PIN_B2 
+.................... #define NUMBER_OF_74595_BUZZER 2 
+....................  
+.................... #ENDIF 
+....................  
+....................  
+.................... void write_expanded_outputs_BUZZER(BYTE* eo) { 
+....................   BYTE i; 
+....................  
+....................   output_low(EXP_OUT_CLOCK); 
+*
+00004:  BCF    F95.6
+00006:  BCF    F8C.6
+....................   output_low(EXP_OUT_ENABLE_BUZZER); 
+00008:  BCF    F97.4
+0000A:  BCF    F8E.4
+....................  
+....................   for(i=1;i<=NUMBER_OF_74595_BUZZER*8;++i) {  // Clock out bits from the eo array 
+0000C:  MOVLW  01
+0000E:  MOVWF  08
+00010:  MOVF   08,W
+00012:  SUBLW  10
+00014:  BNC   0052
+....................     if((*(eo+(NUMBER_OF_74595_BUZZER-1))&0x80)==0) 
+00016:  MOVLW  01
+00018:  ADDWF  06,W
+0001A:  MOVWF  01
+0001C:  MOVLW  00
+0001E:  ADDWFC 07,W
+00020:  MOVWF  03
+00022:  MOVFF  01,FE9
+00026:  MOVWF  FEA
+00028:  MOVF   FEF,W
+0002A:  ANDLW  80
+0002C:  BNZ   0034
+....................       output_low(EXP_OUT_DO); 
+0002E:  BCF    F95.4
+00030:  BCF    F8C.4
+00032:  BRA    0038
+....................     else 
+....................       output_high(EXP_OUT_DO); 
+00034:  BCF    F95.4
+00036:  BSF    F8C.4
+....................    shift_left(eo,NUMBER_OF_74595_BUZZER,0); 
+00038:  MOVFF  07,FEA
+0003C:  MOVFF  06,FE9
+00040:  BCF    FD8.0
+00042:  RLCF   FEF,F
+00044:  RLCF   FEC,F
+....................    output_high(EXP_OUT_CLOCK); 
+00046:  BCF    F95.6
+00048:  BSF    F8C.6
+....................    output_low(EXP_OUT_CLOCK); 
+0004A:  BCF    F95.6
+0004C:  BCF    F8C.6
+0004E:  INCF   08,F
+00050:  BRA    0010
+....................   } 
+....................   output_high(EXP_OUT_ENABLE_BUZZER); 
+00052:  BCF    F97.4
+00054:  BSF    F8E.4
+....................   output_low(EXP_OUT_ENABLE_BUZZER); 
+00056:  BCF    F97.4
+00058:  BCF    F8E.4
+0005A:  RETURN 0
+....................  
+.................... } 
+....................  
+....................  
+.................... unsigned int8 varCode[2]; 
+....................  
+.................... void main()  
+*
+00084:  CLRF   FF8
+00086:  BCF    FD0.7
+00088:  MOVF   FC1,W
+0008A:  ANDLW  C0
+0008C:  IORLW  0F
+0008E:  MOVWF  FC1
+00090:  MOVLW  07
+00092:  MOVWF  FB4
+.................... { 
+....................       output_low(G_ALL); 
+00094:  BCF    F94.5
+00096:  BCF    F8B.5
+....................       output_low(Pin_B3); 
+00098:  BCF    F93.3
+0009A:  BCF    F8A.3
+....................       OUTPUT_HIGH(PIN_F4); 
+0009C:  BCF    F97.4
+0009E:  BSF    F8E.4
+....................       while(TRUE) 
+....................       { 
+....................  
+....................             varCode[1]=0b00000000; 
+000A0:  CLRF   05
+....................             write_expanded_outputs_BUZZER(varCode); 
+000A2:  CLRF   07
+000A4:  MOVLW  04
+000A6:  MOVWF  06
+000A8:  RCALL  0004
+....................             delay_ms(1000); 
+000AA:  MOVLW  04
+000AC:  MOVWF  06
+000AE:  MOVLW  FA
+000B0:  MOVWF  07
+000B2:  RCALL  005C
+000B4:  DECFSZ 06,F
+000B6:  BRA    00AE
+....................        
+....................             varCode[1]=0b00100000;       //Buzzer ON         
+000B8:  MOVLW  20
+000BA:  MOVWF  05
+....................             write_expanded_outputs_BUZZER(varCode); 
+000BC:  CLRF   07
+000BE:  MOVLW  04
+000C0:  MOVWF  06
+000C2:  RCALL  0004
+....................             delay_ms(500); 
+000C4:  MOVLW  02
+000C6:  MOVWF  06
+000C8:  MOVLW  FA
+000CA:  MOVWF  07
+000CC:  RCALL  005C
+000CE:  DECFSZ 06,F
+000D0:  BRA    00C8
+000D2:  BRA    00A0
+....................              
+....................              
+....................       } 
+.................... } 
+000D4:  SLEEP 
+
+Configuration Fuses:
+   Word  1: C200   HS FCMEN IESO
+   Word  2: 1E1E   PUT BROWNOUT BORV21 NOWDT WDT32768
+   Word  3: 8503   CCP2C1 LPT1OSC MCLR
+   Word  4: 00B1   STVREN NOLVP NOXINST NODEBUG
+   Word  5: C0FF   NOPROTECT NOCPB NOCPD
+   Word  6: E0FF   NOWRT NOWRTC NOWRTB NOWRTD
+   Word  7: 40FF   NOEBTR NOEBTRB

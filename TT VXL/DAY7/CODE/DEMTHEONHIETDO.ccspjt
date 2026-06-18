@@ -1,0 +1,20 @@
+[PROJECT]
+Target=DEMTHEONHIETDO.hex
+Processor_Text=PIC18F6722
+CCSVersion=5.015
+Compiler=PCH
+[Target Data]
+FileList=DEMTHEONHIETDO.c
+[Directories]
+Include=C:\Program Files (x86)\PICC\Devices\;C:\Program Files (x86)\PICC\Drivers\
+[DEMTHEONHIETDO.c]
+Type=4
+[mru-list]
+1=DEMTHEONHIETDO.c
+[Opened Files]
+1=DEMSP.c
+2=DEMTHEONHIETDO.c
+3=
+[Units]
+Count=1
+1=DEMTHEONHIETDO (main)

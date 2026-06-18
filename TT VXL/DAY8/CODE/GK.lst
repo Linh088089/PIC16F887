@@ -1,0 +1,1209 @@
+CCS PCH C Compiler, Version 5.015, 5967               08-Thg10-25 14:09
+
+               Filename:   D:\CCS\TT VXL\DAY8\CODE\GK.lst
+
+               ROM used:   1982 bytes (2%)
+                           Largest free fragment is 65536
+               RAM used:   36 (1%) at main() level
+                           44 (1%) worst case
+               Stack used: 1 locations
+               Stack size: 31
+
+*
+00000:  GOTO   03C6
+....................  
+.................... #include <18F6722.h> 
+.................... //////////// Standard Header file for the PIC18F6722 device //////////////// 
+.................... /////////////////////////////////////////////////////////////////////////// 
+.................... ////        (C) Copyright 1996, 2013 Custom Computer Services          //// 
+.................... //// This source code may only be used by licensed users of the CCS C  //// 
+.................... //// compiler.  This source code may only be distributed to other      //// 
+.................... //// licensed users of the CCS C compiler.  No other use, reproduction //// 
+.................... //// or distribution is permitted without written permission.          //// 
+.................... //// Derivative programs created using this software in object code    //// 
+.................... //// form are not restricted in any way.                               //// 
+.................... /////////////////////////////////////////////////////////////////////////// 
+.................... #device PIC18F6722 
+00004:  CLRF   FF7
+00006:  ADDLW  18
+00008:  MOVWF  FF6
+0000A:  MOVLW  00
+0000C:  ADDWFC FF7,F
+0000E:  MOVLW  00
+00010:  MOVWF  FF8
+00012:  TBLRD*+
+00014:  MOVF   FF5,W
+00016:  RETURN 0
+00018:  DATA 3F,06
+0001A:  DATA 5B,4F
+0001C:  DATA 66,6D
+0001E:  DATA 7D,07
+00020:  DATA 7F,6F
+00022:  DATA 00,00
+*
+00100:  BTFSC  FD8.1
+00102:  BRA    010A
+00104:  CLRF   FEA
+00106:  MOVLW  27
+00108:  MOVWF  FE9
+0010A:  CLRF   00
+0010C:  CLRF   01
+0010E:  CLRF   02
+00110:  CLRF   03
+00112:  CLRF   27
+00114:  CLRF   28
+00116:  CLRF   29
+00118:  CLRF   2A
+0011A:  MOVF   26,W
+0011C:  IORWF  25,W
+0011E:  IORWF  24,W
+00120:  IORWF  23,W
+00122:  BZ    017C
+00124:  MOVLW  20
+00126:  MOVWF  2B
+00128:  BCF    FD8.0
+0012A:  RLCF   1F,F
+0012C:  RLCF   20,F
+0012E:  RLCF   21,F
+00130:  RLCF   22,F
+00132:  RLCF   27,F
+00134:  RLCF   28,F
+00136:  RLCF   29,F
+00138:  RLCF   2A,F
+0013A:  MOVF   26,W
+0013C:  SUBWF  2A,W
+0013E:  BNZ   0150
+00140:  MOVF   25,W
+00142:  SUBWF  29,W
+00144:  BNZ   0150
+00146:  MOVF   24,W
+00148:  SUBWF  28,W
+0014A:  BNZ   0150
+0014C:  MOVF   23,W
+0014E:  SUBWF  27,W
+00150:  BNC   0170
+00152:  MOVF   23,W
+00154:  SUBWF  27,F
+00156:  MOVF   24,W
+00158:  BTFSS  FD8.0
+0015A:  INCFSZ 24,W
+0015C:  SUBWF  28,F
+0015E:  MOVF   25,W
+00160:  BTFSS  FD8.0
+00162:  INCFSZ 25,W
+00164:  SUBWF  29,F
+00166:  MOVF   26,W
+00168:  BTFSS  FD8.0
+0016A:  INCFSZ 26,W
+0016C:  SUBWF  2A,F
+0016E:  BSF    FD8.0
+00170:  RLCF   00,F
+00172:  RLCF   01,F
+00174:  RLCF   02,F
+00176:  RLCF   03,F
+00178:  DECFSZ 2B,F
+0017A:  BRA    0128
+0017C:  MOVFF  27,FEF
+00180:  MOVFF  28,FEC
+00184:  MOVFF  29,FEC
+00188:  MOVFF  2A,FEC
+0018C:  RETURN 0
+*
+001F2:  MOVLW  8E
+001F4:  MOVWF  00
+001F6:  MOVFF  1E,01
+001FA:  MOVFF  1D,02
+001FE:  CLRF   03
+00200:  MOVF   01,F
+00202:  BNZ   0216
+00204:  MOVFF  02,01
+00208:  CLRF   02
+0020A:  MOVLW  08
+0020C:  SUBWF  00,F
+0020E:  MOVF   01,F
+00210:  BNZ   0216
+00212:  CLRF   00
+00214:  BRA    0226
+00216:  BCF    FD8.0
+00218:  BTFSC  01.7
+0021A:  BRA    0224
+0021C:  RLCF   02,F
+0021E:  RLCF   01,F
+00220:  DECF   00,F
+00222:  BRA    0216
+00224:  BCF    01.7
+00226:  GOTO   0572 (RETURN)
+0022A:  MOVF   1D,W
+0022C:  BTFSC  FD8.2
+0022E:  BRA    037A
+00230:  MOVWF  29
+00232:  MOVF   21,W
+00234:  BTFSC  FD8.2
+00236:  BRA    037A
+00238:  SUBWF  29,F
+0023A:  BNC   0246
+0023C:  MOVLW  7F
+0023E:  ADDWF  29,F
+00240:  BTFSC  FD8.0
+00242:  BRA    037A
+00244:  BRA    0252
+00246:  MOVLW  81
+00248:  SUBWF  29,F
+0024A:  BTFSS  FD8.0
+0024C:  BRA    037A
+0024E:  BTFSC  FD8.2
+00250:  BRA    037A
+00252:  MOVFF  29,00
+00256:  CLRF   01
+00258:  CLRF   02
+0025A:  CLRF   03
+0025C:  CLRF   28
+0025E:  MOVFF  1E,27
+00262:  BSF    27.7
+00264:  MOVFF  1F,26
+00268:  MOVFF  20,25
+0026C:  MOVLW  19
+0026E:  MOVWF  29
+00270:  MOVF   24,W
+00272:  SUBWF  25,F
+00274:  BC    0290
+00276:  MOVLW  01
+00278:  SUBWF  26,F
+0027A:  BC    0290
+0027C:  SUBWF  27,F
+0027E:  BC    0290
+00280:  SUBWF  28,F
+00282:  BC    0290
+00284:  INCF   28,F
+00286:  INCF   27,F
+00288:  INCF   26,F
+0028A:  MOVF   24,W
+0028C:  ADDWF  25,F
+0028E:  BRA    02E0
+00290:  MOVF   23,W
+00292:  SUBWF  26,F
+00294:  BC    02BA
+00296:  MOVLW  01
+00298:  SUBWF  27,F
+0029A:  BC    02BA
+0029C:  SUBWF  28,F
+0029E:  BC    02BA
+002A0:  INCF   28,F
+002A2:  INCF   27,F
+002A4:  MOVF   23,W
+002A6:  ADDWF  26,F
+002A8:  MOVF   24,W
+002AA:  ADDWF  25,F
+002AC:  BNC   02E0
+002AE:  INCF   26,F
+002B0:  BNZ   02E0
+002B2:  INCF   27,F
+002B4:  BNZ   02E0
+002B6:  INCF   28,F
+002B8:  BRA    02E0
+002BA:  MOVF   22,W
+002BC:  IORLW  80
+002BE:  SUBWF  27,F
+002C0:  BC    02DE
+002C2:  MOVLW  01
+002C4:  SUBWF  28,F
+002C6:  BC    02DE
+002C8:  INCF   28,F
+002CA:  MOVF   22,W
+002CC:  IORLW  80
+002CE:  ADDWF  27,F
+002D0:  MOVF   23,W
+002D2:  ADDWF  26,F
+002D4:  BNC   02A8
+002D6:  INCF   27,F
+002D8:  BNZ   02A8
+002DA:  INCF   28,F
+002DC:  BRA    02A8
+002DE:  BSF    03.0
+002E0:  DECFSZ 29,F
+002E2:  BRA    02E6
+002E4:  BRA    02FC
+002E6:  BCF    FD8.0
+002E8:  RLCF   25,F
+002EA:  RLCF   26,F
+002EC:  RLCF   27,F
+002EE:  RLCF   28,F
+002F0:  BCF    FD8.0
+002F2:  RLCF   03,F
+002F4:  RLCF   02,F
+002F6:  RLCF   01,F
+002F8:  RLCF   2A,F
+002FA:  BRA    0270
+002FC:  BTFSS  2A.0
+002FE:  BRA    030C
+00300:  BCF    FD8.0
+00302:  RRCF   01,F
+00304:  RRCF   02,F
+00306:  RRCF   03,F
+00308:  RRCF   2A,F
+0030A:  BRA    0310
+0030C:  DECF   00,F
+0030E:  BZ    037A
+00310:  BTFSC  2A.7
+00312:  BRA    0350
+00314:  BCF    FD8.0
+00316:  RLCF   25,F
+00318:  RLCF   26,F
+0031A:  RLCF   27,F
+0031C:  RLCF   28,F
+0031E:  MOVF   24,W
+00320:  SUBWF  25,F
+00322:  BC    0332
+00324:  MOVLW  01
+00326:  SUBWF  26,F
+00328:  BC    0332
+0032A:  SUBWF  27,F
+0032C:  BC    0332
+0032E:  SUBWF  28,F
+00330:  BNC   0366
+00332:  MOVF   23,W
+00334:  SUBWF  26,F
+00336:  BC    0342
+00338:  MOVLW  01
+0033A:  SUBWF  27,F
+0033C:  BC    0342
+0033E:  SUBWF  28,F
+00340:  BNC   0366
+00342:  MOVF   22,W
+00344:  IORLW  80
+00346:  SUBWF  27,F
+00348:  BC    0350
+0034A:  MOVLW  01
+0034C:  SUBWF  28,F
+0034E:  BNC   0366
+00350:  INCF   03,F
+00352:  BNZ   0366
+00354:  INCF   02,F
+00356:  BNZ   0366
+00358:  INCF   01,F
+0035A:  BNZ   0366
+0035C:  INCF   00,F
+0035E:  BZ    037A
+00360:  RRCF   01,F
+00362:  RRCF   02,F
+00364:  RRCF   03,F
+00366:  MOVFF  1E,29
+0036A:  MOVF   22,W
+0036C:  XORWF  29,F
+0036E:  BTFSS  29.7
+00370:  BRA    0376
+00372:  BSF    01.7
+00374:  BRA    0382
+00376:  BCF    01.7
+00378:  BRA    0382
+0037A:  CLRF   00
+0037C:  CLRF   01
+0037E:  CLRF   02
+00380:  CLRF   03
+00382:  GOTO   0594 (RETURN)
+00386:  MOVF   1B,W
+00388:  SUBLW  B6
+0038A:  MOVWF  1B
+0038C:  CLRF   03
+0038E:  MOVFF  1C,1F
+00392:  BSF    1C.7
+00394:  BCF    FD8.0
+00396:  RRCF   1C,F
+00398:  RRCF   1D,F
+0039A:  RRCF   1E,F
+0039C:  RRCF   03,F
+0039E:  RRCF   02,F
+003A0:  RRCF   01,F
+003A2:  RRCF   00,F
+003A4:  DECFSZ 1B,F
+003A6:  BRA    0394
+003A8:  BTFSS  1F.7
+003AA:  BRA    03C2
+003AC:  COMF   00,F
+003AE:  COMF   01,F
+003B0:  COMF   02,F
+003B2:  COMF   03,F
+003B4:  INCF   00,F
+003B6:  BTFSC  FD8.2
+003B8:  INCF   01,F
+003BA:  BTFSC  FD8.2
+003BC:  INCF   02,F
+003BE:  BTFSC  FD8.2
+003C0:  INCF   03,F
+003C2:  GOTO   05A6 (RETURN)
+....................  
+.................... #list 
+....................  
+.................... #DEVICE ADC=10  
+.................... #fuses HS,MCLR 
+.................... #use delay(clock=40MHz) 
+*
+000D8:  CLRF   FEA
+000DA:  MOVLW  1C
+000DC:  MOVWF  FE9
+000DE:  MOVF   FEF,W
+000E0:  BZ    00FE
+000E2:  MOVLW  0C
+000E4:  MOVWF  01
+000E6:  CLRF   00
+000E8:  DECFSZ 00,F
+000EA:  BRA    00E8
+000EC:  DECFSZ 01,F
+000EE:  BRA    00E6
+000F0:  MOVLW  F7
+000F2:  MOVWF  00
+000F4:  DECFSZ 00,F
+000F6:  BRA    00F4
+000F8:  BRA    00FA
+000FA:  DECFSZ FEF,F
+000FC:  BRA    00E2
+000FE:  RETURN 0
+....................  
+.................... #define EXP_OUT_ENABLE_7DOAN  PIN_F6   
+.................... #define EXP_OUT_ENABLE_32LED  PIN_B3    
+.................... #define EXP_OUT_ENABLE_BUZZER PIN_F4    
+.................... #define EXP_OUT_CLOCK         PIN_D6    
+.................... #define EXP_OUT_DO            PIN_D4    
+.................... #define G_ALL                 PIN_C5  
+....................  
+.................... #define NUMBER_OF_74595_32LED 4 
+.................... #include <74595_32LED.c> 
+.................... /////////////////////////////////////////////////////////////////////////// 
+.................... ////   Library for a 74595 Expanded Output Chip                        //// 
+.................... ////                                                                   //// 
+.................... ////   Any number of these chips may be connected in serise to get     //// 
+.................... ////   8 additional outputs per chip.  The cost is 3 I/O pins for      //// 
+.................... ////   any number of chips.                                            //// 
+.................... ////                                                                   //// 
+.................... ////   write_expanded_outputs(eo);  Writes the array eo to the chips   //// 
+.................... ////                                                                   //// 
+.................... /////////////////////////////////////////////////////////////////////////// 
+.................... ////        (C) Copyright 1996,2003 Custom Computer Services           //// 
+.................... //// This source code may only be used by licensed users of the CCS C  //// 
+.................... //// compiler.  This source code may only be distributed to other      //// 
+.................... //// licensed users of the CCS C compiler.  No other use, reproduction //// 
+.................... //// or distribution is permitted without written permission.          //// 
+.................... //// Derivative programs created using this software in object code    //// 
+.................... //// form are not restricted in any way.                               //// 
+.................... /////////////////////////////////////////////////////////////////////////// 
+....................  
+.................... #IFNDEF EXP_OUT_ENABLE_32LED 
+....................  
+.................... #define EXP_OUT_ENABLE_32LED  PIN_B0 
+.................... #define EXP_OUT_CLOCK   PIN_B1 
+.................... #define EXP_OUT_DO      PIN_B2 
+.................... #define NUMBER_OF_74595_32LED 4 
+....................  
+.................... #ENDIF 
+....................  
+....................  
+.................... void write_expanded_outputs_32LED(BYTE* eo) { 
+....................   BYTE i; 
+....................  
+....................   output_low(EXP_OUT_CLOCK); 
+*
+0007C:  BCF    F95.6
+0007E:  BCF    F8C.6
+....................   output_low(EXP_OUT_ENABLE_32LED); 
+00080:  BCF    F93.3
+00082:  BCF    F8A.3
+....................  
+....................   for(i=1;i<=NUMBER_OF_74595_32LED*8;++i) {  // Clock out bits from the eo array 
+00084:  MOVLW  01
+00086:  MOVWF  1D
+00088:  MOVF   1D,W
+0008A:  SUBLW  20
+0008C:  BNC   00CE
+....................     if((*(eo+(NUMBER_OF_74595_32LED-1))&0x80)==0) 
+0008E:  MOVLW  03
+00090:  ADDWF  1B,W
+00092:  MOVWF  01
+00094:  MOVLW  00
+00096:  ADDWFC 1C,W
+00098:  MOVWF  03
+0009A:  MOVFF  01,FE9
+0009E:  MOVWF  FEA
+000A0:  MOVF   FEF,W
+000A2:  ANDLW  80
+000A4:  BNZ   00AC
+....................       output_low(EXP_OUT_DO); 
+000A6:  BCF    F95.4
+000A8:  BCF    F8C.4
+000AA:  BRA    00B0
+....................     else 
+....................       output_high(EXP_OUT_DO); 
+000AC:  BCF    F95.4
+000AE:  BSF    F8C.4
+....................    shift_left(eo,NUMBER_OF_74595_32LED,0); 
+000B0:  MOVFF  1C,FEA
+000B4:  MOVFF  1B,FE9
+000B8:  BCF    FD8.0
+000BA:  RLCF   FEF,F
+000BC:  RLCF   FEC,F
+000BE:  RLCF   FEC,F
+000C0:  RLCF   FEC,F
+....................    output_high(EXP_OUT_CLOCK); 
+000C2:  BCF    F95.6
+000C4:  BSF    F8C.6
+....................    output_low(EXP_OUT_CLOCK); 
+000C6:  BCF    F95.6
+000C8:  BCF    F8C.6
+000CA:  INCF   1D,F
+000CC:  BRA    0088
+....................   } 
+....................   output_high(EXP_OUT_ENABLE_32LED); 
+000CE:  BCF    F93.3
+000D0:  BSF    F8A.3
+....................   output_low(EXP_OUT_ENABLE_32LED); 
+000D2:  BCF    F93.3
+000D4:  BCF    F8A.3
+000D6:  RETURN 0
+....................  
+.................... } 
+....................  
+....................  
+.................... #define NUMBER_OF_74595_BUZZER 2 
+.................... #include <74595_BUZZER.c> 
+.................... /////////////////////////////////////////////////////////////////////////// 
+.................... ////   Library for a 74595 Expanded Output Chip                        //// 
+.................... ////                                                                   //// 
+.................... ////   Any number of these chips may be connected in serise to get     //// 
+.................... ////   8 additional outputs per chip.  The cost is 3 I/O pins for      //// 
+.................... ////   any number of chips.                                            //// 
+.................... ////                                                                   //// 
+.................... ////   write_expanded_outputs(eo);  Writes the array eo to the chips   //// 
+.................... ////                                                                   //// 
+.................... /////////////////////////////////////////////////////////////////////////// 
+.................... ////        (C) Copyright 1996,2003 Custom Computer Services           //// 
+.................... //// This source code may only be used by licensed users of the CCS C  //// 
+.................... //// compiler.  This source code may only be distributed to other      //// 
+.................... //// licensed users of the CCS C compiler.  No other use, reproduction //// 
+.................... //// or distribution is permitted without written permission.          //// 
+.................... //// Derivative programs created using this software in object code    //// 
+.................... //// form are not restricted in any way.                               //// 
+.................... /////////////////////////////////////////////////////////////////////////// 
+....................  
+.................... #IFNDEF EXP_OUT_ENABLE_BUZZER 
+....................  
+.................... #define EXP_OUT_ENABLE_BUZZER  PIN_B0 
+.................... #define EXP_OUT_CLOCK   PIN_B1 
+.................... #define EXP_OUT_DO      PIN_B2 
+.................... #define NUMBER_OF_74595_BUZZER 2 
+....................  
+.................... #ENDIF 
+....................  
+....................  
+.................... void write_expanded_outputs_BUZZER(BYTE* eo) { 
+....................   BYTE i; 
+....................  
+....................   output_low(EXP_OUT_CLOCK); 
+*
+00024:  BCF    F95.6
+00026:  BCF    F8C.6
+....................   output_low(EXP_OUT_ENABLE_BUZZER); 
+00028:  BCF    F97.4
+0002A:  BCF    F8E.4
+....................  
+....................   for(i=1;i<=NUMBER_OF_74595_BUZZER*8;++i) {  // Clock out bits from the eo array 
+0002C:  MOVLW  01
+0002E:  MOVWF  1D
+00030:  MOVF   1D,W
+00032:  SUBLW  10
+00034:  BNC   0072
+....................     if((*(eo+(NUMBER_OF_74595_BUZZER-1))&0x80)==0) 
+00036:  MOVLW  01
+00038:  ADDWF  1B,W
+0003A:  MOVWF  01
+0003C:  MOVLW  00
+0003E:  ADDWFC 1C,W
+00040:  MOVWF  03
+00042:  MOVFF  01,FE9
+00046:  MOVWF  FEA
+00048:  MOVF   FEF,W
+0004A:  ANDLW  80
+0004C:  BNZ   0054
+....................       output_low(EXP_OUT_DO); 
+0004E:  BCF    F95.4
+00050:  BCF    F8C.4
+00052:  BRA    0058
+....................     else 
+....................       output_high(EXP_OUT_DO); 
+00054:  BCF    F95.4
+00056:  BSF    F8C.4
+....................    shift_left(eo,NUMBER_OF_74595_BUZZER,0); 
+00058:  MOVFF  1C,FEA
+0005C:  MOVFF  1B,FE9
+00060:  BCF    FD8.0
+00062:  RLCF   FEF,F
+00064:  RLCF   FEC,F
+....................    output_high(EXP_OUT_CLOCK); 
+00066:  BCF    F95.6
+00068:  BSF    F8C.6
+....................    output_low(EXP_OUT_CLOCK); 
+0006A:  BCF    F95.6
+0006C:  BCF    F8C.6
+0006E:  INCF   1D,F
+00070:  BRA    0030
+....................   } 
+....................   output_high(EXP_OUT_ENABLE_BUZZER); 
+00072:  BCF    F97.4
+00074:  BSF    F8E.4
+....................   output_low(EXP_OUT_ENABLE_BUZZER); 
+00076:  BCF    F97.4
+00078:  BCF    F8E.4
+0007A:  RETURN 0
+....................  
+.................... } 
+....................  
+....................  
+.................... #define NUMBER_OF_74595_7DOAN 8 
+.................... #include <74595_7DOAN.c> 
+.................... /////////////////////////////////////////////////////////////////////////// 
+.................... ////   Library for a 74595 Expanded Output Chip                        //// 
+.................... ////                                                                   //// 
+.................... ////   Any number of these chips may be connected in serise to get     //// 
+.................... ////   8 additional outputs per chip.  The cost is 3 I/O pins for      //// 
+.................... ////   any number of chips.                                            //// 
+.................... ////                                                                   //// 
+.................... ////   write_expanded_outputs(eo);  Writes the array eo to the chips   //// 
+.................... ////                                                                   //// 
+.................... /////////////////////////////////////////////////////////////////////////// 
+.................... ////        (C) Copyright 1996,2003 Custom Computer Services           //// 
+.................... //// This source code may only be used by licensed users of the CCS C  //// 
+.................... //// compiler.  This source code may only be distributed to other      //// 
+.................... //// licensed users of the CCS C compiler.  No other use, reproduction //// 
+.................... //// or distribution is permitted without written permission.          //// 
+.................... //// Derivative programs created using this software in object code    //// 
+.................... //// form are not restricted in any way.                               //// 
+.................... /////////////////////////////////////////////////////////////////////////// 
+....................  
+.................... #IFNDEF EXP_OUT_ENABLE_7DOAN 
+....................  
+.................... #define EXP_OUT_ENABLE_7DOAN  PIN_B0 
+.................... #define EXP_OUT_CLOCK   PIN_B1 
+.................... #define EXP_OUT_DO      PIN_B2 
+.................... #define NUMBER_OF_74595 8 
+....................  
+.................... #ENDIF 
+....................  
+....................  
+.................... void write_expanded_outputs_7DOAN(BYTE* eo) { 
+....................   BYTE i; 
+....................  
+....................   output_low(EXP_OUT_CLOCK); 
+*
+0018E:  BCF    F95.6
+00190:  BCF    F8C.6
+....................   output_low(EXP_OUT_ENABLE_7DOAN); 
+00192:  BCF    F97.6
+00194:  BCF    F8E.6
+....................  
+....................   for(i=1;i<=NUMBER_OF_74595_7DOAN*8;++i) {  // Clock out bits from the eo array 
+00196:  MOVLW  01
+00198:  MOVWF  1D
+0019A:  MOVF   1D,W
+0019C:  SUBLW  40
+0019E:  BNC   01E8
+....................     if((*(eo+(NUMBER_OF_74595_7DOAN-1))&0x80)==0) 
+001A0:  MOVLW  07
+001A2:  ADDWF  1B,W
+001A4:  MOVWF  01
+001A6:  MOVLW  00
+001A8:  ADDWFC 1C,W
+001AA:  MOVWF  03
+001AC:  MOVFF  01,FE9
+001B0:  MOVWF  FEA
+001B2:  MOVF   FEF,W
+001B4:  ANDLW  80
+001B6:  BNZ   01BE
+....................       output_low(EXP_OUT_DO); 
+001B8:  BCF    F95.4
+001BA:  BCF    F8C.4
+001BC:  BRA    01C2
+....................     else 
+....................       output_high(EXP_OUT_DO); 
+001BE:  BCF    F95.4
+001C0:  BSF    F8C.4
+....................    shift_left(eo,NUMBER_OF_74595_7DOAN,0); 
+001C2:  MOVFF  1C,FEA
+001C6:  MOVFF  1B,FE9
+001CA:  BCF    FD8.0
+001CC:  RLCF   FEF,F
+001CE:  RLCF   FEC,F
+001D0:  RLCF   FEC,F
+001D2:  RLCF   FEC,F
+001D4:  RLCF   FEC,F
+001D6:  RLCF   FEC,F
+001D8:  RLCF   FEC,F
+001DA:  RLCF   FEC,F
+....................    output_high(EXP_OUT_CLOCK); 
+001DC:  BCF    F95.6
+001DE:  BSF    F8C.6
+....................    output_low(EXP_OUT_CLOCK); 
+001E0:  BCF    F95.6
+001E2:  BCF    F8C.6
+001E4:  INCF   1D,F
+001E6:  BRA    019A
+....................   } 
+....................   output_high(EXP_OUT_ENABLE_7DOAN); 
+001E8:  BCF    F97.6
+001EA:  BSF    F8E.6
+....................   output_low(EXP_OUT_ENABLE_7DOAN); 
+001EC:  BCF    F97.6
+001EE:  BCF    F8E.6
+001F0:  RETURN 0
+....................  
+.................... } 
+....................  
+....................  
+.................... #DEFINE BTN0 PIN_B6 
+.................... #DEFINE BTN1 PIN_F1 
+.................... #DEFINE BTN2 PIN_B4 
+.................... #DEFINE BTN3 PIN_B7 
+.................... #DEFINE RESET PIN_G5 
+....................  
+.................... #define EEPROM  0  
+....................  
+....................  
+.................... CONST UNSIGNED CHAR MA7DOAN[11]={0x3F,0x06,0x5B,0x4F,0x66,0x6D,0x7D,0x07,0x7F,0x6F}; 
+....................  
+....................  
+.................... //-----------------------------------------// 
+.................... UNSIGNED INT8 LED[4]; 
+.................... UNSIGNED INT8 BUZZER[2]; 
+.................... unsigned int8 L7D[8]; 
+.................... UNSIGNED INT32 ND1; 
+.................... UNSIGNED INT32 ND2=30; 
+.................... INT1 S=0; 
+.................... //----------------------------------------- 
+.................... void main()  
+*
+003C6:  CLRF   FF8
+003C8:  BCF    FD0.7
+003CA:  CLRF   19
+003CC:  CLRF   18
+003CE:  CLRF   17
+003D0:  MOVLW  1E
+003D2:  MOVWF  16
+003D4:  BCF    1A.0
+003D6:  MOVF   FC1,W
+003D8:  ANDLW  C0
+003DA:  IORLW  0F
+003DC:  MOVWF  FC1
+003DE:  MOVLW  07
+003E0:  MOVWF  FB4
+.................... { 
+.................... output_low(G_ALL); 
+003E2:  BCF    F94.5
+003E4:  BCF    F8B.5
+.................... OUTPUT_LOW(EXP_OUT_ENABLE_7DOAN); 
+003E6:  BCF    F97.6
+003E8:  BCF    F8E.6
+.................... BUZZER[0] = 0; 
+003EA:  CLRF   08
+.................... BUZZER[1] = 0; 
+003EC:  CLRF   09
+.................... write_expanded_outputs_BUZZER(BUZZER); 
+003EE:  CLRF   1C
+003F0:  MOVLW  08
+003F2:  MOVWF  1B
+003F4:  RCALL  0024
+.................... LED[0]=0; 
+003F6:  CLRF   04
+.................... LED[1]=0; 
+003F8:  CLRF   05
+.................... LED[2]=0; 
+003FA:  CLRF   06
+.................... LED[3]=0; 
+003FC:  CLRF   07
+.................... write_expanded_outputs_32LED(LED); 
+003FE:  CLRF   1C
+00400:  MOVLW  04
+00402:  MOVWF  1B
+00404:  RCALL  007C
+.................... SETUP_TIMER_2(T2_DIV_BY_16,249,1);//T=0.4MS 
+00406:  MOVLW  00
+00408:  IORLW  06
+0040A:  MOVWF  FCA
+0040C:  MOVLW  F9
+0040E:  MOVWF  FCB
+.................... SET_TIMER2(0); 
+00410:  CLRF   FCC
+.................... SETUP_CCP1(CCP_OFF); 
+00412:  MOVLW  F0
+00414:  ANDWF  FBD,F
+.................... OUTPUT_LOW(PIN_C2); 
+00416:  BCF    F94.2
+00418:  BCF    F8B.2
+.................... SETUP_ADC(ADC_CLOCK_DIV_32); 
+0041A:  MOVF   FC0,W
+0041C:  ANDLW  C0
+0041E:  IORLW  02
+00420:  MOVWF  FC0
+00422:  BSF    FC0.7
+00424:  BSF    FC2.0
+.................... SETUP_ADC_PORTS(AN0_TO_AN4|VSS_VDD); 
+00426:  MOVF   FC1,W
+00428:  ANDLW  C0
+0042A:  IORLW  0A
+0042C:  MOVWF  FC1
+.................... while(TRUE) 
+.................... { 
+.................... IF(!INPUT(BTN0)) 
+0042E:  BSF    F93.6
+00430:  BTFSC  F81.6
+00432:  BRA    044A
+.................... { 
+.................... DELAY_MS(50); 
+00434:  MOVLW  32
+00436:  MOVWF  1C
+00438:  RCALL  00D8
+.................... S=~S; 
+0043A:  BTG    1A.0
+.................... WHILE(!INPUT(BTN0)); 
+0043C:  BSF    F93.6
+0043E:  BTFSS  F81.6
+00440:  BRA    043C
+.................... DELAY_MS(50); 
+00442:  MOVLW  32
+00444:  MOVWF  1C
+00446:  RCALL  00D8
+.................... } 
+00448:  BRA    048E
+.................... ELSE IF(!INPUT(BTN1)) 
+0044A:  BSF    F97.1
+0044C:  BTFSC  F85.1
+0044E:  BRA    048E
+.................... { 
+.................... DELAY_MS(50); 
+00450:  MOVLW  32
+00452:  MOVWF  1C
+00454:  RCALL  00D8
+.................... ND2++; 
+00456:  MOVLW  01
+00458:  ADDWF  16,F
+0045A:  BTFSC  FD8.0
+0045C:  INCF   17,F
+0045E:  BTFSC  FD8.2
+00460:  INCF   18,F
+00462:  BTFSC  FD8.2
+00464:  INCF   19,F
+.................... IF(ND2>99) ND2=99;  
+00466:  MOVF   19,F
+00468:  BNZ   0478
+0046A:  MOVF   18,F
+0046C:  BNZ   0478
+0046E:  MOVF   17,F
+00470:  BNZ   0478
+00472:  MOVF   16,W
+00474:  SUBLW  63
+00476:  BC    0482
+00478:  CLRF   19
+0047A:  CLRF   18
+0047C:  CLRF   17
+0047E:  MOVLW  63
+00480:  MOVWF  16
+.................... WHILE(!INPUT(BTN1)); 
+00482:  BSF    F97.1
+00484:  BTFSS  F85.1
+00486:  BRA    0482
+.................... DELAY_MS(50); 
+00488:  MOVLW  32
+0048A:  MOVWF  1C
+0048C:  RCALL  00D8
+.................... } 
+.................... IF(S==0) 
+0048E:  BTFSC  1A.0
+00490:  BRA    0540
+.................... { 
+.................... SETUP_CCP1(CCP_OFF); 
+00492:  MOVLW  F0
+00494:  ANDWF  FBD,F
+.................... OUTPUT_LOW(PIN_C2); 
+00496:  BCF    F94.2
+00498:  BCF    F8B.2
+.................... L7D[0]=0x38; 
+0049A:  MOVLW  38
+0049C:  MOVWF  0A
+.................... L7D[1]=MA7DOAN[ND2%10]; 
+0049E:  BSF    FD8.1
+004A0:  CLRF   FEA
+004A2:  MOVLW  1B
+004A4:  MOVWF  FE9
+004A6:  MOVFF  19,22
+004AA:  MOVFF  18,21
+004AE:  MOVFF  17,20
+004B2:  MOVFF  16,1F
+004B6:  CLRF   26
+004B8:  CLRF   25
+004BA:  CLRF   24
+004BC:  MOVLW  0A
+004BE:  MOVWF  23
+004C0:  RCALL  0100
+004C2:  MOVFF  1E,22
+004C6:  MOVFF  1D,21
+004CA:  MOVFF  1C,20
+004CE:  MOVFF  1B,1F
+004D2:  MOVFF  1C,03
+004D6:  MOVF   1B,W
+004D8:  MOVFF  FF2,23
+004DC:  BCF    FF2.7
+004DE:  RCALL  0004
+004E0:  BTFSC  23.7
+004E2:  BSF    FF2.7
+004E4:  MOVWF  0B
+.................... L7D[2]=MA7DOAN[ND2/10]; 
+004E6:  BCF    FD8.1
+004E8:  MOVFF  19,22
+004EC:  MOVFF  18,21
+004F0:  MOVFF  17,20
+004F4:  MOVFF  16,1F
+004F8:  CLRF   26
+004FA:  CLRF   25
+004FC:  CLRF   24
+004FE:  MOVLW  0A
+00500:  MOVWF  23
+00502:  RCALL  0100
+00504:  MOVFF  03,1E
+00508:  MOVFF  02,1D
+0050C:  MOVFF  01,1C
+00510:  MOVFF  00,1B
+00514:  MOVFF  01,03
+00518:  MOVF   00,W
+0051A:  MOVFF  FF2,1F
+0051E:  BCF    FF2.7
+00520:  RCALL  0004
+00522:  BTFSC  1F.7
+00524:  BSF    FF2.7
+00526:  MOVWF  0C
+.................... WRITE_EXPANDED_OUTPUTS_7DOAN(L7D); 
+00528:  CLRF   1C
+0052A:  MOVLW  0A
+0052C:  MOVWF  1B
+0052E:  RCALL  018E
+.................... DELAY_MS(300); 
+00530:  MOVLW  02
+00532:  MOVWF  1B
+00534:  MOVLW  96
+00536:  MOVWF  1C
+00538:  RCALL  00D8
+0053A:  DECFSZ 1B,F
+0053C:  BRA    0534
+.................... } 
+0053E:  BRA    07BA
+.................... ELSE 
+.................... { 
+.................... SET_ADC_CHANNEL(0); 
+00540:  MOVLW  00
+00542:  MOVWF  01
+00544:  MOVF   FC2,W
+00546:  ANDLW  C3
+00548:  IORWF  01,W
+0054A:  MOVWF  FC2
+.................... DELAY_US(20); 
+0054C:  MOVLW  42
+0054E:  MOVWF  00
+00550:  DECFSZ 00,F
+00552:  BRA    0550
+00554:  NOP   
+.................... ND1=READ_ADC()/2.046; 
+00556:  BSF    FC2.1
+00558:  BTFSC  FC2.1
+0055A:  BRA    0558
+0055C:  MOVFF  FC4,03
+00560:  MOVFF  FC3,1B
+00564:  MOVFF  FC4,1C
+00568:  MOVFF  FC4,1E
+0056C:  MOVFF  FC3,1D
+00570:  BRA    01F2
+00572:  MOVFF  03,20
+00576:  MOVFF  02,1F
+0057A:  MOVFF  01,1E
+0057E:  MOVFF  00,1D
+00582:  MOVLW  AA
+00584:  MOVWF  24
+00586:  MOVLW  F1
+00588:  MOVWF  23
+0058A:  MOVLW  02
+0058C:  MOVWF  22
+0058E:  MOVLW  80
+00590:  MOVWF  21
+00592:  BRA    022A
+00594:  MOVFF  03,1E
+00598:  MOVFF  02,1D
+0059C:  MOVFF  01,1C
+005A0:  MOVFF  00,1B
+005A4:  BRA    0386
+005A6:  MOVFF  03,15
+005AA:  MOVFF  02,14
+005AE:  MOVFF  01,13
+005B2:  MOVFF  00,12
+....................  
+.................... IF(ND1>ND2) 
+005B6:  MOVF   19,W
+005B8:  SUBWF  15,W
+005BA:  BTFSS  FD8.0
+005BC:  BRA    06D6
+005BE:  BNZ   05DC
+005C0:  MOVF   18,W
+005C2:  SUBWF  14,W
+005C4:  BTFSS  FD8.0
+005C6:  BRA    06D6
+005C8:  BNZ   05DC
+005CA:  MOVF   17,W
+005CC:  SUBWF  13,W
+005CE:  BTFSS  FD8.0
+005D0:  BRA    06D6
+005D2:  BNZ   05DC
+005D4:  MOVF   12,W
+005D6:  SUBWF  16,W
+005D8:  BTFSC  FD8.0
+005DA:  BRA    06D6
+.................... { 
+.................... SETUP_CCP1(CCP_PWM); 
+005DC:  BCF    F94.2
+005DE:  BCF    F8B.2
+005E0:  MOVLW  0C
+005E2:  MOVWF  FBD
+005E4:  CLRF   F79
+005E6:  CLRF   FB6
+.................... SET_PWM1_DUTY((INT16) 500);  
+005E8:  MOVLW  7D
+005EA:  MOVWF  FBE
+005EC:  MOVF   FBD,W
+005EE:  ANDLW  CF
+005F0:  MOVWF  FBD
+.................... L7D[1]=MA7DOAN[ND1%10]; 
+005F2:  BSF    FD8.1
+005F4:  CLRF   FEA
+005F6:  MOVLW  1B
+005F8:  MOVWF  FE9
+005FA:  MOVFF  15,22
+005FE:  MOVFF  14,21
+00602:  MOVFF  13,20
+00606:  MOVFF  12,1F
+0060A:  CLRF   26
+0060C:  CLRF   25
+0060E:  CLRF   24
+00610:  MOVLW  0A
+00612:  MOVWF  23
+00614:  RCALL  0100
+00616:  MOVFF  1E,22
+0061A:  MOVFF  1D,21
+0061E:  MOVFF  1C,20
+00622:  MOVFF  1B,1F
+00626:  MOVFF  1C,03
+0062A:  MOVF   1B,W
+0062C:  MOVFF  FF2,23
+00630:  BCF    FF2.7
+00632:  RCALL  0004
+00634:  BTFSC  23.7
+00636:  BSF    FF2.7
+00638:  MOVWF  0B
+.................... L7D[2]=MA7DOAN[ND1/10]; 
+0063A:  BCF    FD8.1
+0063C:  MOVFF  15,22
+00640:  MOVFF  14,21
+00644:  MOVFF  13,20
+00648:  MOVFF  12,1F
+0064C:  CLRF   26
+0064E:  CLRF   25
+00650:  CLRF   24
+00652:  MOVLW  0A
+00654:  MOVWF  23
+00656:  RCALL  0100
+00658:  MOVFF  03,1E
+0065C:  MOVFF  02,1D
+00660:  MOVFF  01,1C
+00664:  MOVFF  00,1B
+00668:  MOVFF  01,03
+0066C:  MOVF   00,W
+0066E:  MOVFF  FF2,1F
+00672:  BCF    FF2.7
+00674:  RCALL  0004
+00676:  BTFSC  1F.7
+00678:  BSF    FF2.7
+0067A:  MOVWF  0C
+....................  
+.................... L7D[0]=0x76; 
+0067C:  MOVLW  76
+0067E:  MOVWF  0A
+.................... LED[0]=0X01; 
+00680:  MOVLW  01
+00682:  MOVWF  04
+.................... BUZZER[1]=0B00100000; 
+00684:  MOVLW  20
+00686:  MOVWF  09
+.................... write_expanded_outputs_BUZZER(BUZZER); 
+00688:  CLRF   1C
+0068A:  MOVLW  08
+0068C:  MOVWF  1B
+0068E:  RCALL  0024
+.................... WRITE_EXPANDED_OUTPUTS_7DOAN(L7D); 
+00690:  CLRF   1C
+00692:  MOVLW  0A
+00694:  MOVWF  1B
+00696:  RCALL  018E
+.................... write_expanded_outputs_32LED(LED); 
+00698:  CLRF   1C
+0069A:  MOVLW  04
+0069C:  MOVWF  1B
+0069E:  RCALL  007C
+.................... DELAY_MS(300); 
+006A0:  MOVLW  02
+006A2:  MOVWF  1B
+006A4:  MOVLW  96
+006A6:  MOVWF  1C
+006A8:  RCALL  00D8
+006AA:  DECFSZ 1B,F
+006AC:  BRA    06A4
+....................  
+.................... L7D[1]=0; 
+006AE:  CLRF   0B
+.................... L7D[2]=0; 
+006B0:  CLRF   0C
+.................... L7D[0]=0; 
+006B2:  CLRF   0A
+.................... LED[0]=0; 
+006B4:  CLRF   04
+.................... WRITE_EXPANDED_OUTPUTS_7DOAN(L7D); 
+006B6:  CLRF   1C
+006B8:  MOVLW  0A
+006BA:  MOVWF  1B
+006BC:  RCALL  018E
+.................... write_expanded_outputs_32LED(LED); 
+006BE:  CLRF   1C
+006C0:  MOVLW  04
+006C2:  MOVWF  1B
+006C4:  RCALL  007C
+.................... DELAY_MS(300); 
+006C6:  MOVLW  02
+006C8:  MOVWF  1B
+006CA:  MOVLW  96
+006CC:  MOVWF  1C
+006CE:  RCALL  00D8
+006D0:  DECFSZ 1B,F
+006D2:  BRA    06CA
+.................... } 
+006D4:  BRA    07BA
+.................... ELSE IF(ND1<=ND2) 
+006D6:  MOVF   15,W
+006D8:  SUBWF  19,W
+006DA:  BTFSS  FD8.0
+006DC:  BRA    07BA
+006DE:  BNZ   06F6
+006E0:  MOVF   14,W
+006E2:  SUBWF  18,W
+006E4:  BNC   07BA
+006E6:  BNZ   06F6
+006E8:  MOVF   13,W
+006EA:  SUBWF  17,W
+006EC:  BNC   07BA
+006EE:  BNZ   06F6
+006F0:  MOVF   12,W
+006F2:  SUBWF  16,W
+006F4:  BNC   07BA
+.................... { 
+.................... SETUP_CCP1(CCP_PWM); 
+006F6:  BCF    F94.2
+006F8:  BCF    F8B.2
+006FA:  MOVLW  0C
+006FC:  MOVWF  FBD
+006FE:  CLRF   F79
+00700:  CLRF   FB6
+.................... SET_PWM1_DUTY((INT16) 300);  
+00702:  MOVLW  4B
+00704:  MOVWF  FBE
+00706:  MOVF   FBD,W
+00708:  ANDLW  CF
+0070A:  MOVWF  FBD
+.................... L7D[1]=MA7DOAN[ND1%10]; 
+0070C:  BSF    FD8.1
+0070E:  CLRF   FEA
+00710:  MOVLW  1B
+00712:  MOVWF  FE9
+00714:  MOVFF  15,22
+00718:  MOVFF  14,21
+0071C:  MOVFF  13,20
+00720:  MOVFF  12,1F
+00724:  CLRF   26
+00726:  CLRF   25
+00728:  CLRF   24
+0072A:  MOVLW  0A
+0072C:  MOVWF  23
+0072E:  RCALL  0100
+00730:  MOVFF  1E,22
+00734:  MOVFF  1D,21
+00738:  MOVFF  1C,20
+0073C:  MOVFF  1B,1F
+00740:  MOVFF  1C,03
+00744:  MOVF   1B,W
+00746:  MOVFF  FF2,23
+0074A:  BCF    FF2.7
+0074C:  RCALL  0004
+0074E:  BTFSC  23.7
+00750:  BSF    FF2.7
+00752:  MOVWF  0B
+.................... L7D[2]=MA7DOAN[ND1/10]; 
+00754:  BCF    FD8.1
+00756:  MOVFF  15,22
+0075A:  MOVFF  14,21
+0075E:  MOVFF  13,20
+00762:  MOVFF  12,1F
+00766:  CLRF   26
+00768:  CLRF   25
+0076A:  CLRF   24
+0076C:  MOVLW  0A
+0076E:  MOVWF  23
+00770:  RCALL  0100
+00772:  MOVFF  03,1E
+00776:  MOVFF  02,1D
+0077A:  MOVFF  01,1C
+0077E:  MOVFF  00,1B
+00782:  MOVFF  01,03
+00786:  MOVF   00,W
+00788:  MOVFF  FF2,1F
+0078C:  BCF    FF2.7
+0078E:  RCALL  0004
+00790:  BTFSC  1F.7
+00792:  BSF    FF2.7
+00794:  MOVWF  0C
+.................... L7D[0]=0x39; 
+00796:  MOVLW  39
+00798:  MOVWF  0A
+.................... BUZZER[1]=0; 
+0079A:  CLRF   09
+.................... write_expanded_outputs_BUZZER(BUZZER); 
+0079C:  CLRF   1C
+0079E:  MOVLW  08
+007A0:  MOVWF  1B
+007A2:  RCALL  0024
+.................... WRITE_EXPANDED_OUTPUTS_7DOAN(L7D); 
+007A4:  CLRF   1C
+007A6:  MOVLW  0A
+007A8:  MOVWF  1B
+007AA:  RCALL  018E
+.................... DELAY_MS(300); 
+007AC:  MOVLW  02
+007AE:  MOVWF  1B
+007B0:  MOVLW  96
+007B2:  MOVWF  1C
+007B4:  RCALL  00D8
+007B6:  DECFSZ 1B,F
+007B8:  BRA    07B0
+.................... } 
+.................... } 
+007BA:  BRA    042E
+.................... } 
+.................... } 
+....................  
+007BC:  SLEEP 
+
+Configuration Fuses:
+   Word  1: C200   HS FCMEN IESO
+   Word  2: 1E1E   PUT BROWNOUT BORV21 NOWDT WDT32768
+   Word  3: 8503   CCP2C1 LPT1OSC MCLR
+   Word  4: 00B1   STVREN NOLVP NOXINST NODEBUG
+   Word  5: C0FF   NOPROTECT NOCPB NOCPD
+   Word  6: E0FF   NOWRT NOWRTC NOWRTB NOWRTD
+   Word  7: 40FF   NOEBTR NOEBTRB

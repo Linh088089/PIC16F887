@@ -1,0 +1,336 @@
+CCS PCH C Compiler, Version 5.051, 43599               03-Thg9-25 07:58
+
+               Filename:   D:\CCS\TT VXL\DAY2\CODE TH\SangDanD1-D32.lst
+
+               ROM used:   386 bytes (0%)
+                           Largest free fragment is 65536
+               RAM used:   18 (0%) at main() level
+                           22 (1%) worst case
+               Stack used: 1 locations
+               Stack size: 31
+
+*
+00000:  GOTO   0088
+.................... #include <18F6722.h> 
+.................... //////////// Standard Header file for the PIC18F6722 device //////////////// 
+.................... /////////////////////////////////////////////////////////////////////////// 
+.................... ////        (C) Copyright 1996, 2014 Custom Computer Services          //// 
+.................... //// This source code may only be used by licensed users of the CCS C  //// 
+.................... //// compiler.  This source code may only be distributed to other      //// 
+.................... //// licensed users of the CCS C compiler.  No other use, reproduction //// 
+.................... //// or distribution is permitted without written permission.          //// 
+.................... //// Derivative programs created using this software in object code    //// 
+.................... //// form are not restricted in any way.                               //// 
+.................... /////////////////////////////////////////////////////////////////////////// 
+.................... #device PIC18F6722 
+....................  
+.................... #list 
+....................  
+.................... #fuses HS,MCLR 
+....................  
+.................... #use delay(clock=40MHz) 
+*
+00060:  CLRF   FEA
+00062:  MOVLW  12
+00064:  MOVWF  FE9
+00066:  MOVF   FEF,W
+00068:  BZ    0086
+0006A:  MOVLW  0C
+0006C:  MOVWF  01
+0006E:  CLRF   00
+00070:  DECFSZ 00,F
+00072:  BRA    0070
+00074:  DECFSZ 01,F
+00076:  BRA    006E
+00078:  MOVLW  F7
+0007A:  MOVWF  00
+0007C:  DECFSZ 00,F
+0007E:  BRA    007C
+00080:  BRA    0082
+00082:  DECFSZ FEF,F
+00084:  BRA    006A
+00086:  RETURN 0
+.................... #define EXP_OUT_ENABLE        PIN_B3   //MBI_LE0 
+.................... #define EXP_OUT_CLOCK         PIN_D6   //MBI_SCK 
+.................... #define EXP_OUT_DO            PIN_D4   //MBI_SDI 
+.................... #define G_ALL                 PIN_C5   //MBI_OE 
+....................  
+.................... #define NUMBER_OF_74595 4 
+.................... #include <74595.c> 
+.................... /////////////////////////////////////////////////////////////////////////// 
+.................... ////   Library for a 74595 Expanded Output Chip                        //// 
+.................... ////                                                                   //// 
+.................... ////   Any number of these chips may be connected in serise to get     //// 
+.................... ////   8 additional outputs per chip.  The cost is 3 I/O pins for      //// 
+.................... ////   any number of chips.                                            //// 
+.................... ////                                                                   //// 
+.................... ////   write_expanded_outputs(eo);  Writes the array eo to the chips   //// 
+.................... ////                                                                   //// 
+.................... /////////////////////////////////////////////////////////////////////////// 
+.................... ////        (C) Copyright 1996,2003 Custom Computer Services           //// 
+.................... //// This source code may only be used by licensed users of the CCS C  //// 
+.................... //// compiler.  This source code may only be distributed to other      //// 
+.................... //// licensed users of the CCS C compiler.  No other use, reproduction //// 
+.................... //// or distribution is permitted without written permission.          //// 
+.................... //// Derivative programs created using this software in object code    //// 
+.................... //// form are not restricted in any way.                               //// 
+.................... /////////////////////////////////////////////////////////////////////////// 
+....................  
+.................... #IFNDEF EXP_OUT_ENABLE 
+....................  
+.................... #define EXP_OUT_ENABLE  PIN_B0 
+.................... #define EXP_OUT_CLOCK   PIN_B1 
+.................... #define EXP_OUT_DO      PIN_B2 
+.................... #define NUMBER_OF_74595 1 
+....................  
+.................... #ENDIF 
+....................  
+....................  
+.................... void write_expanded_outputs(BYTE* eo) { 
+....................   BYTE i; 
+....................  
+....................   output_low(EXP_OUT_CLOCK); 
+*
+00004:  BCF    F95.6
+00006:  BCF    F8C.6
+....................   output_low(EXP_OUT_ENABLE); 
+00008:  BCF    F93.3
+0000A:  BCF    F8A.3
+....................  
+....................   for(i=1;i<=NUMBER_OF_74595*8;++i) {  // Clock out bits from the eo array 
+0000C:  MOVLW  01
+0000E:  MOVWF  14
+00010:  MOVF   14,W
+00012:  SUBLW  20
+00014:  BNC   0056
+....................     if((*(eo+(NUMBER_OF_74595-1))&0x80)==0) 
+00016:  MOVLW  03
+00018:  ADDWF  12,W
+0001A:  MOVWF  01
+0001C:  MOVLW  00
+0001E:  ADDWFC 13,W
+00020:  MOVWF  03
+00022:  MOVFF  01,FE9
+00026:  MOVWF  FEA
+00028:  MOVF   FEF,W
+0002A:  ANDLW  80
+0002C:  BNZ   0034
+....................       output_low(EXP_OUT_DO); 
+0002E:  BCF    F95.4
+00030:  BCF    F8C.4
+00032:  BRA    0038
+....................     else 
+....................       output_high(EXP_OUT_DO); 
+00034:  BCF    F95.4
+00036:  BSF    F8C.4
+....................    shift_left(eo,NUMBER_OF_74595,0); 
+00038:  MOVFF  13,FEA
+0003C:  MOVFF  12,FE9
+00040:  BCF    FD8.0
+00042:  RLCF   FEF,F
+00044:  RLCF   FEC,F
+00046:  RLCF   FEC,F
+00048:  RLCF   FEC,F
+....................    output_high(EXP_OUT_CLOCK); 
+0004A:  BCF    F95.6
+0004C:  BSF    F8C.6
+....................    output_low(EXP_OUT_CLOCK); 
+0004E:  BCF    F95.6
+00050:  BCF    F8C.6
+00052:  INCF   14,F
+00054:  BRA    0010
+....................   } 
+....................   output_high(EXP_OUT_ENABLE); 
+00056:  BCF    F93.3
+00058:  BSF    F8A.3
+....................   output_low(EXP_OUT_ENABLE); 
+0005A:  BCF    F93.3
+0005C:  BCF    F8A.3
+0005E:  RETURN 0
+....................  
+.................... } 
+....................  
+....................  
+.................... unsigned int8 varCode[4]; 
+.................... unsigned int8 varCount; 
+.................... unsigned int8 arySD[9]={0b00000000, 
+....................                         0b00000001, 
+....................                         0b00000011, 
+....................                         0b00000111, 
+....................                         0b00001111, 
+....................                         0b00011111, 
+....................                         0b00111111, 
+....................                         0b01111111, 
+....................                         0b11111111}; 
+.................... void main()  
+*
+00088:  CLRF   FF8
+0008A:  BCF    FD0.7
+0008C:  MOVF   FC1,W
+0008E:  ANDLW  C0
+00090:  IORLW  0F
+00092:  MOVWF  FC1
+00094:  MOVLW  07
+00096:  MOVWF  FB4
+00098:  CLRF   09
+0009A:  MOVLW  01
+0009C:  MOVWF  0A
+0009E:  MOVLW  03
+000A0:  MOVWF  0B
+000A2:  MOVLW  07
+000A4:  MOVWF  0C
+000A6:  MOVLW  0F
+000A8:  MOVWF  0D
+000AA:  MOVLW  1F
+000AC:  MOVWF  0E
+000AE:  MOVLW  3F
+000B0:  MOVWF  0F
+000B2:  MOVLW  7F
+000B4:  MOVWF  10
+000B6:  SETF   11
+.................... { 
+.................... output_low(G_ALL); 
+000B8:  BCF    F94.5
+000BA:  BCF    F8B.5
+.................... while(TRUE) 
+.................... { 
+.................... for(varCount=0;varCount<9;varCount++) 
+000BC:  CLRF   08
+000BE:  MOVF   08,W
+000C0:  SUBLW  08
+000C2:  BNC   00EE
+.................... { 
+.................... varCode[0]=arySD[varCount]; 
+000C4:  CLRF   03
+000C6:  MOVF   08,W
+000C8:  ADDLW  09
+000CA:  MOVWF  FE9
+000CC:  MOVLW  00
+000CE:  ADDWFC 03,W
+000D0:  MOVWF  FEA
+000D2:  MOVFF  FEF,04
+.................... varCode[1]=0b00000000; 
+000D6:  CLRF   05
+.................... varCode[2]=0b00000000; 
+000D8:  CLRF   06
+.................... varCode[3]=0b00000000; 
+000DA:  CLRF   07
+.................... write_expanded_outputs(varCode); 
+000DC:  CLRF   13
+000DE:  MOVLW  04
+000E0:  MOVWF  12
+000E2:  RCALL  0004
+.................... delay_ms(200); 
+000E4:  MOVLW  C8
+000E6:  MOVWF  12
+000E8:  RCALL  0060
+000EA:  INCF   08,F
+000EC:  BRA    00BE
+.................... } 
+....................  
+.................... for(varCount=0;varCount<9;varCount++) 
+000EE:  CLRF   08
+000F0:  MOVF   08,W
+000F2:  SUBLW  08
+000F4:  BNC   011C
+.................... { 
+.................... varCode[0]=0b11111111; 
+000F6:  SETF   04
+.................... varCode[1]=arySD[varCount]; 
+000F8:  CLRF   03
+000FA:  MOVF   08,W
+000FC:  ADDLW  09
+000FE:  MOVWF  FE9
+00100:  MOVLW  00
+00102:  ADDWFC 03,W
+00104:  MOVWF  FEA
+00106:  MOVFF  FEF,05
+.................... write_expanded_outputs(varCode); 
+0010A:  CLRF   13
+0010C:  MOVLW  04
+0010E:  MOVWF  12
+00110:  RCALL  0004
+.................... delay_ms(200); 
+00112:  MOVLW  C8
+00114:  MOVWF  12
+00116:  RCALL  0060
+00118:  INCF   08,F
+0011A:  BRA    00F0
+.................... } 
+.................... for(varCount=0;varCount<9;varCount++) 
+0011C:  CLRF   08
+0011E:  MOVF   08,W
+00120:  SUBLW  08
+00122:  BNC   014C
+.................... { 
+.................... varCode[0]=0b11111111; 
+00124:  SETF   04
+.................... varCode[1]=0b11111111; 
+00126:  SETF   05
+.................... varCode[2]=arySD[varCount]; 
+00128:  CLRF   03
+0012A:  MOVF   08,W
+0012C:  ADDLW  09
+0012E:  MOVWF  FE9
+00130:  MOVLW  00
+00132:  ADDWFC 03,W
+00134:  MOVWF  FEA
+00136:  MOVFF  FEF,06
+.................... write_expanded_outputs(varCode); 
+0013A:  CLRF   13
+0013C:  MOVLW  04
+0013E:  MOVWF  12
+00140:  RCALL  0004
+.................... delay_ms(200); 
+00142:  MOVLW  C8
+00144:  MOVWF  12
+00146:  RCALL  0060
+00148:  INCF   08,F
+0014A:  BRA    011E
+.................... } 
+.................... for(varCount=0;varCount<9;varCount++) 
+0014C:  CLRF   08
+0014E:  MOVF   08,W
+00150:  SUBLW  08
+00152:  BNC   017E
+.................... { 
+.................... varCode[0]=0b11111111; 
+00154:  SETF   04
+.................... varCode[1]=0b11111111; 
+00156:  SETF   05
+.................... varCode[2]=0b11111111; 
+00158:  SETF   06
+.................... varCode[3]=arySD[varCount]; 
+0015A:  CLRF   03
+0015C:  MOVF   08,W
+0015E:  ADDLW  09
+00160:  MOVWF  FE9
+00162:  MOVLW  00
+00164:  ADDWFC 03,W
+00166:  MOVWF  FEA
+00168:  MOVFF  FEF,07
+.................... write_expanded_outputs(varCode); 
+0016C:  CLRF   13
+0016E:  MOVLW  04
+00170:  MOVWF  12
+00172:  RCALL  0004
+.................... delay_ms(200); 
+00174:  MOVLW  C8
+00176:  MOVWF  12
+00178:  RCALL  0060
+0017A:  INCF   08,F
+0017C:  BRA    014E
+.................... } 
+0017E:  BRA    00BC
+.................... } 
+.................... } 
+00180:  SLEEP 
+
+Configuration Fuses:
+   Word  1: C200   HS FCMEN IESO
+   Word  2: 1E1E   PUT BROWNOUT BORV21 NOWDT WDT32768
+   Word  3: 8503   CCP2C1 LPT1OSC MCLR
+   Word  4: 00B1   STVREN NOLVP NOXINST NODEBUG
+   Word  5: C0FF   NOPROTECT NOCPB NOCPD
+   Word  6: E0FF   NOWRT NOWRTC NOWRTB NOWRTD
+   Word  7: 40FF   NOEBTR NOEBTRB

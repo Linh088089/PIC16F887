@@ -1,0 +1,2949 @@
+CCS PCH C Compiler, Version 5.015, 5967               15-Thg10-25 13:48
+
+               Filename:   D:\CCS\TT VXL\TUHOC\CK.lst
+
+               ROM used:   1504 bytes (1%)
+                           Largest free fragment is 65536
+               RAM used:   35 (1%) at main() level
+                           51 (1%) worst case
+               Stack used: 2 locations
+               Stack size: 31
+
+*
+00000:  GOTO   0320
+.................... #include <18F6722.H> 
+.................... //////////// Standard Header file for the PIC18F6722 device //////////////// 
+.................... /////////////////////////////////////////////////////////////////////////// 
+.................... ////        (C) Copyright 1996, 2013 Custom Computer Services          //// 
+.................... //// This source code may only be used by licensed users of the CCS C  //// 
+.................... //// compiler.  This source code may only be distributed to other      //// 
+.................... //// licensed users of the CCS C compiler.  No other use, reproduction //// 
+.................... //// or distribution is permitted without written permission.          //// 
+.................... //// Derivative programs created using this software in object code    //// 
+.................... //// form are not restricted in any way.                               //// 
+.................... /////////////////////////////////////////////////////////////////////////// 
+.................... #device PIC18F6722 
+00004:  CLRF   FF7
+00006:  ADDLW  18
+00008:  MOVWF  FF6
+0000A:  MOVLW  00
+0000C:  ADDWFC FF7,F
+0000E:  MOVLW  00
+00010:  MOVWF  FF8
+00012:  TBLRD*+
+00014:  MOVF   FF5,W
+00016:  RETURN 0
+00018:  DATA 3F,06
+0001A:  DATA 5B,4F
+0001C:  DATA 66,6D
+0001E:  DATA 7D,07
+00020:  DATA 7F,6F
+00022:  DATA 79,3D
+00024:  DATA 3F,40
+00026:  DATA 00,00
+*
+001FE:  CLRF   2D
+00200:  CLRF   2E
+00202:  MOVLW  01
+00204:  MOVWF  2F
+00206:  CLRF   FDA
+00208:  CLRF   FD9
+0020A:  CLRF   32
+0020C:  MOVLW  25
+0020E:  MOVWF  31
+00210:  CLRF   FEA
+00212:  MOVLW  29
+00214:  MOVWF  FE9
+00216:  MOVFF  32,FE2
+0021A:  MOVFF  31,FE1
+0021E:  MOVFF  2F,30
+00222:  BCF    FD8.0
+00224:  MOVF   FE5,W
+00226:  MULWF  FEE
+00228:  MOVF   FF3,W
+0022A:  ADDWFC 2D,F
+0022C:  MOVF   FF4,W
+0022E:  ADDWFC 2E,F
+00230:  DECFSZ 30,F
+00232:  BRA    0222
+00234:  MOVFF  2D,FDE
+00238:  MOVFF  2E,2D
+0023C:  CLRF   2E
+0023E:  BTFSC  FD8.0
+00240:  INCF   2E,F
+00242:  INCF   31,F
+00244:  BTFSC  FD8.2
+00246:  INCF   32,F
+00248:  INCF   2F,F
+0024A:  MOVF   2F,W
+0024C:  SUBLW  05
+0024E:  BNZ   0210
+00250:  GOTO   02B8 (RETURN)
+00254:  CLRF   01
+00256:  CLRF   02
+00258:  CLRF   00
+0025A:  CLRF   03
+0025C:  MOVF   2B,W
+0025E:  BNZ   0264
+00260:  MOVF   2A,W
+00262:  BZ    0294
+00264:  MOVLW  10
+00266:  MOVWF  2C
+00268:  BCF    FD8.0
+0026A:  RLCF   28,F
+0026C:  RLCF   29,F
+0026E:  RLCF   00,F
+00270:  RLCF   03,F
+00272:  MOVF   2B,W
+00274:  SUBWF  03,W
+00276:  BNZ   027C
+00278:  MOVF   2A,W
+0027A:  SUBWF  00,W
+0027C:  BNC   028C
+0027E:  MOVF   2A,W
+00280:  SUBWF  00,F
+00282:  BTFSS  FD8.0
+00284:  DECF   03,F
+00286:  MOVF   2B,W
+00288:  SUBWF  03,F
+0028A:  BSF    FD8.0
+0028C:  RLCF   01,F
+0028E:  RLCF   02,F
+00290:  DECFSZ 2C,F
+00292:  BRA    0268
+00294:  RETURN 0
+*
+00300:  MOVF   27,W
+00302:  MULWF  29
+00304:  MOVFF  FF3,01
+00308:  MOVFF  FF4,00
+0030C:  MULWF  2A
+0030E:  MOVF   FF3,W
+00310:  ADDWF  00,F
+00312:  MOVF   28,W
+00314:  MULWF  29
+00316:  MOVF   FF3,W
+00318:  ADDWFC 00,W
+0031A:  MOVWF  02
+0031C:  GOTO   0428 (RETURN)
+....................  
+.................... #list 
+....................  
+.................... #DEVICE ADC=10 
+.................... #include <STDLIB.H> 
+.................... /////////////////////////////////////////////////////////////////////////// 
+.................... ////        (C) Copyright 1996,2007 Custom Computer Services           //// 
+.................... //// This source code may only be used by licensed users of the CCS C  //// 
+.................... //// compiler.  This source code may only be distributed to other      //// 
+.................... //// licensed users of the CCS C compiler.  No other use, reproduction //// 
+.................... //// or distribution is permitted without written permission.          //// 
+.................... //// Derivative programs created using this software in object code    //// 
+.................... //// form are not restricted in any way.                               //// 
+.................... /////////////////////////////////////////////////////////////////////////// 
+....................  
+.................... #ifndef _STDLIB 
+.................... #define _STDLIB 
+....................  
+.................... //--------------------------------------------------------------------------- 
+.................... // Definitions and types 
+.................... //--------------------------------------------------------------------------- 
+....................  
+.................... #ifndef RAND_MAX 
+.................... #define RAND_MAX  32767    // The value of which is the maximum value 
+....................                            // ... returned by the rand function 
+.................... #endif 
+....................  
+....................  
+.................... #IF (sizeof(int16*)>1) 
+.................... #DEFINE LONG_POINTERS 1 
+.................... #ELSE  
+.................... #DEFINE LONG_POINTERS 0 
+.................... #ENDIF 
+....................  
+.................... typedef struct { 
+....................    signed int quot; 
+....................    signed int rem; 
+.................... } div_t; 
+....................  
+.................... typedef struct { 
+....................    signed long quot; 
+....................    signed long rem; 
+.................... } ldiv_t; 
+....................  
+.................... #include <stddef.h> 
+.................... /////////////////////////////////////////////////////////////////////////// 
+.................... ////        (C) Copyright 1996,2003 Custom Computer Services           //// 
+.................... //// This source code may only be used by licensed users of the CCS C  //// 
+.................... //// compiler.  This source code may only be distributed to other      //// 
+.................... //// licensed users of the CCS C compiler.  No other use, reproduction //// 
+.................... //// or distribution is permitted without written permission.          //// 
+.................... //// Derivative programs created using this software in object code    //// 
+.................... //// form are not restricted in any way.                               //// 
+.................... /////////////////////////////////////////////////////////////////////////// 
+....................  
+.................... #ifndef _STDDEF 
+....................  
+.................... #define _STDDEF 
+....................  
+.................... #if sizeof(unsigned int8 *)==1 
+.................... #define ptrdiff_t unsigned int8 
+.................... #else 
+.................... #define ptrdiff_t unsigned int16 
+.................... #endif 
+....................  
+.................... #if defined(__PCB__) 
+.................... #define size_t unsigned int8 
+.................... #else 
+.................... #define size_t unsigned int16 
+.................... #endif 
+.................... #define wchar_t char 
+.................... #define NULL 0 
+....................  
+.................... #define offsetof(s,f) (offsetofbit(s,f)/8) 
+....................  
+.................... #endif 
+....................  
+....................  
+.................... //--------------------------------------------------------------------------- 
+.................... // String conversion functions 
+.................... //--------------------------------------------------------------------------- 
+....................  
+.................... /* Standard template: signed int  atoi(char * s) 
+....................  * converts the initial portion of the string s to a signed int 
+....................  * returns the converted value if any, 0 otherwise 
+....................  */ 
+.................... signed int atoi(char *s); 
+....................  
+.................... /* Syntax: signed int32  atoi32(char * s) 
+....................    converts the initial portion of the string s to a signed int32 
+....................    returns the converted value if any, 0 otherwise*/ 
+.................... #if (sizeof(long)==4) 
+....................  #define atoi32(s) atol(s) 
+.................... #else  
+....................  signed int32 atoi32(char *s); 
+.................... #endif 
+....................  
+.................... #if defined(__PCD__) 
+.................... // The following functions only work on the 24 bit compiler 
+.................... // for the 30F, 33F, 24F and 24H parts 
+.................... /* Syntax: signed int48  atoi48(char * s) 
+....................    converts the initial portion of the string s to a signed int48 
+....................    returns the converted value if any, 0 otherwise*/ 
+....................     
+.................... signed int48 atoi48(char *s); 
+....................  
+.................... /* Syntax: signed int64  atoi64(char * s) 
+....................    converts the initial portion of the string s to a signed int64 
+....................    returns the converted value if any, 0 otherwise*/ 
+.................... signed int64 atoi64(char *s); 
+.................... #endif 
+....................  
+.................... /* Syntax: char *  itoa(signed int32 num, int8 base, char * s) 
+....................    converts the signed int32 to a string and 
+....................    returns the converted value if any, 0 otherwise*/ 
+.................... char * itoa(signed int32 num, unsigned int base, char * s); 
+....................  
+.................... /* Standard template: signed int16  atol(char * s) 
+....................  * converts the initial portion of the string s to a signed int16 
+....................  * returns the converted value if any, 0 otherwise 
+....................  */ 
+.................... signed long atol(char *s); 
+....................  
+.................... /* Standard template: int16 strtoul(char * s,char *endptr,signed int base) 
+....................  * converts the initial portion of the string s, represented as an 
+....................  * integral value of radix base  to a signed long. 
+....................  * Returns the converted value if any, 0 otherwise 
+....................  * the final string is returned in the endptr, if endptr is not null 
+....................  */ 
+.................... signed long strtol(char *s,char *endptr, signed int base); 
+....................  
+.................... /* Standard template: int16 strtoul(char * s,char *endptr,signed int base) 
+....................  * converts the initial portion of the string s, represented as an 
+....................  * integral value of radix base to a unsigned long. 
+....................  * returns the converted value if any, 0 otherwise 
+....................  * the final string is returned in the endptr, if endptr is not null 
+....................  */ 
+.................... unsigned long strtoul(char *s,char *endptr, signed int base); 
+....................  
+.................... /* Standart template: float strtof(char * s,char *endptr) 
+....................                       float48 strtof48(char *s,char *endptr); 
+....................                       float64 strtod(char *s,char *endptr); 
+....................  * converts the initial portion of the string s to a float32, float48 or float64, 
+....................  * returns the converted value if any, 0 otherwise 
+....................  * the final string is returned in the endptr, if endptr is not null                    
+.................... */ 
+.................... float strtof(char *s,char *endptr); 
+.................... #if defined(__PCD__) 
+.................... float48 strtof48(char *s,char *endptr); 
+.................... float64 strtod(char *s,char *endptr); 
+.................... #else 
+.................... //provided for compatibility 
+.................... #define strtof48(s, e) strtof(s, e) 
+.................... #define strtod(s, e) strtof(s, e) 
+.................... #endif 
+....................  
+.................... /* Standard template: float32 atof(char * s) 
+....................  * converts the initial portion of the string s to a float. 
+....................  * returns the converted value if any, 0 otherwise 
+....................  */ 
+.................... #define atof(s)   strtof(s, 0) 
+....................  
+.................... #if defined(__PCD__) 
+.................... // The following functions only work on the 24 bit compiler 
+.................... // for the 30F, 33F, 24F and 24H parts 
+....................  
+.................... /* Standard template: float48 atof48(char * s) 
+....................  * converts the initial portion of the string s to a float. 
+....................  * returns the converted value if any, 0 otherwise 
+....................  */ 
+.................... #define atof48(s) strtof48(s, 0) 
+....................  
+.................... /* Standard template: float64 atof64(char * s) 
+....................  * converts the initial portion of the string s to a float. 
+....................  * returns the converted value if any, 0 otherwise 
+....................  */ 
+.................... #define atof64(s) strtod(s, 0) 
+.................... #endif 
+....................  
+.................... /* Standard template: float32 atoe(char * s) 
+....................  * converts the initial portion of the string s to a float. 
+....................  * returns the converted value if any, 0 otherwise 
+....................  * also handles E format numbers 
+....................  */ 
+.................... #if !defined(__PCD__) 
+.................... float atoe(char * s); 
+.................... #endif 
+....................  
+.................... #if defined(__PCD__) 
+.................... float32 atoe(char * s); 
+.................... #endif 
+....................  
+.................... //--------------------------------------------------------------------------- 
+.................... // Pseudo-random sequence generation functions 
+.................... //--------------------------------------------------------------------------- 
+....................  
+.................... /* The rand function computes a sequence of pseudo-random integers in 
+....................  * the range 0 to RAND_MAX 
+....................  * 
+....................  * Parameters: 
+....................  *       (none) 
+....................  * 
+....................  * Returns: 
+....................  *       The pseudo-random integer 
+....................  */ 
+.................... unsigned int16 rand(void); 
+....................  
+.................... /* The srand function uses the argument as a seed for a new sequence of 
+....................  * pseudo-random numbers to be returned by subsequent calls to rand. 
+....................  * 
+....................  * Parameters: 
+....................  *       [in] seed: The seed value to start from. You might need to pass 
+....................  * 
+....................  * Returns: 
+....................  *       (none) 
+....................  * 
+....................  * Remarks 
+....................  *          The srand function sets the starting point for generating 
+....................  *       a series of pseudorandom integers. To reinitialize the 
+....................  *       generator, use 1 as the seed argument. Any other value for 
+....................  *       seed sets the generator to a random starting point. rand 
+....................  *       retrieves the pseudorandom numbers that are generated. 
+....................  *       Calling rand before any call to srand generates the same 
+....................  *       sequence as calling srand with seed passed as 1. 
+....................  *          Usually, you need to pass a time here from outer source 
+....................  *       so that the numbers will be different every time you run. 
+....................  */ 
+.................... void srand(unsigned int32 seed); 
+....................  
+.................... //--------------------------------------------------------------------------- 
+.................... // Memory management functions 
+.................... //--------------------------------------------------------------------------- 
+....................  
+.................... // Comming soon 
+....................  
+.................... //--------------------------------------------------------------------------- 
+.................... // Communication with the environment 
+.................... //--------------------------------------------------------------------------- 
+....................  
+.................... /* The function returns 0 always 
+....................  */ 
+.................... signed int8 system(char *string); 
+....................  
+.................... //--------------------------------------------------------------------------- 
+.................... // Searching and sorting utilities 
+.................... //--------------------------------------------------------------------------- 
+....................  
+.................... /* Performs a binary search of a sorted array.. 
+....................  * 
+....................  * Parameters: 
+....................  *       [in] key: Object to search for 
+....................  *       [in] base: Pointer to base of search data 
+....................  *       [in] num: Number of elements 
+....................  *       [in] width: Width of elements 
+....................  *       [in] compare: Function that compares two elements 
+....................  * 
+....................  * Returns: 
+....................  *       bsearch returns a pointer to an occurrence of key in the array pointed 
+....................  *       to by base. If key is not found, the function returns NULL. If the 
+....................  *       array is not in order or contains duplicate records with identical keys, 
+....................  *       the result is unpredictable. 
+....................  */ 
+.................... //void *bsearch(const void *key, const void *base, size_t num, size_t width, 
+.................... //              int (*compare)(const void *, const void *)); 
+....................  
+.................... /* Performs the shell-metzner sort (not the quick sort algorithm). The contents 
+....................  * of the array are sorted into ascending order according to a comparison 
+....................  * function pointed to by compar. 
+....................  * 
+....................  * Parameters: 
+....................  *       [in] base: Pointer to base of search data 
+....................  *       [in] num: Number of elements 
+....................  *       [in] width: Width of elements 
+....................  *       [in] compare: Function that compares two elements 
+....................  * 
+....................  * Returns: 
+....................  *       (none) 
+....................  */ 
+.................... //void *qsort(const void *base, size_t num, size_t width, 
+.................... //              int (*compare)(const void *, const void *)); 
+....................  
+.................... //--------------------------------------------------------------------------- 
+.................... // Integer arithmetic functions 
+.................... //--------------------------------------------------------------------------- 
+....................  
+.................... #define labs abs 
+....................  
+.................... div_t div(signed int numer, signed int denom); 
+.................... ldiv_t ldiv(signed long numer, signed long denom); 
+....................  
+.................... //--------------------------------------------------------------------------- 
+.................... // Multibyte character functions 
+.................... //--------------------------------------------------------------------------- 
+....................  
+.................... // Not supported 
+....................  
+.................... //--------------------------------------------------------------------------- 
+.................... // Multibyte string functions 
+.................... //--------------------------------------------------------------------------- 
+....................  
+.................... // Not supported 
+....................  
+....................  
+.................... //--------------------------------------------------------------------------- 
+.................... // Internal implementation 
+.................... //--------------------------------------------------------------------------- 
+....................  
+.................... #include <stddef.h> 
+.................... /////////////////////////////////////////////////////////////////////////// 
+.................... ////        (C) Copyright 1996,2003 Custom Computer Services           //// 
+.................... //// This source code may only be used by licensed users of the CCS C  //// 
+.................... //// compiler.  This source code may only be distributed to other      //// 
+.................... //// licensed users of the CCS C compiler.  No other use, reproduction //// 
+.................... //// or distribution is permitted without written permission.          //// 
+.................... //// Derivative programs created using this software in object code    //// 
+.................... //// form are not restricted in any way.                               //// 
+.................... /////////////////////////////////////////////////////////////////////////// 
+....................  
+.................... #ifndef _STDDEF 
+....................  
+.................... #define _STDDEF 
+....................  
+.................... #if sizeof(unsigned int8 *)==1 
+.................... #define ptrdiff_t unsigned int8 
+.................... #else 
+.................... #define ptrdiff_t unsigned int16 
+.................... #endif 
+....................  
+.................... #if defined(__PCB__) 
+.................... #define size_t unsigned int8 
+.................... #else 
+.................... #define size_t unsigned int16 
+.................... #endif 
+.................... #define wchar_t char 
+.................... #define NULL 0 
+....................  
+.................... #define offsetof(s,f) (offsetofbit(s,f)/8) 
+....................  
+.................... #endif 
+....................  
+.................... #include <string.h> 
+.................... //////////////////////////////////////////////////////////////////////////// 
+.................... ////        (C) Copyright 1996,2008 Custom Computer Services            //// 
+.................... //// This source code may only be used by licensed users of the CCS C   //// 
+.................... //// compiler.  This source code may only be distributed to other       //// 
+.................... //// licensed users of the CCS C compiler.  No other use, reproduction  //// 
+.................... //// or distribution is permitted without written permission.           //// 
+.................... //// Derivative programs created using this software in object code     //// 
+.................... //// form are not restricted in any way.                                //// 
+.................... //////////////////////////////////////////////////////////////////////////// 
+....................  
+.................... #ifndef _STRING 
+.................... #define _STRING 
+.................... #include <stddef.h> 
+.................... /////////////////////////////////////////////////////////////////////////// 
+.................... ////        (C) Copyright 1996,2003 Custom Computer Services           //// 
+.................... //// This source code may only be used by licensed users of the CCS C  //// 
+.................... //// compiler.  This source code may only be distributed to other      //// 
+.................... //// licensed users of the CCS C compiler.  No other use, reproduction //// 
+.................... //// or distribution is permitted without written permission.          //// 
+.................... //// Derivative programs created using this software in object code    //// 
+.................... //// form are not restricted in any way.                               //// 
+.................... /////////////////////////////////////////////////////////////////////////// 
+....................  
+.................... #ifndef _STDDEF 
+....................  
+.................... #define _STDDEF 
+....................  
+.................... #if sizeof(unsigned int8 *)==1 
+.................... #define ptrdiff_t unsigned int8 
+.................... #else 
+.................... #define ptrdiff_t unsigned int16 
+.................... #endif 
+....................  
+.................... #if defined(__PCB__) 
+.................... #define size_t unsigned int8 
+.................... #else 
+.................... #define size_t unsigned int16 
+.................... #endif 
+.................... #define wchar_t char 
+.................... #define NULL 0 
+....................  
+.................... #define offsetof(s,f) (offsetofbit(s,f)/8) 
+....................  
+.................... #endif 
+....................  
+.................... #include <ctype.h> 
+.................... //////////////////////////////////////////////////////////////////////////// 
+.................... ////        (C) Copyright 1996,2003 Custom Computer Services            //// 
+.................... //// This source code may only be used by licensed users of the CCS C   //// 
+.................... //// compiler.  This source code may only be distributed to other       //// 
+.................... //// licensed users of the CCS C compiler.  No other use, reproduction  //// 
+.................... //// or distribution is permitted without written permission.           //// 
+.................... //// Derivative programs created using this software in object code     //// 
+.................... //// form are not restricted in any way.                                //// 
+.................... //////////////////////////////////////////////////////////////////////////// 
+....................  
+.................... #ifndef _CTYPE 
+.................... #define _CTYPE 
+....................  
+.................... #define islower(x)  isamong(x,"abcdefghijklmnopqrstuvwxyz") 
+.................... #define isupper(x)  isamong(x,"ABCDEFGHIJKLMNOPQRSTUVWXYZ") 
+.................... #define isalnum(x)  isamong(x,"0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz") 
+.................... #define isalpha(x)  isamong(x,"ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz") 
+.................... #define isdigit(x)  isamong(x,"0123456789") 
+.................... #define isspace(x)  ((x)==' ') 
+.................... #define isxdigit(x) isamong(x,"0123456789ABCDEFabcdef") 
+.................... #define iscntrl(x)  ((x)<' ') 
+.................... #define isprint(x)  ((x)>=' ') 
+.................... #define isgraph(x)  ((x)>' ') 
+.................... #define ispunct(x)  (((x)>' ')&&!isalnum(x)) 
+....................  
+.................... #endif 
+....................  
+....................  
+....................  
+....................  
+....................  
+.................... ////////////////////////////////////////////// 
+.................... //// Uncomment the following define to    //// 
+.................... //// allow some functions to use a        //// 
+.................... //// quicker algorithm, but use more ROM  //// 
+.................... ////                                      //// 
+.................... //// #define FASTER_BUT_MORE_ROM          //// 
+.................... ////////////////////////////////////////////// 
+....................  
+....................  
+....................  
+.................... /*Copying functions*/ 
+.................... /* standard template: 
+....................    void *memmove(void *s1, void *s2, size_t n). 
+....................    Copies max of n characters safely (not following ending '\0') 
+....................    from s2 in s1; if s2 has less than n characters, appends 0 */ 
+....................  
+.................... char *memmove(void *s1,char *s2,size_t n) 
+.................... { 
+....................    char *sc1; 
+....................    char *sc2; 
+....................    sc1=s1; 
+....................    sc2=s2; 
+....................    if(sc2<sc1 && sc1 <sc2 +n) 
+....................       for(sc1+=n,sc2+=n;0<n;--n) 
+....................          *--sc1=*--sc2; 
+....................    else 
+....................       for(;0<n;--n) 
+....................          *sc1++=*sc2++; 
+....................   return s1; 
+....................   } 
+....................  
+.................... /* Standard template: char *strcpy(char *s1, const char *s2) 
+....................    copies the string s2 including the null character to s1. 
+....................    This is a compiler built in to handle the different address 
+....................    spaces */ 
+....................  
+.................... #define strcopy strcpy 
+....................  
+.................... /* standard template: 
+....................    char *strncpy(char *s1, const char *s2, size_t n). 
+....................    Copies max of n characters (not following ending '\0') 
+....................    from s2 in s1; if s2 has less than n characters, appends 0 */ 
+....................  
+.................... char *strncpy(char *s1, char *s2, size_t n) 
+.................... { 
+....................   char *s; 
+....................  
+....................   for (s = s1; n > 0 && *s2 != '\0'; n--) 
+....................      *s++ = *s2++; 
+....................   for (; n > 0; n--) 
+....................      *s++ = '\0'; 
+....................  
+....................   return(s1); 
+.................... } 
+.................... /***********************************************************/ 
+....................  
+.................... /*concatenation functions*/ 
+.................... /* standard template: char *strcat(char *s1, const char *s2) 
+.................... appends s2 to s1*/ 
+....................  
+.................... char *strcat(char *s1, char *s2) 
+.................... { 
+....................    char *s; 
+....................  
+....................    for (s = s1; *s != '\0'; ++s); 
+....................    while(*s2 != '\0') 
+....................    { 
+....................       *s = *s2; 
+....................       ++s; 
+....................       ++s2; 
+....................    } 
+....................  
+....................    *s = '\0'; 
+....................    return(s1); 
+.................... } 
+.................... /* standard template: char *strncat(char *s1, char *s2,size_t n) 
+.................... appends not more than n characters from s2 to s1*/ 
+....................  
+.................... char *strncat(char *s1, char *s2, size_t n) 
+.................... { 
+....................    char *s; 
+....................  
+....................    for (s = s1; *s != '\0'; ++s); 
+....................    while(*s2 != '\0' && 0<n) 
+....................    { 
+....................       *s = *s2; 
+....................       ++s; 
+....................       ++s2; 
+....................       --n; 
+....................    } 
+....................  
+....................    *s = '\0'; 
+....................    return(s1); 
+.................... } 
+....................  
+.................... /***********************************************************/ 
+....................  
+....................  
+.................... /*comparison functions*/ 
+.................... /* standard template: signed int memcmp(void *s1, void *s2). 
+....................    Compares s1 & s2; returns -1 if s1<s2, 0 if s1=s2, 1 if s1>s2 */ 
+....................  
+.................... signed int8 memcmp(void * s1,char *s2,size_t n) 
+.................... { 
+.................... char *su1, *su2; 
+.................... for(su1=s1, su2=s2; 0<n; ++su1, ++su2, --n) 
+.................... { 
+....................    if(*su1!=*su2) 
+....................       return ((*su1<*su2)?-1:+1); 
+.................... } 
+.................... return 0; 
+.................... } 
+....................  
+.................... /* standard template: int strcmp(const char *s1, const char *s2). 
+....................    Compares s1 & s2; returns -1 if s1<s2, 0 if s1=s2, 1 if s1>s2 */ 
+....................  
+.................... signed int8 strcmp(char *s1, char *s2) 
+.................... { 
+....................    for (; *s1 == *s2; s1++, s2++) 
+....................       if (*s1 == '\0') 
+....................          return(0); 
+....................    return((*s1 < *s2) ? -1: 1); 
+.................... } 
+.................... /* standard template: int strcoll(const char *s1, const char *s2). 
+....................    Compares s1 & s2; returns -1 if s1<s2, 0 if s1=s2, 1 if s1>s2 */ 
+....................  
+.................... signed int8 strcoll(char *s1, char *s2) 
+.................... { 
+....................    for (; *s1 == *s2; s1++, s2++) 
+....................       if (*s1 == '\0') 
+....................          return(0); 
+....................    return((*s1 < *s2) ? -1: 1); 
+.................... } 
+....................  
+.................... /* standard template: 
+....................    int strncmp(const char *s1, const char *s2, size_t n). 
+....................    Compares max of n characters (not following 0) from s1 to s2; 
+....................    returns same as strcmp */ 
+....................  
+.................... signed int8 strncmp(char *s1, char *s2, size_t n) 
+.................... { 
+....................    for (; n > 0; s1++, s2++, n--) 
+....................       if (*s1 != *s2) 
+....................          return((*s1 <*s2) ? -1: 1); 
+....................       else if (*s1 == '\0') 
+....................          return(0); 
+....................    return(0); 
+.................... } 
+.................... /* standard template: 
+....................    int strxfrm(const char *s1, const char *s2, size_t n). 
+....................    transforms maximum of n characters from s2 and places them into s1*/ 
+.................... size_t strxfrm(char *s1, char *s2, size_t n) 
+.................... { 
+....................   char *s; 
+....................   unsigned int8 n1; 
+....................   n1=n; 
+....................   for (s = s1; n > 0 && *s2 != '\0'; n--) 
+....................      *s++ = *s2++; 
+....................   for (; n > 0; n--) 
+....................      *s++ = '\0'; 
+....................  
+....................   return(n1); 
+.................... } 
+....................  
+....................  
+....................  
+....................  
+....................  
+.................... /***********************************************************/ 
+.................... /*Search functions*/ 
+.................... /* standard template: void *memchr(const char *s, int c). 
+....................    Finds first occurrence of c in n characters of s */ 
+....................  
+.................... char *memchr(void *s,unsigned int8 c,size_t n) 
+.................... { 
+....................    char uc; 
+....................    char *su; 
+....................    uc=c; 
+....................    for(su=s;0<n;++su,--n) 
+....................       if(*su==uc) 
+....................       return su; 
+....................    return NULL; 
+.................... } 
+....................  
+.................... /* standard template: char *strchr(const char *s, int c). 
+....................    Finds first occurrence of c in s */ 
+....................  
+.................... char *strchr(char *s, unsigned int8 c) 
+.................... { 
+....................    for (; *s != c; s++) 
+....................       if (*s == '\0') 
+....................          return(0); 
+....................    return(s); 
+.................... } 
+.................... /* standard template: 
+....................    size_t strcspn(const char *s1, const char *s2). 
+....................    Computes length of max initial segment of s1 that 
+....................    consists entirely of characters NOT from s2*/ 
+....................  
+.................... unsigned int8  strcspn(char *s1, char *s2) 
+.................... { 
+....................    char *sc1, *sc2; 
+....................  
+....................    for (sc1 = s1; *sc1 != 0; sc1++) 
+....................       for (sc2 = s2; *sc2 != 0; sc2++) 
+....................          if (*sc1 == *sc2) 
+....................             return(sc1 - s1); 
+....................    return(sc1 - s1); 
+.................... } 
+.................... /* standard template: 
+....................    char *strpbrk(const char *s1, const char *s2). 
+....................    Locates first occurence of any character from s2 in s1; 
+....................    returns s1 if s2 is empty string */ 
+....................  
+.................... char *strpbrk(char *s1, char *s2) 
+.................... { 
+....................    char *sc1, *sc2; 
+....................  
+....................    for (sc1 = s1; *sc1 != 0; sc1++) 
+....................       for (sc2 = s2; *sc2 != 0; sc2++) 
+....................          if (*sc1 == *sc2) 
+....................             return(sc1); 
+....................    return(0); 
+.................... } 
+....................  
+....................  
+.................... /* standard template: char *strrchr(const char *s, int c). 
+....................    Finds last occurrence of c in s */ 
+....................  
+.................... char *strrchr(char *s, unsigned int8 c) 
+.................... { 
+....................    char *p; 
+....................  
+....................    for (p = 0; ; s++) 
+....................    { 
+....................       if (*s == c) 
+....................          p = s; 
+....................       if (*s == '\0') 
+....................          return(p); 
+....................    } 
+.................... } 
+.................... /* computes length of max initial segment of s1 consisting 
+....................    entirely of characters from s2 */ 
+....................  
+.................... unsigned int8  strspn(char *s1, char *s2) 
+.................... { 
+....................    char *sc1, *sc2; 
+....................  
+....................    for (sc1 = s1; *sc1 != 0; sc1++) 
+....................       for (sc2 = s2; ; sc2++) 
+....................     if (*sc2 == '\0') 
+....................        return(sc1 - s1); 
+....................          else if (*sc1 == *sc2) 
+....................             break; 
+....................    return(sc1 - s1); 
+.................... } 
+.................... /* standard template: 
+....................    char *strstr(const char *s1, const char *s2); 
+....................    Locates first occurence of character sequence s2 in s1; 
+....................    returns 0 if s2 is empty string 
+....................  
+....................    Uncomment #define FASTER_BUT_MORE_ROM at the top of the 
+....................    file to use the faster algorithm */ 
+.................... char *strstr(char *s1, char *s2) 
+.................... { 
+....................    char *s, *t; 
+....................  
+....................    #ifdef FASTER_BUT_MORE_ROM 
+....................    if (*s2 == '\0') 
+....................          return(s1); 
+....................    #endif 
+....................  
+....................    while (*s1) 
+....................    { 
+....................       for(s = s1, t = s2; *t && (*s == *t); ++s, ++t); 
+....................  
+....................       if (*t == '\0') 
+....................          return s1; 
+....................       ++s1; 
+....................       #ifdef FASTER_BUT_MORE_ROM 
+....................          while(*s1 != '\0' && *s1 != *s2) 
+....................             ++s1; 
+....................       #endif 
+....................    } 
+....................    return 0; 
+.................... } 
+....................  
+.................... /* standard template: char *strtok(char *s1, const char *s2). 
+....................  
+....................    Finds next token in s1 delimited by a character from separator 
+....................    string s2 (which can be different from call to call).  First call 
+....................    starts at beginning of s1 searching for first character NOT 
+....................    contained in s2; returns 0 if none is found. 
+....................    If one is found, it is the start of first token (return value). 
+....................    Function then searches from there for a character contained in s2. 
+....................    If none is found, current token extends to end of s1, and subsequent 
+....................    searches for a token will return 0.  If one is found, it is 
+....................    overwritten by '\0', which terminates current token.  Function saves 
+....................    pointer to following character from which next search will start. 
+....................    Each subsequent call, with 0 as first argument, starts searching 
+....................    from saved pointer */ 
+....................  
+.................... char *strtok(char *s1, char *s2) 
+.................... { 
+....................    char *beg, *end; 
+....................    static char *save; 
+....................  
+....................    beg = (s1)? s1: save; 
+....................    beg += strspn(beg, s2); 
+....................    if (*beg == '\0') 
+....................    { 
+....................       *save = ' '; 
+....................       return(0); 
+....................    } 
+....................    end = strpbrk(beg, s2); 
+....................    if (*end != '\0') 
+....................    { 
+....................       *end = '\0'; 
+....................       end++; 
+....................    } 
+....................    save = end; 
+....................    return(beg); 
+.................... } 
+....................  
+.................... /*****************************************************************/ 
+.................... /*Miscellaneous functions*/ 
+.................... /* standard template 
+.................... maps error number in errnum to an error message string 
+.................... Returns: Pointer to string 
+.................... */ 
+.................... #ifdef _ERRNO 
+.................... char * strerror(unsigned int8 errnum) 
+.................... { 
+.................... static char s[13]; 
+.................... switch( errnum) 
+.................... { 
+.................... case 0: 
+....................    strcpy(s,"no errors"); 
+....................    return s; 
+.................... case EDOM : 
+....................    strcpy(s,"domain error"); 
+....................    return s; 
+.................... case ERANGE: 
+....................    strcpy(s,"range error"); 
+....................    return s; 
+.................... } 
+.................... } 
+.................... #ENDIF 
+.................... /* standard template: size_t strlen(const char *s). 
+....................    Computes length of s1 (preceding terminating 0) */ 
+....................  
+.................... unsigned int8 strlen(char *s) 
+.................... { 
+....................    char *sc; 
+....................  
+....................    for (sc = s; *sc != 0; sc++); 
+....................    return(sc - s); 
+.................... } 
+....................  
+.................... /* standard template: size_t stricmp(const char *s1, const char *s2). 
+....................    Compares s1 to s2 ignoring case (upper vs. lower) */ 
+....................  
+.................... signed int8 stricmp(char *s1, char *s2) 
+.................... { 
+....................  for(; *s1==*s2||(isalpha(*s1)&&isalpha(*s2)&&(*s1==*s2+32||*s2==*s1+32)); 
+....................     s1++, s2++) 
+....................     if (*s1 == '\0') 
+....................        return(0); 
+....................  return((*s1 < *s2) ? -1: 1); 
+.................... } 
+....................  
+....................  
+.................... /* standard template: char *strlwr(char *s). 
+....................    Replaces uppercase letters by lowercase; 
+....................    returns pointer to new string s */ 
+....................  
+.................... char *strlwr(char *s) 
+.................... { 
+....................    char *p; 
+....................  
+....................    for (p = s; *p != '\0'; p++) 
+....................       if (*p >= 'A' && *p <='Z') 
+....................          *p += 'a' - 'A'; 
+....................    return(s); 
+.................... } 
+....................  
+.................... /* standard template: char *strupr(char *s). 
+....................    Replaces lowercase letters by upercase; 
+....................    returns pointer to new string s */ 
+....................  
+.................... char *strupr(char *s) 
+.................... { 
+....................    char *p; 
+....................  
+....................    for (p = s; *p != '\0'; p++) 
+....................       if (*p >= 'a' && *p <='z') 
+....................          *p -= 'a' - 'A'; 
+....................    return(s); 
+.................... } 
+....................  
+....................  
+.................... /************************************************************/ 
+....................  
+....................  
+.................... #endif 
+....................  
+....................  
+.................... div_t div(signed int numer, signed int denom) 
+.................... { 
+....................    div_t val; 
+....................    val.quot = numer / denom; 
+....................    val.rem = numer - (denom * val.quot); 
+....................    return (val); 
+.................... } 
+....................  
+.................... ldiv_t ldiv(signed long numer, signed long denom) 
+.................... { 
+....................    ldiv_t val; 
+....................  
+....................    val.quot = numer / denom; 
+....................    val.rem = numer - (denom * val.quot); 
+....................    return (val); 
+.................... } 
+....................  
+.................... #if defined(__PCD__) 
+.................... float32 atoe(char * s) 
+.................... { 
+....................    float32 pow10 = 1.0; 
+....................    float32 result = 0.0; 
+....................    unsigned int8 sign = 0; 
+....................    unsigned int8 expsign = 0; 
+....................    char c; 
+....................    unsigned int8 ptr = 0; 
+....................    unsigned int8 i; 
+....................    float32 exp = 1.0; 
+....................    unsigned int8 expcnt = 0; 
+....................  
+....................    c = s[ptr++]; 
+....................  
+....................    if ((c>='0' && c<='9') || c=='+' || c=='-' || c=='.' || c=='E' || c=='e') { 
+....................       if(c == '-') { 
+....................          sign = 1; 
+....................          c = s[ptr++]; 
+....................       } 
+....................       if(c == '+') 
+....................          c = s[ptr++]; 
+....................  
+....................       while((c >= '0' && c <= '9')) { 
+....................          result = 10*result + c - '0'; 
+....................          c = s[ptr++]; 
+....................       } 
+....................  
+....................       if (c == '.') { 
+....................          c = s[ptr++]; 
+....................          while((c >= '0' && c <= '9')) { 
+....................              pow10 = pow10*10; 
+....................              result += (c - '0')/pow10; 
+....................              c = s[ptr++]; 
+....................          } 
+....................       } 
+....................  
+....................       // Handling the exponent 
+....................       if (c=='e' || c=='E') { 
+....................          c = s[ptr++]; 
+....................  
+....................          if(c == '-') { 
+....................             expsign = 1; 
+....................             c = s[ptr++]; 
+....................          } 
+....................          if(c == '+') 
+....................             c = s[ptr++]; 
+....................  
+....................          while((c >= '0' && c <= '9')) { 
+....................             expcnt = 10*expcnt + c - '0'; 
+....................             c = s[ptr++]; 
+....................          } 
+....................  
+....................          for(i=0;i<expcnt;i++) 
+....................             exp*=10; 
+....................  
+....................          if(expsign==1) 
+....................             result/=exp; 
+....................          else 
+....................             result*=exp; 
+....................       } 
+....................    } 
+....................  
+....................    if (sign == 1) 
+....................       result = -1*result; 
+....................    return(result); 
+.................... } 
+.................... #endif 
+....................  
+.................... #if !defined(__PCD__) 
+.................... float atoe(char * s) 
+.................... { 
+....................    float pow10 = 1.0; 
+....................    float result = 0.0; 
+....................    unsigned int8 sign = 0; 
+....................    unsigned int8 expsign = 0; 
+....................    char c; 
+....................    unsigned int8 ptr = 0; 
+....................    unsigned int8 i; 
+....................    float exp = 1.0; 
+....................    unsigned int8 expcnt = 0; 
+....................  
+....................    c = s[ptr++]; 
+....................  
+....................    if ((c>='0' && c<='9') || c=='+' || c=='-' || c=='.' || c=='E' || c=='e') { 
+....................       if(c == '-') { 
+....................          sign = 1; 
+....................          c = s[ptr++]; 
+....................       } 
+....................       if(c == '+') 
+....................          c = s[ptr++]; 
+....................  
+....................       while((c >= '0' && c <= '9')) { 
+....................          result = 10*result + c - '0'; 
+....................          c = s[ptr++]; 
+....................       } 
+....................  
+....................       if (c == '.') { 
+....................          c = s[ptr++]; 
+....................          while((c >= '0' && c <= '9')) { 
+....................              pow10 = pow10*10; 
+....................              result += (c - '0')/pow10; 
+....................              c = s[ptr++]; 
+....................          } 
+....................       } 
+....................  
+....................       // Handling the exponent 
+....................       if (c=='e' || c=='E') { 
+....................          c = s[ptr++]; 
+....................  
+....................          if(c == '-') { 
+....................             expsign = 1; 
+....................             c = s[ptr++]; 
+....................          } 
+....................          if(c == '+') 
+....................             c = s[ptr++]; 
+....................  
+....................          while((c >= '0' && c <= '9')) { 
+....................             expcnt = 10*expcnt + c - '0'; 
+....................             c = s[ptr++]; 
+....................          } 
+....................  
+....................          for(i=0;i<expcnt;i++) 
+....................             exp*=10; 
+....................  
+....................          if(expsign==1) 
+....................             result/=exp; 
+....................          else 
+....................             result*=exp; 
+....................       } 
+....................    } 
+....................  
+....................    if (sign == 1) 
+....................       result = -1*result; 
+....................    return(result); 
+.................... } 
+.................... #endif 
+....................  
+.................... signed int atoi(char *s) 
+.................... { 
+....................    signed int result; 
+....................    unsigned int sign, base, index; 
+....................    char c; 
+....................  
+....................    index = 0; 
+....................    sign = 0; 
+....................    base = 10; 
+....................    result = 0; 
+....................  
+....................    if (!s) 
+....................       return 0; 
+....................    // Omit all preceeding alpha characters 
+....................    c = s[index++]; 
+....................  
+....................    // increase index if either positive or negative sign is detected 
+....................    if (c == '-') 
+....................    { 
+....................       sign = 1;         // Set the sign to negative 
+....................       c = s[index++]; 
+....................    } 
+....................    else if (c == '+') 
+....................    { 
+....................       c = s[index++]; 
+....................    } 
+....................  
+....................    if (c >= '0' && c <= '9') 
+....................    { 
+....................  
+....................       // Check for hexa number 
+....................       if (c == '0' && (s[index] == 'x' || s[index] == 'X')) 
+....................       { 
+....................          base = 16; 
+....................          index++; 
+....................          c = s[index++]; 
+....................       } 
+....................  
+....................       // The number is a decimal number 
+....................       if (base == 10) 
+....................       { 
+....................          while (c >= '0' && c <= '9') 
+....................          { 
+....................             result = 10*result + (c - '0'); 
+....................             c = s[index++]; 
+....................          } 
+....................       } 
+....................       else if (base == 16)    // The number is a hexa number 
+....................       { 
+....................          c = toupper(c); 
+....................          while ( (c >= '0' && c <= '9') || (c >= 'A' && c<='F')) 
+....................          { 
+....................             if (c >= '0' && c <= '9') 
+....................                result = (result << 4) + (c - '0'); 
+....................             else 
+....................                result = (result << 4) + (c - 'A' + 10); 
+....................  
+....................             c = s[index++]; 
+....................             c = toupper(c); 
+....................          } 
+....................       } 
+....................    } 
+....................  
+....................    if (sign == 1 && base == 10) 
+....................        result = -result; 
+....................  
+....................    return(result); 
+.................... } 
+....................  
+.................... signed long atol(char *s) 
+.................... { 
+....................    signed long result; 
+....................    unsigned int sign, base, index; 
+....................    char c; 
+....................  
+....................    index = 0; 
+....................    sign = 0; 
+....................    base = 10; 
+....................    result = 0; 
+....................  
+....................    if (!s) 
+....................       return 0; 
+....................    c = s[index++]; 
+....................  
+....................    // increase index if either positive or negative sign is detected 
+....................    if (c == '-') 
+....................    { 
+....................       sign = 1;         // Set the sign to negative 
+....................       c = s[index++]; 
+....................    } 
+....................    else if (c == '+') 
+....................    { 
+....................       c = s[index++]; 
+....................    } 
+....................  
+....................    if (c >= '0' && c <= '9') 
+....................    { 
+....................       if (c == '0' && (s[index] == 'x' || s[index] == 'X')) 
+....................       { 
+....................          base = 16; 
+....................          index++; 
+....................          c = s[index++]; 
+....................       } 
+....................  
+....................       // The number is a decimal number 
+....................       if (base == 10) 
+....................       { 
+....................          while (c >= '0' && c <= '9') 
+....................          { 
+....................             result = 10*result + (c - '0'); 
+....................             c = s[index++]; 
+....................          } 
+....................       } 
+....................       else if (base == 16)    // The number is a hexa number 
+....................       { 
+....................          c = toupper(c); 
+....................          while ( (c >= '0' && c <= '9') || (c >= 'A' && c <='F')) 
+....................          { 
+....................             if (c >= '0' && c <= '9') 
+....................                result = (result << 4) + (c - '0'); 
+....................             else 
+....................                result = (result << 4) + (c - 'A' + 10); 
+....................  
+....................             c = s[index++];c = toupper(c); 
+....................          } 
+....................       } 
+....................    } 
+....................  
+....................    if (base == 10 && sign == 1) 
+....................       result = -result; 
+....................  
+....................    return(result); 
+.................... } 
+....................  
+.................... /* A fast routine to multiply by 10 
+....................  */ 
+.................... signed int32 mult_with10(int32 num) 
+.................... { 
+....................    return ( (num << 1) + (num << 3) ); 
+.................... } 
+....................  
+.................... #if sizeof(long)==2 
+.................... signed int32 atoi32(char *s) 
+.................... { 
+....................    signed int32 result; 
+....................    int8 sign, base, index; 
+....................    char c; 
+....................  
+....................    index = 0; 
+....................    sign = 0; 
+....................    base = 10; 
+....................    result = 0; 
+....................  
+....................    if (!s) 
+....................       return 0; 
+....................    c = s[index++]; 
+....................  
+....................    // increase index if either positive or negative sign is detected 
+....................    if (c == '-') 
+....................    { 
+....................       sign = 1;         // Set the sign to negative 
+....................       c = s[index++]; 
+....................    } 
+....................    else if (c == '+') 
+....................    { 
+....................       c = s[index++]; 
+....................    } 
+....................  
+....................    if (c >= '0' && c <= '9') 
+....................    { 
+....................       if (c == '0' && (s[index] == 'x' || s[index] == 'X')) 
+....................       { 
+....................          base = 16; 
+....................          index++; 
+....................          c = s[index++]; 
+....................       } 
+....................  
+....................       // The number is a decimal number 
+....................       if (base == 10) 
+....................       { 
+....................          while (c >= '0' && c <= '9') { 
+....................             result = (result << 1) + (result << 3);  // result *= 10; 
+....................             result += (c - '0'); 
+....................             c = s[index++]; 
+....................          } 
+....................       } 
+....................       else if (base == 16)    // The number is a hexa number 
+....................       { 
+....................          c = toupper(c); 
+....................          while ((c >= '0' && c <= '9') || (c >= 'A' && c <='F')) 
+....................          { 
+....................             if (c >= '0' && c <= '9') 
+....................                result = (result << 4) + (c - '0'); 
+....................             else 
+....................                result = (result << 4) + (c - 'A' + 10); 
+....................  
+....................             c = s[index++];c = toupper(c); 
+....................          } 
+....................       } 
+....................    } 
+....................  
+....................    if (base == 10 && sign == 1) 
+....................       result = -result; 
+....................  
+....................    return(result); 
+.................... } 
+.................... #endif 
+....................  
+.................... #if defined(__PCD__) 
+....................  
+.................... signed int48 atoi48(char *s) 
+.................... { 
+....................    signed int48 result; 
+....................    int8 sign, base, index; 
+....................    char c; 
+....................  
+....................    index = 0; 
+....................    sign = 0; 
+....................    base = 10; 
+....................    result = 0; 
+....................  
+....................    if (!s) 
+....................       return 0; 
+....................    c = s[index++]; 
+....................  
+....................    // increase index if either positive or negative sign is detected 
+....................    if (c == '-') 
+....................    { 
+....................       sign = 1;         // Set the sign to negative 
+....................       c = s[index++]; 
+....................    } 
+....................    else if (c == '+') 
+....................    { 
+....................       c = s[index++]; 
+....................    } 
+....................  
+....................    if (c >= '0' && c <= '9') 
+....................    { 
+....................       if (c == '0' && (s[index] == 'x' || s[index] == 'X')) 
+....................       { 
+....................          base = 16; 
+....................          index++; 
+....................          c = s[index++]; 
+....................       } 
+....................  
+....................       // The number is a decimal number 
+....................       if (base == 10) 
+....................       { 
+....................          while (c >= '0' && c <= '9') { 
+....................             result = (result << 1) + (result << 3);  // result *= 10; 
+....................             result += (c - '0'); 
+....................             c = s[index++]; 
+....................          } 
+....................       } 
+....................       else if (base == 16)    // The number is a hexa number 
+....................       { 
+....................          c = toupper(c); 
+....................          while ((c >= '0' && c <= '9') || (c >= 'A' && c <='F')) 
+....................          { 
+....................             if (c >= '0' && c <= '9') 
+....................                result = (result << 4) + (c - '0'); 
+....................             else 
+....................                result = (result << 4) + (c - 'A' + 10); 
+....................  
+....................             c = s[index++];c = toupper(c); 
+....................          } 
+....................       } 
+....................    } 
+....................  
+....................    if (base == 10 && sign == 1) 
+....................       result = -result; 
+....................  
+....................    return(result); 
+.................... } 
+....................  
+.................... signed int64 atoi64(char *s) 
+.................... { 
+....................    signed int64 result; 
+....................    int8 sign, base, index; 
+....................    char c; 
+....................  
+....................    index = 0; 
+....................    sign = 0; 
+....................    base = 10; 
+....................    result = 0; 
+....................  
+....................    if (!s) 
+....................       return 0; 
+....................    c = s[index++]; 
+....................  
+....................    // increase index if either positive or negative sign is detected 
+....................    if (c == '-') 
+....................    { 
+....................       sign = 1;         // Set the sign to negative 
+....................       c = s[index++]; 
+....................    } 
+....................    else if (c == '+') 
+....................    { 
+....................       c = s[index++]; 
+....................    } 
+....................  
+....................    if (c >= '0' && c <= '9') 
+....................    { 
+....................       if (c == '0' && (s[index] == 'x' || s[index] == 'X')) 
+....................       { 
+....................          base = 16; 
+....................          index++; 
+....................          c = s[index++]; 
+....................       } 
+....................  
+....................       // The number is a decimal number 
+....................       if (base == 10) 
+....................       { 
+....................          while (c >= '0' && c <= '9') { 
+....................             result = (result << 1) + (result << 3);  // result *= 10; 
+....................             result += (c - '0'); 
+....................             c = s[index++]; 
+....................          } 
+....................       } 
+....................       else if (base == 16)    // The number is a hexa number 
+....................       { 
+....................          c = toupper(c); 
+....................          while ((c >= '0' && c <= '9') || (c >= 'A' && c <='F')) 
+....................          { 
+....................             if (c >= '0' && c <= '9') 
+....................                result = (result << 4) + (c - '0'); 
+....................             else 
+....................                result = (result << 4) + (c - 'A' + 10); 
+....................  
+....................             c = s[index++];c = toupper(c); 
+....................          } 
+....................       } 
+....................    } 
+....................  
+....................    if (base == 10 && sign == 1) 
+....................       result = -result; 
+....................  
+....................    return(result); 
+.................... } 
+.................... #endif 
+....................  
+.................... char * itoa(signed int32 num, unsigned int base, char * s) 
+.................... { 
+....................      unsigned int32 temp=1; 
+....................      unsigned int8 i,sign=0,cnt=0; 
+....................      char c; 
+....................  
+....................      if(num<0) { 
+....................          sign=1;        // Check for negative number 
+....................          num*=-1; 
+....................      } 
+....................  
+....................      while(temp>0) { 
+....................          temp=(num/base); 
+....................          s[cnt]=(num%base)+'0';    // Conversion 
+....................  
+....................          if(s[cnt]>0x39) 
+....................             s[cnt]+=0x7; 
+....................  
+....................          cnt++; 
+....................          num=temp; 
+....................      } 
+....................  
+....................      if(sign==1) { 
+....................          s[cnt]=0x2D;      // Negative sign 
+....................          cnt++; 
+....................      } 
+....................  
+....................      for(i = 0;i<(int8)(cnt/2);i++) { 
+....................  
+....................          c=s[i]; 
+....................          s[i]=s[cnt-i-1];        // Reverse the number 
+....................          s[cnt-i-1]=c; 
+....................      } 
+....................      s[cnt]='\0';     // End the string 
+....................      return s; 
+.................... } 
+....................  
+.................... #if defined(__PCD__) 
+....................  
+.................... char * itoa(signed int48 num, unsigned int base, char * s) 
+.................... { 
+....................      unsigned int48 temp=1; 
+....................      unsigned int8 i,sign=0,cnt=0; 
+....................      char c; 
+....................  
+....................      if(num<0) { 
+....................          sign=1;        // Check for negative number 
+....................          num*=-1; 
+....................      } 
+....................  
+....................      while(temp>0) { 
+....................          temp=(num/base); 
+....................          s[cnt]=(num%base)+'0';    // Conversion 
+....................  
+....................          if(s[cnt]>0x39) 
+....................             s[cnt]+=0x7; 
+....................  
+....................          cnt++; 
+....................          num=temp; 
+....................      } 
+....................  
+....................      if(sign==1) { 
+....................          s[cnt]=0x2D;      // Negative sign 
+....................          cnt++; 
+....................      } 
+....................  
+....................      for(i = 0;i<(int8)(cnt/2);i++) { 
+....................  
+....................          c=s[i]; 
+....................          s[i]=s[cnt-i-1];        // Reverse the number 
+....................          s[cnt-i-1]=c; 
+....................      } 
+....................      s[cnt]='\0';     // End the string 
+....................      return s; 
+.................... } 
+....................  
+.................... char * itoa(signed int64 num, unsigned int base, char * s) 
+.................... { 
+....................      unsigned int64 temp=1; 
+....................      unsigned int8 i,sign=0,cnt=0; 
+....................      char c; 
+....................       
+....................      if(num<0) { 
+....................          sign=1;        // Check for negative number 
+....................          num*=-1;         
+....................      } 
+....................  
+....................      while(temp>0) { 
+....................          temp=(num/base); 
+....................          s[cnt]=(num%base)+'0';    // Conversion 
+....................  
+....................          if(s[cnt]>0x39) 
+....................             s[cnt]+=0x7; 
+....................              
+....................          cnt++; 
+....................          num=temp; 
+....................      } 
+....................  
+....................      if(sign==1) { 
+....................          s[cnt]=0x2D;      // Negative sign 
+....................          cnt++; 
+....................      } 
+....................  
+....................      for(i = 0;i<(int8)(cnt/2);i++) { 
+....................  
+....................          c=s[i]; 
+....................          s[i]=s[cnt-i-1];        // Reverse the number 
+....................          s[cnt-i-1]=c; 
+....................      } 
+....................      s[cnt]='\0';     // End the string 
+....................      return s; 
+.................... } 
+....................  
+.................... #endif 
+....................  
+.................... float strtof(char *s, char *endptr) 
+.................... { 
+....................    float pow10 = 1.0; 
+....................    float result = 0.0; 
+....................    int1 skip = 1, sign = 0, point = 0; 
+....................    char c; 
+....................    unsigned int8 ptr = 0; 
+....................  
+....................    if (!s) 
+....................       return 0; 
+....................  
+....................    for(c=s[ptr++]; c!=0; c=s[ptr++]) 
+....................    { 
+....................       if (skip && !isspace(c)) 
+....................       { 
+....................          skip = 0; 
+....................          if (c == '+') 
+....................          { 
+....................             sign = 0; 
+....................             continue; 
+....................          }             
+....................          else if (c == '-') 
+....................          { 
+....................             sign = 1; 
+....................             continue; 
+....................          } 
+....................       } 
+....................       if (!skip && (c == '.') && !point) 
+....................          point = 1; 
+....................       else if (!skip && isdigit(c)) 
+....................       { 
+....................          c -= '0'; 
+....................          if (point) 
+....................          { 
+....................             pow10 = pow10 * 10.0; 
+....................             result += (float)c / pow10;    
+....................          } 
+....................          else 
+....................          { 
+....................             result = 10.0 * result + (float)c; 
+....................          } 
+....................       } 
+....................       else if (!skip) 
+....................          break; 
+....................    } 
+....................  
+....................    if (sign) 
+....................       result = -1*result; 
+....................        
+....................    if(endptr) 
+....................    { 
+....................       if (ptr) { 
+....................          ptr--; 
+....................        #IF LONG_POINTERS  
+....................          *((int16 *)endptr)= s+ptr;  
+....................        #ELSE 
+....................          *((char *)endptr)=s+ptr; 
+....................        #ENDIF 
+....................       } 
+....................       else 
+....................       { 
+....................       #IF LONG_POINTERS 
+....................       *((int16 *)endptr)= s;  
+....................       #ELSE 
+....................       *((char *)endptr)=s; 
+....................       #ENDIF 
+....................       } 
+....................    } 
+....................  
+....................    return(result); 
+.................... } 
+....................  
+.................... #if defined(__PCD__) 
+.................... float48 strtof48(char *s, char *endptr) 
+.................... { 
+....................    float48 pow10 = 1.0; 
+....................    float48 result = 0.0; 
+....................    int1 skip = 1, sign = 0, point = 0; 
+....................    char c; 
+....................    unsigned int8 ptr = 0; 
+....................  
+....................    if (!s) 
+....................       return 0; 
+....................  
+....................    for(c=s[ptr++]; c!=0; c=s[ptr++]) 
+....................    { 
+....................       if (skip && !isspace(c)) 
+....................       { 
+....................          skip = 0; 
+....................          if (c == '+') 
+....................          { 
+....................             sign = 0; 
+....................             continue; 
+....................          }             
+....................          else if (c == '-') 
+....................          { 
+....................             sign = 1; 
+....................             continue; 
+....................          } 
+....................       } 
+....................       if (!skip && (c == '.') && !point) 
+....................          point = 1; 
+....................       else if (!skip && isdigit(c)) 
+....................       { 
+....................          c -= '0'; 
+....................          if (point) 
+....................          { 
+....................             pow10 = pow10 * 10.0; 
+....................             result += (float48)c / pow10;    
+....................          } 
+....................          else 
+....................          { 
+....................             result = 10.0 * result + (float48)c; 
+....................          } 
+....................       } 
+....................       else if (!skip) 
+....................          break; 
+....................    } 
+....................  
+....................    if (sign) 
+....................       result = -1*result; 
+....................        
+....................    if(endptr) 
+....................    { 
+....................       if (ptr) { 
+....................          ptr--; 
+....................        #IF LONG_POINTERS  
+....................          *((int16 *)endptr)= s+ptr;  
+....................        #ELSE 
+....................          *((char *)endptr)=s+ptr; 
+....................        #ENDIF 
+....................       } 
+....................       else 
+....................       { 
+....................       #IF LONG_POINTERS 
+....................       *((int16 *)endptr)= s;  
+....................       #ELSE 
+....................       *((char *)endptr)=s; 
+....................       #ENDIF 
+....................       } 
+....................    } 
+....................  
+....................    return(result); 
+.................... } 
+....................  
+.................... float64 strtod(char *s, char *endptr) 
+.................... { 
+....................    float64 pow10 = 1.0; 
+....................    float64 result = 0.0; 
+....................    int1 skip = 1, sign = 0, point = 0; 
+....................    char c; 
+....................    unsigned int8 ptr = 0; 
+....................  
+....................    if (!s) 
+....................       return 0; 
+....................  
+....................    for(c=s[ptr++]; c!=0; c=s[ptr++]) 
+....................    { 
+....................       if (skip && !isspace(c)) 
+....................       { 
+....................          skip = 0; 
+....................          if (c == '+') 
+....................          { 
+....................             sign = 0; 
+....................             continue; 
+....................          }             
+....................          else if (c == '-') 
+....................          { 
+....................             sign = 1; 
+....................             continue; 
+....................          } 
+....................       } 
+....................       if (!skip && (c == '.') && !point) 
+....................          point = 1; 
+....................       else if (!skip && isdigit(c)) 
+....................       { 
+....................          c -= '0'; 
+....................          if (point) 
+....................          { 
+....................             pow10 = pow10 * 10.0; 
+....................             result += (float64)c / pow10;    
+....................          } 
+....................          else 
+....................          { 
+....................             result = 10.0 * result + (float64)c; 
+....................          } 
+....................       } 
+....................       else if (!skip) 
+....................          break; 
+....................    } 
+....................  
+....................    if (sign) 
+....................       result = -1*result; 
+....................        
+....................    if(endptr) 
+....................    { 
+....................       if (ptr) { 
+....................          ptr--; 
+....................        #IF LONG_POINTERS  
+....................          *((int16 *)endptr)= s+ptr;  
+....................        #ELSE 
+....................          *((char *)endptr)=s+ptr; 
+....................        #ENDIF 
+....................       } 
+....................       else 
+....................       { 
+....................       #IF LONG_POINTERS 
+....................       *((int16 *)endptr)= s;  
+....................       #ELSE 
+....................       *((char *)endptr)=s; 
+....................       #ENDIF 
+....................       } 
+....................    } 
+....................  
+....................    return(result); 
+.................... } 
+.................... #endif 
+....................  
+.................... unsigned long strtoul(char *s, char *endptr, signed int base) 
+.................... { 
+....................    char *sc,*s1,*sd; 
+....................    unsigned long x=0; 
+....................    char sign; 
+....................    char digits[]="0123456789abcdefghijklmnopqstuvwxyz"; 
+....................    for(sc=s;isspace(*sc);++sc); 
+....................    sign=*sc=='-'||*sc=='+'?*sc++:'+'; 
+....................    if(sign=='-' || base <0 || base ==1|| base >36) // invalid base 
+....................    goto StrtoulGO; 
+....................  
+....................    else if (base) 
+....................    { 
+....................       if(base==16 && *sc =='0'&&(sc[1]=='x' || sc[1]=='X')) 
+....................          sc+=2; 
+....................       if(base==8 && *sc =='0') 
+....................          sc+=1; 
+....................       if(base==2 && *sc =='0'&&sc[1]=='b') 
+....................          sc+=2; 
+....................  
+....................    } 
+....................    else if(*sc!='0') // base is 0, find base 
+....................       base=10; 
+....................    else if (sc[1]=='x' || sc[1]=='X') 
+....................       base =16,sc+=2; 
+....................    else if(sc[1]=='b') 
+....................       base=2,sc+=2; 
+....................    else 
+....................       base=8; 
+....................    for (s1=sc;*sc=='0';++sc);// skip leading zeroes 
+....................    sd=memchr(digits,tolower(*sc),base); 
+....................    for(; sd!=0; ) 
+....................    { 
+....................       x=x*base+(int16)(sd-digits); 
+....................       ++sc; 
+....................       sd=memchr(digits,tolower(*sc),base); 
+....................    } 
+....................    if(s1==sc) 
+....................    { 
+....................    StrtoulGO: 
+....................       if (endptr) 
+....................       { 
+....................          #IF LONG_POINTERS 
+....................          *((int16 *)endptr)= s;  
+....................          #ELSE 
+....................          *((char *)endptr)=s; 
+....................          #ENDIF 
+....................          } 
+....................    return 0; 
+....................    } 
+....................    if (endptr) 
+....................    { 
+....................          #IF LONG_POINTERS 
+....................          *((int16 *)endptr)= sc;  
+....................          #ELSE 
+....................          *((char *)endptr)=sc;  
+....................          #ENDIF 
+....................    } 
+....................    return x; 
+.................... } 
+....................  
+....................  
+.................... signed long strtol(char *s,char *endptr, signed int base) 
+.................... { 
+....................    char *sc,*s1,*sd; 
+....................    signed long x=0; 
+....................    char sign; 
+....................    char digits[]="0123456789abcdefghijklmnopqstuvwxyz"; 
+....................    for(sc=s;isspace(*sc);++sc); 
+....................    sign=*sc=='-'||*sc=='+'?*sc++:'+'; 
+....................    if (base <0 || base ==1|| base >36) // invalid base 
+....................    goto StrtolGO; 
+....................    else if (base) 
+....................    { 
+....................       if(base==16 && *sc =='0'&&(sc[1]=='x' || sc[1]=='X')) 
+....................          sc+=2; 
+....................       if(base==8 && *sc =='0') 
+....................          sc+=1; 
+....................       if(base==2 && *sc =='0'&&sc[1]=='b') 
+....................          sc+=2; 
+....................  
+....................    } 
+....................    else if(*sc!='0') // base is 0, find base 
+....................       base=10; 
+....................    else if (sc[1]=='x' || sc[1]=='X') 
+....................       base =16,sc+=2; 
+....................    else if(sc[1]=='b') 
+....................       base=2,sc+=2; 
+....................    else 
+....................       base=8; 
+....................    for (s1=sc;*sc=='0';++sc);// skip leading zeroes 
+....................  
+....................    sd=memchr(digits,tolower(*sc),base); 
+....................    for(;sd!=0;) 
+....................    { 
+....................       x=x*base+(int16)(sd-digits); 
+....................       ++sc; 
+....................       sd=memchr(digits,tolower(*sc),base); 
+....................    } 
+....................    if(s1==sc) 
+....................    { 
+....................    StrtolGO: 
+....................       if (endptr) 
+....................       { 
+....................          #IF LONG_POINTERS 
+....................          *((int16 *)endptr)= s;  
+....................          #ELSE 
+....................          *((char *)endptr)=s; 
+....................          #ENDIF 
+....................       } 
+....................    return 0; 
+....................    } 
+....................    if(sign=='-') 
+....................       x  =-x; 
+....................    if (endptr) 
+....................    { 
+....................         #IF LONG_POINTERS 
+....................          *((int16 *)endptr)= sc;  
+....................         #ELSE 
+....................         *((char *)endptr)=sc; 
+....................         #ENDIF 
+....................    } 
+....................    return x; 
+.................... } 
+....................  
+.................... signed int8 system(char *string) 
+.................... { 
+....................    return 0; 
+.................... } 
+....................  
+.................... int8 mblen(char *s,size_t n) 
+.................... { 
+....................    return strlen(s); 
+.................... } 
+....................  
+.................... int8 mbtowc(wchar_t *pwc,char *s,size_t n) 
+.................... { 
+....................    *pwc=*s; 
+....................    return 1; 
+.................... } 
+....................  
+.................... int8 wctomb(char *s,wchar_t wchar) 
+.................... { 
+....................    *s=wchar; 
+....................    return 1; 
+.................... } 
+....................  
+.................... size_t mbstowcs(wchar_t *pwcs,char *s,size_t n) 
+.................... { 
+....................    strncpy(pwcs,s,n); 
+....................    return strlen(pwcs); 
+.................... } 
+....................  
+.................... size_t wcstombs(char *s,wchar_t *pwcs,size_t n) 
+.................... { 
+....................    strncpy(s,pwcs,n); 
+....................    return strlen(s); 
+.................... } 
+....................  
+.................... //--------------------------------------------------------------------------- 
+.................... // The random number implementation 
+.................... //--------------------------------------------------------------------------- 
+....................  
+.................... unsigned int32 _Randseed; 
+....................  
+.................... unsigned int16 rand(void) 
+.................... { 
+....................    _Randseed = _Randseed * 1103515245 + 12345; 
+*
+00296:  MOVFF  09,28
+0029A:  MOVFF  08,27
+0029E:  MOVFF  07,26
+002A2:  MOVFF  06,25
+002A6:  MOVLW  41
+002A8:  MOVWF  2C
+002AA:  MOVLW  C6
+002AC:  MOVWF  2B
+002AE:  MOVLW  4E
+002B0:  MOVWF  2A
+002B2:  MOVLW  6D
+002B4:  MOVWF  29
+002B6:  BRA    01FE
+002B8:  MOVLW  39
+002BA:  ADDWF  00,W
+002BC:  MOVWF  06
+002BE:  MOVLW  30
+002C0:  ADDWFC 01,W
+002C2:  MOVWF  07
+002C4:  MOVLW  00
+002C6:  ADDWFC 02,W
+002C8:  MOVWF  08
+002CA:  MOVLW  00
+002CC:  ADDWFC 03,W
+002CE:  MOVWF  09
+....................    return ((unsigned int16)(_Randseed >> 16) % RAND_MAX); 
+002D0:  MOVFF  08,00
+002D4:  MOVFF  09,01
+002D8:  CLRF   02
+002DA:  CLRF   03
+002DC:  MOVFF  09,27
+002E0:  MOVFF  08,26
+002E4:  MOVFF  09,29
+002E8:  MOVFF  08,28
+002EC:  MOVLW  7F
+002EE:  MOVWF  2B
+002F0:  SETF   2A
+002F2:  RCALL  0254
+002F4:  MOVFF  00,01
+002F8:  MOVFF  03,02
+002FC:  GOTO   03EE (RETURN)
+.................... } 
+....................  
+.................... void srand(unsigned int32 seed) 
+.................... { 
+....................    _Randseed = seed; 
+*
+00170:  MOVFF  2A,09
+00174:  MOVFF  29,08
+00178:  MOVFF  28,07
+0017C:  MOVFF  27,06
+00180:  GOTO   03A8 (RETURN)
+.................... } 
+....................  
+.................... //--------------------------------------------------------------------------- 
+.................... // Searching and sorting utilities implementation 
+.................... //--------------------------------------------------------------------------- 
+....................  
+.................... #if !defined(__PCD__) 
+.................... typedef signed int8 (*_Cmpfun)(char * p1,char * p2);  
+.................... #else  
+.................... typedef signed int16 (*_Cmpfun)(char * p1,char * p2);  
+.................... #endif 
+....................  
+....................  
+....................  
+.................... void qsort(char * qdata, unsigned int qitems, unsigned int qsize, _Cmpfun cmp) { 
+....................    unsigned int m,j,i,l; 
+....................    int1 done; 
+....................    unsigned int8 t[16]; 
+....................  
+....................    m = qitems/2; 
+....................    while( m > 0 ) { 
+....................      for(j=0; j<(qitems-m); ++j) { 
+....................         i = j; 
+....................         do 
+....................         { 
+....................            done=1; 
+....................            l = i+m; 
+....................            if( (*cmp)(qdata+i*qsize, qdata+l*qsize) > 0 ) { 
+....................               memcpy(t, qdata+i*qsize, qsize); 
+....................               memcpy(qdata+i*qsize, qdata+l*qsize, qsize); 
+....................               memcpy(qdata+l*qsize, t, qsize); 
+....................               if(m <= i) 
+....................                 i -= m; 
+....................                 done = 0; 
+....................            } 
+....................         } while(!done); 
+....................      } 
+....................      m = m/2; 
+....................    } 
+.................... } 
+....................  
+....................  
+.................... char *bsearch(char *key, char *base, size_t num, size_t width,_Cmpfun cmp) 
+.................... { 
+....................    char *p, *q; 
+....................    size_t n; 
+....................    size_t pivot; 
+....................    signed int val; 
+....................  
+....................    p = base; 
+....................    n = num; 
+....................  
+....................    while (n > 0) 
+....................    { 
+....................       pivot = n >> 1; 
+....................       q = p + width * pivot; 
+....................  
+....................       val = (*cmp)(key, q); 
+....................  
+....................       if (val < 0) 
+....................          n = pivot; 
+....................       else if (val == 0) 
+....................          return ((char *)q); 
+....................       else { 
+....................          p = q + width; 
+....................          n -= pivot + 1; 
+....................       } 
+....................    } 
+....................  
+....................    return NULL;      // There's no match 
+.................... } 
+....................  
+....................  
+.................... #endif 
+....................  
+.................... #FUSES HS, MCLR 
+.................... #USE DELAY(CLOCK=40MHZ) 
+00184:  CLRF   FEA
+00186:  MOVLW  26
+00188:  MOVWF  FE9
+0018A:  MOVF   FEF,W
+0018C:  BZ    01AA
+0018E:  MOVLW  0C
+00190:  MOVWF  01
+00192:  CLRF   00
+00194:  DECFSZ 00,F
+00196:  BRA    0194
+00198:  DECFSZ 01,F
+0019A:  BRA    0192
+0019C:  MOVLW  F7
+0019E:  MOVWF  00
+001A0:  DECFSZ 00,F
+001A2:  BRA    01A0
+001A4:  BRA    01A6
+001A6:  DECFSZ FEF,F
+001A8:  BRA    018E
+001AA:  RETURN 0
+....................  
+.................... #define EXP_OUT_ENABLE_32LED   PIN_B3  
+.................... #define EXP_OUT_ENABLE_7DOAN   PIN_F6  
+.................... #define EXP_OUT_ENABLE_BUZZER  PIN_F4   
+.................... #define EXP_OUT_CLOCK          PIN_D6    
+.................... #define EXP_OUT_DO             PIN_D4    
+.................... #define G_ALL                  PIN_C5  
+.................... #define MOTOR_PIN              PIN_C2 
+.................... #define BTN0                   PIN_B6 
+....................  
+.................... #define NUMBER_OF_74595_7DOAN  8 
+.................... #include <74595_7DOAN.C> 
+.................... /////////////////////////////////////////////////////////////////////////// 
+.................... ////   Library for a 74595 Expanded Output Chip                        //// 
+.................... ////                                                                   //// 
+.................... ////   Any number of these chips may be connected in serise to get     //// 
+.................... ////   8 additional outputs per chip.  The cost is 3 I/O pins for      //// 
+.................... ////   any number of chips.                                            //// 
+.................... ////                                                                   //// 
+.................... ////   write_expanded_outputs(eo);  Writes the array eo to the chips   //// 
+.................... ////                                                                   //// 
+.................... /////////////////////////////////////////////////////////////////////////// 
+.................... ////        (C) Copyright 1996,2003 Custom Computer Services           //// 
+.................... //// This source code may only be used by licensed users of the CCS C  //// 
+.................... //// compiler.  This source code may only be distributed to other      //// 
+.................... //// licensed users of the CCS C compiler.  No other use, reproduction //// 
+.................... //// or distribution is permitted without written permission.          //// 
+.................... //// Derivative programs created using this software in object code    //// 
+.................... //// form are not restricted in any way.                               //// 
+.................... /////////////////////////////////////////////////////////////////////////// 
+....................  
+.................... #IFNDEF EXP_OUT_ENABLE_7DOAN 
+....................  
+.................... #define EXP_OUT_ENABLE_7DOAN  PIN_B0 
+.................... #define EXP_OUT_CLOCK   PIN_B1 
+.................... #define EXP_OUT_DO      PIN_B2 
+.................... #define NUMBER_OF_74595 8 
+....................  
+.................... #ENDIF 
+....................  
+....................  
+.................... void write_expanded_outputs_7DOAN(BYTE* eo) { 
+....................   BYTE i; 
+....................  
+....................   output_low(EXP_OUT_CLOCK); 
+*
+000DE:  BCF    F95.6
+000E0:  BCF    F8C.6
+....................   output_low(EXP_OUT_ENABLE_7DOAN); 
+000E2:  BCF    F97.6
+000E4:  BCF    F8E.6
+....................  
+....................   for(i=1;i<=NUMBER_OF_74595_7DOAN*8;++i) {  // Clock out bits from the eo array 
+000E6:  MOVLW  01
+000E8:  MOVWF  29
+000EA:  MOVF   29,W
+000EC:  SUBLW  40
+000EE:  BNC   0138
+....................     if((*(eo+(NUMBER_OF_74595_7DOAN-1))&0x80)==0) 
+000F0:  MOVLW  07
+000F2:  ADDWF  27,W
+000F4:  MOVWF  01
+000F6:  MOVLW  00
+000F8:  ADDWFC 28,W
+000FA:  MOVWF  03
+000FC:  MOVFF  01,FE9
+00100:  MOVWF  FEA
+00102:  MOVF   FEF,W
+00104:  ANDLW  80
+00106:  BNZ   010E
+....................       output_low(EXP_OUT_DO); 
+00108:  BCF    F95.4
+0010A:  BCF    F8C.4
+0010C:  BRA    0112
+....................     else 
+....................       output_high(EXP_OUT_DO); 
+0010E:  BCF    F95.4
+00110:  BSF    F8C.4
+....................    shift_left(eo,NUMBER_OF_74595_7DOAN,0); 
+00112:  MOVFF  28,FEA
+00116:  MOVFF  27,FE9
+0011A:  BCF    FD8.0
+0011C:  RLCF   FEF,F
+0011E:  RLCF   FEC,F
+00120:  RLCF   FEC,F
+00122:  RLCF   FEC,F
+00124:  RLCF   FEC,F
+00126:  RLCF   FEC,F
+00128:  RLCF   FEC,F
+0012A:  RLCF   FEC,F
+....................    output_high(EXP_OUT_CLOCK); 
+0012C:  BCF    F95.6
+0012E:  BSF    F8C.6
+....................    output_low(EXP_OUT_CLOCK); 
+00130:  BCF    F95.6
+00132:  BCF    F8C.6
+00134:  INCF   29,F
+00136:  BRA    00EA
+....................   } 
+....................   output_high(EXP_OUT_ENABLE_7DOAN); 
+00138:  BCF    F97.6
+0013A:  BSF    F8E.6
+....................   output_low(EXP_OUT_ENABLE_7DOAN); 
+0013C:  BCF    F97.6
+0013E:  BCF    F8E.6
+00140:  RETURN 0
+....................  
+.................... } 
+....................  
+....................  
+.................... #define NUMBER_OF_74595_BUZZER 2 
+.................... #include <74595_BUZZER.C> 
+.................... /////////////////////////////////////////////////////////////////////////// 
+.................... ////   Library for a 74595 Expanded Output Chip                        //// 
+.................... ////                                                                   //// 
+.................... ////   Any number of these chips may be connected in serise to get     //// 
+.................... ////   8 additional outputs per chip.  The cost is 3 I/O pins for      //// 
+.................... ////   any number of chips.                                            //// 
+.................... ////                                                                   //// 
+.................... ////   write_expanded_outputs(eo);  Writes the array eo to the chips   //// 
+.................... ////                                                                   //// 
+.................... /////////////////////////////////////////////////////////////////////////// 
+.................... ////        (C) Copyright 1996,2003 Custom Computer Services           //// 
+.................... //// This source code may only be used by licensed users of the CCS C  //// 
+.................... //// compiler.  This source code may only be distributed to other      //// 
+.................... //// licensed users of the CCS C compiler.  No other use, reproduction //// 
+.................... //// or distribution is permitted without written permission.          //// 
+.................... //// Derivative programs created using this software in object code    //// 
+.................... //// form are not restricted in any way.                               //// 
+.................... /////////////////////////////////////////////////////////////////////////// 
+....................  
+.................... #IFNDEF EXP_OUT_ENABLE_BUZZER 
+....................  
+.................... #define EXP_OUT_ENABLE_BUZZER  PIN_B0 
+.................... #define EXP_OUT_CLOCK   PIN_B1 
+.................... #define EXP_OUT_DO      PIN_B2 
+.................... #define NUMBER_OF_74595_BUZZER 2 
+....................  
+.................... #ENDIF 
+....................  
+....................  
+.................... void write_expanded_outputs_BUZZER(BYTE* eo) { 
+....................   BYTE i; 
+....................  
+....................   output_low(EXP_OUT_CLOCK); 
+*
+00028:  BCF    F95.6
+0002A:  BCF    F8C.6
+....................   output_low(EXP_OUT_ENABLE_BUZZER); 
+0002C:  BCF    F97.4
+0002E:  BCF    F8E.4
+....................  
+....................   for(i=1;i<=NUMBER_OF_74595_BUZZER*8;++i) {  // Clock out bits from the eo array 
+00030:  MOVLW  01
+00032:  MOVWF  27
+00034:  MOVF   27,W
+00036:  SUBLW  10
+00038:  BNC   0076
+....................     if((*(eo+(NUMBER_OF_74595_BUZZER-1))&0x80)==0) 
+0003A:  MOVLW  01
+0003C:  ADDWF  25,W
+0003E:  MOVWF  01
+00040:  MOVLW  00
+00042:  ADDWFC 26,W
+00044:  MOVWF  03
+00046:  MOVFF  01,FE9
+0004A:  MOVWF  FEA
+0004C:  MOVF   FEF,W
+0004E:  ANDLW  80
+00050:  BNZ   0058
+....................       output_low(EXP_OUT_DO); 
+00052:  BCF    F95.4
+00054:  BCF    F8C.4
+00056:  BRA    005C
+....................     else 
+....................       output_high(EXP_OUT_DO); 
+00058:  BCF    F95.4
+0005A:  BSF    F8C.4
+....................    shift_left(eo,NUMBER_OF_74595_BUZZER,0); 
+0005C:  MOVFF  26,FEA
+00060:  MOVFF  25,FE9
+00064:  BCF    FD8.0
+00066:  RLCF   FEF,F
+00068:  RLCF   FEC,F
+....................    output_high(EXP_OUT_CLOCK); 
+0006A:  BCF    F95.6
+0006C:  BSF    F8C.6
+....................    output_low(EXP_OUT_CLOCK); 
+0006E:  BCF    F95.6
+00070:  BCF    F8C.6
+00072:  INCF   27,F
+00074:  BRA    0034
+....................   } 
+....................   output_high(EXP_OUT_ENABLE_BUZZER); 
+00076:  BCF    F97.4
+00078:  BSF    F8E.4
+....................   output_low(EXP_OUT_ENABLE_BUZZER); 
+0007A:  BCF    F97.4
+0007C:  BCF    F8E.4
+0007E:  RETURN 0
+....................  
+.................... } 
+....................  
+....................  
+.................... #define NUMBER_OF_74595_32LED  4 
+.................... #include <74595_32LED.C> 
+.................... /////////////////////////////////////////////////////////////////////////// 
+.................... ////   Library for a 74595 Expanded Output Chip                        //// 
+.................... ////                                                                   //// 
+.................... ////   Any number of these chips may be connected in serise to get     //// 
+.................... ////   8 additional outputs per chip.  The cost is 3 I/O pins for      //// 
+.................... ////   any number of chips.                                            //// 
+.................... ////                                                                   //// 
+.................... ////   write_expanded_outputs(eo);  Writes the array eo to the chips   //// 
+.................... ////                                                                   //// 
+.................... /////////////////////////////////////////////////////////////////////////// 
+.................... ////        (C) Copyright 1996,2003 Custom Computer Services           //// 
+.................... //// This source code may only be used by licensed users of the CCS C  //// 
+.................... //// compiler.  This source code may only be distributed to other      //// 
+.................... //// licensed users of the CCS C compiler.  No other use, reproduction //// 
+.................... //// or distribution is permitted without written permission.          //// 
+.................... //// Derivative programs created using this software in object code    //// 
+.................... //// form are not restricted in any way.                               //// 
+.................... /////////////////////////////////////////////////////////////////////////// 
+....................  
+.................... #IFNDEF EXP_OUT_ENABLE_32LED 
+....................  
+.................... #define EXP_OUT_ENABLE_32LED  PIN_B0 
+.................... #define EXP_OUT_CLOCK   PIN_B1 
+.................... #define EXP_OUT_DO      PIN_B2 
+.................... #define NUMBER_OF_74595_32LED 4 
+....................  
+.................... #ENDIF 
+....................  
+....................  
+.................... void write_expanded_outputs_32LED(BYTE* eo) { 
+....................   BYTE i; 
+....................  
+....................   output_low(EXP_OUT_CLOCK); 
+00080:  BCF    F95.6
+00082:  BCF    F8C.6
+....................   output_low(EXP_OUT_ENABLE_32LED); 
+00084:  BCF    F93.3
+00086:  BCF    F8A.3
+....................  
+....................   for(i=1;i<=NUMBER_OF_74595_32LED*8;++i) {  // Clock out bits from the eo array 
+00088:  MOVLW  01
+0008A:  MOVWF  27
+0008C:  MOVF   27,W
+0008E:  SUBLW  20
+00090:  BNC   00D2
+....................     if((*(eo+(NUMBER_OF_74595_32LED-1))&0x80)==0) 
+00092:  MOVLW  03
+00094:  ADDWF  25,W
+00096:  MOVWF  01
+00098:  MOVLW  00
+0009A:  ADDWFC 26,W
+0009C:  MOVWF  03
+0009E:  MOVFF  01,FE9
+000A2:  MOVWF  FEA
+000A4:  MOVF   FEF,W
+000A6:  ANDLW  80
+000A8:  BNZ   00B0
+....................       output_low(EXP_OUT_DO); 
+000AA:  BCF    F95.4
+000AC:  BCF    F8C.4
+000AE:  BRA    00B4
+....................     else 
+....................       output_high(EXP_OUT_DO); 
+000B0:  BCF    F95.4
+000B2:  BSF    F8C.4
+....................    shift_left(eo,NUMBER_OF_74595_32LED,0); 
+000B4:  MOVFF  26,FEA
+000B8:  MOVFF  25,FE9
+000BC:  BCF    FD8.0
+000BE:  RLCF   FEF,F
+000C0:  RLCF   FEC,F
+000C2:  RLCF   FEC,F
+000C4:  RLCF   FEC,F
+....................    output_high(EXP_OUT_CLOCK); 
+000C6:  BCF    F95.6
+000C8:  BSF    F8C.6
+....................    output_low(EXP_OUT_CLOCK); 
+000CA:  BCF    F95.6
+000CC:  BCF    F8C.6
+000CE:  INCF   27,F
+000D0:  BRA    008C
+....................   } 
+....................   output_high(EXP_OUT_ENABLE_32LED); 
+000D2:  BCF    F93.3
+000D4:  BSF    F8A.3
+....................   output_low(EXP_OUT_ENABLE_32LED); 
+000D6:  BCF    F93.3
+000D8:  BCF    F8A.3
+000DA:  GOTO   0366 (RETURN)
+....................  
+.................... } 
+....................  
+....................  
+.................... CONST UNSIGNED CHAR MA7DOAN[16] = { 
+....................    0X3F,0X06,0X5B,0X4F,0X66,0X6D,0X7D,0X07,0X7F,0X6F, 
+....................    0X79,  
+....................    0X3D,  
+....................    0X3F,  
+....................    0X40   
+.................... }; 
+....................  
+.................... UNSIGNED INT8 LED[4]; 
+.................... UNSIGNED INT8 BUZZER[2]; 
+.................... UNSIGNED INT8 L7D[8]; 
+.................... UNSIGNED INT8 MODE = 0; 
+.................... UNSIGNED INT16 REACTION_TIME = 0; 
+.................... UNSIGNED INT16 DELAY_RANDOM = 0; 
+.................... UNSIGNED INT16 PWM_VALUE = 0; 
+....................  
+.................... //================== HIEN SO ================== 
+.................... VOID HIEN_SO(UNSIGNED INT8 CHUC, UNSIGNED INT8 DONVI) { 
+....................    L7D[1] = MA7DOAN[CHUC]; 
+*
+00142:  CLRF   03
+00144:  MOVF   25,W
+00146:  MOVFF  FF2,27
+0014A:  BCF    FF2.7
+0014C:  RCALL  0004
+0014E:  BTFSC  27.7
+00150:  BSF    FF2.7
+00152:  MOVWF  11
+....................    L7D[0] = MA7DOAN[DONVI]; 
+00154:  CLRF   03
+00156:  MOVF   26,W
+00158:  MOVFF  FF2,27
+0015C:  BCF    FF2.7
+0015E:  RCALL  0004
+00160:  BTFSC  27.7
+00162:  BSF    FF2.7
+00164:  MOVWF  10
+....................    WRITE_EXPANDED_OUTPUTS_7DOAN(L7D); 
+00166:  CLRF   28
+00168:  MOVLW  10
+0016A:  MOVWF  27
+0016C:  RCALL  00DE
+0016E:  RETURN 0
+.................... } 
+....................  
+.................... //================== HIEN CHU ================== 
+.................... VOID HIEN_CHU(CHAR C1, CHAR C2) { 
+....................    SWITCH(C1) { 
+*
+001AC:  MOVF   25,W
+001AE:  XORLW  45
+001B0:  BZ    01BC
+001B2:  XORLW  02
+001B4:  BZ    01C2
+001B6:  XORLW  6A
+001B8:  BZ    01C8
+001BA:  BRA    01CE
+....................       CASE 'E': L7D[1] = MA7DOAN[10]; BREAK; 
+001BC:  MOVLW  79
+001BE:  MOVWF  11
+001C0:  BRA    01D0
+....................       CASE 'G': L7D[1] = MA7DOAN[11]; BREAK; 
+001C2:  MOVLW  3D
+001C4:  MOVWF  11
+001C6:  BRA    01D0
+....................       CASE '-': L7D[1] = MA7DOAN[13]; BREAK; 
+001C8:  MOVLW  40
+001CA:  MOVWF  11
+001CC:  BRA    01D0
+....................       DEFAULT:  L7D[1] = 0; BREAK; 
+001CE:  CLRF   11
+....................    } 
+....................    SWITCH(C2) { 
+001D0:  MOVF   26,W
+001D2:  XORLW  45
+001D4:  BZ    01E0
+001D6:  XORLW  0A
+001D8:  BZ    01E6
+001DA:  XORLW  62
+001DC:  BZ    01EC
+001DE:  BRA    01F2
+....................       CASE 'E': L7D[0] = MA7DOAN[10]; BREAK; 
+001E0:  MOVLW  79
+001E2:  MOVWF  10
+001E4:  BRA    01F4
+....................       CASE 'O': L7D[0] = MA7DOAN[12]; BREAK; 
+001E6:  MOVLW  3F
+001E8:  MOVWF  10
+001EA:  BRA    01F4
+....................       CASE '-': L7D[0] = MA7DOAN[13]; BREAK; 
+001EC:  MOVLW  40
+001EE:  MOVWF  10
+001F0:  BRA    01F4
+....................       DEFAULT:  L7D[0] = 0; BREAK; 
+001F2:  CLRF   10
+....................    } 
+....................    WRITE_EXPANDED_OUTPUTS_7DOAN(L7D); 
+001F4:  CLRF   28
+001F6:  MOVLW  10
+001F8:  MOVWF  27
+001FA:  RCALL  00DE
+001FC:  RETURN 0
+.................... } 
+....................  
+.................... //================== CHUONG TRINH CHINH ================== 
+.................... VOID MAIN() { 
+*
+00320:  CLRF   FF8
+00322:  BCF    FD0.7
+00324:  CLRF   18
+00326:  CLRF   1A
+00328:  CLRF   19
+0032A:  CLRF   1C
+0032C:  CLRF   1B
+0032E:  CLRF   1E
+00330:  CLRF   1D
+00332:  MOVF   FC1,W
+00334:  ANDLW  C0
+00336:  IORLW  0F
+00338:  MOVWF  FC1
+0033A:  MOVLW  07
+0033C:  MOVWF  FB4
+0033E:  CLRF   04
+00340:  CLRF   05
+00342:  CLRF   20
+00344:  CLRF   1F
+....................    UNSIGNED INT16 T = 0; 
+....................  
+....................    OUTPUT_LOW(G_ALL); 
+00346:  BCF    F94.5
+00348:  BCF    F8B.5
+....................    BUZZER[0] = 0; 
+0034A:  CLRF   0E
+....................    BUZZER[1] = 0; 
+0034C:  CLRF   0F
+....................    WRITE_EXPANDED_OUTPUTS_BUZZER(BUZZER); 
+0034E:  CLRF   26
+00350:  MOVLW  0E
+00352:  MOVWF  25
+00354:  RCALL  0028
+....................  
+....................    LED[0]=0; 
+00356:  CLRF   0A
+....................    LED[1]=0; 
+00358:  CLRF   0B
+....................    LED[2]=0; 
+0035A:  CLRF   0C
+....................    LED[3]=0; 
+0035C:  CLRF   0D
+....................    WRITE_EXPANDED_OUTPUTS_32LED(LED); 
+0035E:  CLRF   26
+00360:  MOVLW  0A
+00362:  MOVWF  25
+00364:  BRA    0080
+....................  
+....................    FOR(INT I=0; I<8; I++) L7D[I]=0; 
+00366:  CLRF   21
+00368:  MOVF   21,W
+0036A:  SUBLW  07
+0036C:  BNC   0382
+0036E:  CLRF   03
+00370:  MOVF   21,W
+00372:  ADDLW  10
+00374:  MOVWF  FE9
+00376:  MOVLW  00
+00378:  ADDWFC 03,W
+0037A:  MOVWF  FEA
+0037C:  CLRF   FEF
+0037E:  INCF   21,F
+00380:  BRA    0368
+....................    WRITE_EXPANDED_OUTPUTS_7DOAN(L7D); 
+00382:  CLRF   28
+00384:  MOVLW  10
+00386:  MOVWF  27
+00388:  RCALL  00DE
+....................  
+....................    HIEN_SO(0,0); 
+0038A:  CLRF   25
+0038C:  CLRF   26
+0038E:  RCALL  0142
+....................    SRAND(GET_TIMER0()); 
+00390:  MOVF   FD6,W
+00392:  MOVFF  FD7,03
+00396:  MOVWF  25
+00398:  MOVFF  FD7,26
+0039C:  CLRF   2A
+0039E:  CLRF   29
+003A0:  MOVFF  FD7,28
+003A4:  MOVWF  27
+003A6:  BRA    0170
+....................  
+....................    SETUP_TIMER_2(T2_DIV_BY_16, 249, 1);    
+003A8:  MOVLW  00
+003AA:  IORLW  06
+003AC:  MOVWF  FCA
+003AE:  MOVLW  F9
+003B0:  MOVWF  FCB
+....................    SETUP_CCP1(CCP_PWM); 
+003B2:  BCF    F94.2
+003B4:  BCF    F8B.2
+003B6:  MOVLW  0C
+003B8:  MOVWF  FBD
+003BA:  CLRF   F79
+003BC:  CLRF   FB6
+....................    SET_PWM1_DUTY(0);  
+003BE:  CLRF   FBE
+....................    OUTPUT_LOW(MOTOR_PIN); 
+003C0:  BCF    F94.2
+003C2:  BCF    F8B.2
+....................  
+....................    WHILE(TRUE) { 
+....................  
+....................       //===================== NHAN NUT ===================== 
+....................       IF(!INPUT(BTN0)) { 
+003C4:  BSF    F93.6
+003C6:  BTFSC  F81.6
+003C8:  BRA    05BA
+....................          DELAY_MS(50); 
+003CA:  MOVLW  32
+003CC:  MOVWF  26
+003CE:  RCALL  0184
+....................          WHILE(!INPUT(BTN0)); 
+003D0:  BSF    F93.6
+003D2:  BTFSS  F81.6
+003D4:  BRA    03D0
+....................          DELAY_MS(50); 
+003D6:  MOVLW  32
+003D8:  MOVWF  26
+003DA:  RCALL  0184
+....................  
+....................          //===================== BAT DAU TRO CHOI ===================== 
+....................          IF(MODE == 0) { 
+003DC:  MOVF   18,F
+003DE:  BNZ   0490
+....................             MODE = 1; 
+003E0:  MOVLW  01
+003E2:  MOVWF  18
+....................             HIEN_CHU('-', '-'); 
+003E4:  MOVLW  2D
+003E6:  MOVWF  25
+003E8:  MOVWF  26
+003EA:  RCALL  01AC
+....................  
+....................             // GI?M TH?I GIAN HI?N TH? "--" 
+....................             DELAY_RANDOM = (RAND() % 3 + 1) * 500;  // 0.5–1.5 GIÂY 
+003EC:  BRA    0296
+003EE:  MOVFF  02,26
+003F2:  MOVFF  01,25
+003F6:  MOVFF  02,29
+003FA:  MOVFF  01,28
+003FE:  CLRF   2B
+00400:  MOVLW  03
+00402:  MOVWF  2A
+00404:  RCALL  0254
+00406:  MOVFF  00,25
+0040A:  MOVFF  03,26
+0040E:  MOVLW  01
+00410:  ADDWF  25,F
+00412:  MOVLW  00
+00414:  ADDWFC 26,F
+00416:  MOVFF  26,28
+0041A:  MOVFF  25,27
+0041E:  MOVLW  01
+00420:  MOVWF  2A
+00422:  MOVLW  F4
+00424:  MOVWF  29
+00426:  BRA    0300
+00428:  MOVFF  02,1C
+0042C:  MOVFF  01,1B
+....................             T = 0; 
+00430:  CLRF   20
+00432:  CLRF   1F
+....................  
+....................             WHILE(T < DELAY_RANDOM) { 
+00434:  MOVF   20,W
+00436:  SUBWF  1C,W
+00438:  BNC   0478
+0043A:  BNZ   0442
+0043C:  MOVF   1B,W
+0043E:  SUBWF  1F,W
+00440:  BC    0478
+....................                DELAY_MS(10); 
+00442:  MOVLW  0A
+00444:  MOVWF  26
+00446:  RCALL  0184
+....................                T += 10; 
+00448:  MOVLW  0A
+0044A:  ADDWF  1F,F
+0044C:  MOVLW  00
+0044E:  ADDWFC 20,F
+....................  
+....................                // NHAN SOM ? EE 
+....................                IF(!INPUT(BTN0)) {  
+00450:  BSF    F93.6
+00452:  BTFSC  F81.6
+00454:  BRA    0476
+....................                   HIEN_CHU('E','E'); 
+00456:  MOVLW  45
+00458:  MOVWF  25
+0045A:  MOVWF  26
+0045C:  RCALL  01AC
+....................                   DELAY_MS(1000); 
+0045E:  MOVLW  04
+00460:  MOVWF  25
+00462:  MOVLW  FA
+00464:  MOVWF  26
+00466:  RCALL  0184
+00468:  DECFSZ 25,F
+0046A:  BRA    0462
+....................                   MODE = 0; 
+0046C:  CLRF   18
+....................                   HIEN_SO(0,0); 
+0046E:  CLRF   25
+00470:  CLRF   26
+00472:  RCALL  0142
+....................                   BREAK; 
+00474:  BRA    0478
+....................                } 
+00476:  BRA    0434
+....................             } 
+....................  
+....................             // HET CHO NG?U NHIÊN ? HIEN "GO" 
+....................             IF(MODE == 1) { 
+00478:  DECFSZ 18,W
+0047A:  BRA    048E
+....................                HIEN_CHU('G','O'); 
+0047C:  MOVLW  47
+0047E:  MOVWF  25
+00480:  MOVLW  4F
+00482:  MOVWF  26
+00484:  RCALL  01AC
+....................                MODE = 2; 
+00486:  MOVLW  02
+00488:  MOVWF  18
+....................                REACTION_TIME = 0; 
+0048A:  CLRF   1A
+0048C:  CLRF   19
+....................             } 
+....................          } 
+0048E:  BRA    05BA
+....................  
+....................          //===================== KHI NHAN SAU "GO" ===================== 
+....................          ELSE IF(MODE == 2) { 
+00490:  MOVF   18,W
+00492:  SUBLW  02
+00494:  BTFSS  FD8.2
+00496:  BRA    05BA
+....................             UNSIGNED INT8 CHUC, DONVI; 
+....................             CHUC = (REACTION_TIME/10)%10; 
+00498:  MOVFF  1A,29
+0049C:  MOVFF  19,28
+004A0:  CLRF   2B
+004A2:  MOVLW  0A
+004A4:  MOVWF  2A
+004A6:  RCALL  0254
+004A8:  MOVFF  02,26
+004AC:  MOVFF  01,25
+004B0:  MOVFF  02,29
+004B4:  MOVFF  01,28
+004B8:  CLRF   2B
+004BA:  MOVLW  0A
+004BC:  MOVWF  2A
+004BE:  RCALL  0254
+004C0:  MOVFF  00,22
+....................             DONVI = REACTION_TIME%10; 
+004C4:  MOVFF  1A,29
+004C8:  MOVFF  19,28
+004CC:  CLRF   2B
+004CE:  MOVLW  0A
+004D0:  MOVWF  2A
+004D2:  RCALL  0254
+004D4:  MOVFF  00,23
+....................             HIEN_SO(CHUC, DONVI); 
+004D8:  MOVFF  22,25
+004DC:  MOVFF  23,26
+004E0:  RCALL  0142
+....................  
+....................             // TÍNH T?C Ð? MOTOR 
+....................             PWM_VALUE = 1000 - (REACTION_TIME * 8); 
+004E2:  RLCF   19,W
+004E4:  MOVWF  02
+004E6:  RLCF   1A,W
+004E8:  MOVWF  03
+004EA:  RLCF   02,F
+004EC:  RLCF   03,F
+004EE:  RLCF   02,F
+004F0:  RLCF   03,F
+004F2:  MOVLW  F8
+004F4:  ANDWF  02,F
+004F6:  MOVF   02,W
+004F8:  XORLW  FF
+004FA:  ADDLW  E9
+004FC:  MOVWF  1D
+004FE:  MOVLW  03
+00500:  SUBFWB 03,W
+00502:  MOVWF  1E
+....................             IF(PWM_VALUE < 200) PWM_VALUE = 200; 
+00504:  MOVF   1E,F
+00506:  BNZ   0514
+00508:  MOVF   1D,W
+0050A:  SUBLW  C7
+0050C:  BNC   0514
+0050E:  CLRF   1E
+00510:  MOVLW  C8
+00512:  MOVWF  1D
+....................             IF(PWM_VALUE > 1000) PWM_VALUE = 1000; 
+00514:  MOVF   1E,W
+00516:  SUBLW  02
+00518:  BC    052C
+0051A:  XORLW  FF
+0051C:  BNZ   0524
+0051E:  MOVF   1D,W
+00520:  SUBLW  E8
+00522:  BC    052C
+00524:  MOVLW  03
+00526:  MOVWF  1E
+00528:  MOVLW  E8
+0052A:  MOVWF  1D
+....................             SET_PWM1_DUTY(PWM_VALUE); 
+0052C:  MOVFF  1E,02
+00530:  MOVFF  1D,01
+00534:  RRCF   02,F
+00536:  RRCF   01,F
+00538:  RRCF   02,F
+0053A:  RRCF   01,F
+0053C:  RRCF   02,F
+0053E:  MOVFF  01,FBE
+00542:  RRCF   02,F
+00544:  RRCF   02,W
+00546:  ANDLW  30
+00548:  MOVWF  00
+0054A:  MOVF   FBD,W
+0054C:  ANDLW  CF
+0054E:  IORWF  00,W
+00550:  MOVWF  FBD
+....................  
+....................             // MOTOR CHAY + LED & BUZZER NHAY Ð?NG B? 5 GIÂY 
+....................             FOR(INT I=0; I<10; I++) {   // 10 L?N X 500MS = 5S 
+00552:  CLRF   24
+00554:  MOVF   24,W
+00556:  SUBLW  09
+00558:  BNC   05A6
+....................  
+....................                // LED 7 ÐO?N NH?P NHÁY 
+....................                IF(I % 2 == 0) { 
+0055A:  MOVF   24,W
+0055C:  ANDLW  01
+0055E:  BNZ   057E
+....................                   HIEN_SO(CHUC, DONVI); 
+00560:  MOVFF  22,25
+00564:  MOVFF  23,26
+00568:  RCALL  0142
+....................                   BUZZER[1]= (REACTION_TIME <= 30) ? 0B00100000 : 0; 
+0056A:  MOVF   1A,F
+0056C:  BNZ   0578
+0056E:  MOVF   19,W
+00570:  SUBLW  1E
+00572:  BNC   0578
+00574:  MOVLW  20
+00576:  BRA    057A
+00578:  MOVLW  00
+0057A:  MOVWF  0F
+....................                }  
+0057C:  BRA    058C
+....................                ELSE { 
+....................                   L7D[0]=0; L7D[1]=0; 
+0057E:  CLRF   10
+00580:  CLRF   11
+....................                   WRITE_EXPANDED_OUTPUTS_7DOAN(L7D); 
+00582:  CLRF   28
+00584:  MOVLW  10
+00586:  MOVWF  27
+00588:  RCALL  00DE
+....................                   BUZZER[1]=0; 
+0058A:  CLRF   0F
+....................                } 
+....................  
+....................                WRITE_EXPANDED_OUTPUTS_BUZZER(BUZZER); 
+0058C:  CLRF   26
+0058E:  MOVLW  0E
+00590:  MOVWF  25
+00592:  RCALL  0028
+....................                DELAY_MS(500); 
+00594:  MOVLW  02
+00596:  MOVWF  25
+00598:  MOVLW  FA
+0059A:  MOVWF  26
+0059C:  RCALL  0184
+0059E:  DECFSZ 25,F
+005A0:  BRA    0598
+005A2:  INCF   24,F
+005A4:  BRA    0554
+....................             } 
+....................  
+....................             // T?T MOTOR + BUZZER + RESET 
+....................             SET_PWM1_DUTY(0);            
+005A6:  CLRF   FBE
+....................             BUZZER[1]=0; 
+005A8:  CLRF   0F
+....................             WRITE_EXPANDED_OUTPUTS_BUZZER(BUZZER);       
+005AA:  CLRF   26
+005AC:  MOVLW  0E
+005AE:  MOVWF  25
+005B0:  RCALL  0028
+....................             HIEN_SO(0,0);                
+005B2:  CLRF   25
+005B4:  CLRF   26
+005B6:  RCALL  0142
+....................             MODE = 0; 
+005B8:  CLRF   18
+....................          } 
+....................       } 
+....................  
+....................       //===================== ÐO PH?N X? ===================== 
+....................       IF(MODE == 2) { 
+005BA:  MOVF   18,W
+005BC:  SUBLW  02
+005BE:  BNZ   05DC
+....................          DELAY_MS(10); 
+005C0:  MOVLW  0A
+005C2:  MOVWF  26
+005C4:  RCALL  0184
+....................          REACTION_TIME++; 
+005C6:  INCF   19,F
+005C8:  BTFSC  FD8.2
+005CA:  INCF   1A,F
+....................          IF(REACTION_TIME > 99) REACTION_TIME = 99; 
+005CC:  MOVF   1A,F
+005CE:  BNZ   05D6
+005D0:  MOVF   19,W
+005D2:  SUBLW  63
+005D4:  BC    05DC
+005D6:  CLRF   1A
+005D8:  MOVLW  63
+005DA:  MOVWF  19
+....................       } 
+005DC:  BRA    03C4
+....................    } 
+.................... } 
+....................  
+005DE:  SLEEP 
+
+Configuration Fuses:
+   Word  1: C200   HS FCMEN IESO
+   Word  2: 1E1E   PUT BROWNOUT BORV21 NOWDT WDT32768
+   Word  3: 8503   CCP2C1 LPT1OSC MCLR
+   Word  4: 00B1   STVREN NOLVP NOXINST NODEBUG
+   Word  5: C0FF   NOPROTECT NOCPB NOCPD
+   Word  6: E0FF   NOWRT NOWRTC NOWRTB NOWRTD
+   Word  7: 40FF   NOEBTR NOEBTRB

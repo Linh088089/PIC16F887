@@ -1,0 +1,16 @@
+읕THAPPHANNHIPHAN
+   읕MAIN  0/264  Ram=1
+      쳐@cinit1  (Inline)  Ram=0
+      쳐write_expanded_outputs_BUZZER  0/90  Ram=4
+      쳐write_expanded_outputs_7DOAN  0/100  Ram=4
+      쳐@DIV88  0/40  Ram=3
+      쳐@const727  0/32  Ram=0
+      쳐@DIV88  0/40  Ram=3
+      쳐@DIV88  0/40  Ram=3
+      쳐@const727  0/32  Ram=0
+      쳐@DIV88  0/40  Ram=3
+      쳐@DIV88  0/40  Ram=3
+      쳐@const727  0/32  Ram=0
+      쳐write_expanded_outputs_32LED  0/94  Ram=4
+      쳐write_expanded_outputs_7DOAN  0/100  Ram=4
+      읕@delay_ms1  0/42  Ram=1

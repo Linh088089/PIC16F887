@@ -1,0 +1,4 @@
+>>> Warning 202 "TEN_MSSV.c" Line 25(15,21): Variable never used:   BUZZER
+      Memory usage:   ROM=0%      RAM=1% - 1%
+      0 Errors,  1 Warnings.
+Build Successful.

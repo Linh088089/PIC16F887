@@ -1,0 +1,21 @@
+[PROJECT]
+Target=Test595-V1.hex
+Processor_Text=PIC18F6722
+CCSVersion=5.015
+Compiler=PCH
+[Target Data]
+FileList=Test595-V1.c
+[Directories]
+Include=C:\Program Files (x86)\PICC\Devices\;C:\Program Files (x86)\PICC\Drivers\
+[Test595-V1.c]
+Type=4
+[mru-list]
+1=Test595-V1.c
+[Opened Files]
+1=Test595-V1.c
+2=
+3=..\..\DAY3\LEDTHU8_16BATBUZZER.c
+4=
+[Units]
+Count=1
+1=Test595-V1 (main)

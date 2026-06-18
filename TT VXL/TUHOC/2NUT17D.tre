@@ -1,0 +1,41 @@
+ÀÄ2NUT17D
+   ÀÄMAIN  0/742  Ram=5
+      ÃÄ@cinit1  (Inline)  Ram=0
+      ÃÄwrite_expanded_outputs_32LED  0/94  Ram=4
+      ÃÄwrite_expanded_outputs_7DOAN  0/100  Ram=4
+      ÃÄ@const724  0/32  Ram=0
+      ÃÄwrite_expanded_outputs_7DOAN  0/100  Ram=4
+      ÃÄ@delay_ms1  0/40  Ram=1
+      ÃÄ@delay_ms1  0/40  Ram=1
+      ÃÄ@delay_ms1  0/40  Ram=1
+      ÃÄwrite_expanded_outputs_7DOAN  0/100  Ram=4
+      ÃÄOUTPUT_32LEDR_1DW  0/26  Ram=8
+      ³  ÀÄwrite_expanded_outputs_32LEDR  0/88  Ram=5
+      ÃÄ@const724  0/32  Ram=0
+      ÃÄwrite_expanded_outputs_7DOAN  0/100  Ram=4
+      ÃÄ@delay_ms1  0/40  Ram=1
+      ÃÄ@delay_ms1  0/40  Ram=1
+      ÃÄOUTPUT_32LEDR_1DW  0/26  Ram=8
+      ³  ÀÄ*
+      ÃÄ@delay_ms1  0/40  Ram=1
+      ÃÄOUTPUT_32LEDR_1DW  0/26  Ram=8
+      ³  ÀÄ*
+      ÃÄDUNGNUT  0/132  Ram=5
+      ³  ÃÄwrite_expanded_outputs_7DOAN  0/100  Ram=4
+      ³  ÃÄ@delay_ms1  0/40  Ram=1
+      ³  ÃÄ@delay_ms1  0/40  Ram=1
+      ³  ÃÄ@delay_ms1  0/40  Ram=1
+      ³  ÀÄ@delay_ms1  0/40  Ram=1
+      ÃÄOUTPUT_32LEDR_1DW  0/26  Ram=8
+      ³  ÀÄ*
+      ÃÄDUNGNUT  0/132  Ram=5
+      ³  ÀÄ*
+      ÃÄOUTPUT_32LEDR_2WORD  0/26  Ram=8
+      ³  ÀÄwrite_expanded_outputs_32LEDR  0/88  Ram=5
+      ÃÄDUNGNUT  0/132  Ram=5
+      ³  ÀÄ*
+      ÃÄOUTPUT_32LEDR_2WORD  0/26  Ram=8
+      ³  ÀÄ*
+      ÃÄDUNGNUT  0/132  Ram=5
+      ³  ÀÄ*
+      ÀÄ@delay_ms1  0/40  Ram=1

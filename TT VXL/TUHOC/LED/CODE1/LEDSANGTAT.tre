@@ -1,0 +1,12 @@
+ÀÄLEDSANGTAT
+   ÀÄMAIN  0/32  Ram=0
+      ÃÄ@cinit1  (Inline)  Ram=0
+      ÀÄled_chop_tat  0/72  Ram=3
+         ÃÄOUTPUT_32LEDR_1DW  0/26  Ram=8
+         ³  ÀÄwrite_expanded_outputs_32LEDR  0/90  Ram=5
+         ÃÄ@delay_ms1  0/40  Ram=1
+         ÃÄ@delay_ms1  0/40  Ram=1
+         ÃÄOUTPUT_32LEDR_1DW  0/26  Ram=8
+         ³  ÀÄ*
+         ÃÄ@delay_ms1  0/40  Ram=1
+         ÀÄ@delay_ms1  0/40  Ram=1

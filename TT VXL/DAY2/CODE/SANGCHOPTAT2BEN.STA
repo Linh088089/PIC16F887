@@ -1,0 +1,48 @@
+
+ROM used:   374/131072 (0%)
+            374/131072 (0%) including unused fragments
+
+            0.4 Average locations per line
+            13.9 Average locations per statement
+
+RAM used:   14/3936 (0%) at main() level
+            17/3936 (0%) worst case
+
+Stack used: 1 worst case (1 in main + 0 for interrupts)
+Stack size: 31
+
+Lines Stmts  %   Files
+----- ----- ---  -----
+   40    15  56  SANGCHOPTAT2BEN.c
+  915     0   0  ..\..\..\Program Files\PICC\Devices\18F6722.h
+   49    12  44  ..\..\..\Program Files\PICC\Drivers\74595.c
+----- -----
+ 1004    27 Total
+
+Page ROM  %  RAM    Vol Diff  Functions:
+---- --- --- ---    --- ----  ----------
+0     40   5    1             @delay_ms1
+0     92  12    4    448  7.3  write_expanded_outputs
+0    238  32    1    474  5.2  MAIN
+ Inline         0             @cinit1
+
+Program metrics:
+    Functions               2
+    Statements              27
+    Comments                177
+    Volume (V)              1090
+    Difficulty (D)          12.2
+    Effort to implement (E) 13249
+    Time to implement (T)   12 minutes
+    Est Delivered Bugs (B)  0
+    Cyclomatic Complexity   4
+    Maintainability (MI)    141
+
+ Segment     Used  Free
+-----------  ----  ----
+00000-00002     4  0  
+00004-0FFFE   370  65162  
+10000-1FFFE     0  65536  
+
+
+

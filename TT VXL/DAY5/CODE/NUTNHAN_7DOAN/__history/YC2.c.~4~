@@ -1,0 +1,53 @@
+#include <18F6722.h>
+#fuses HS,MCLR
+#use delay(clock=40MHz)
+
+#define EXP_OUT_ENABLE_7DOAN  PIN_F6  
+#define NUMBER_OF_74595_7DOAN 8
+#include <74595_7DOAN.c>
+
+#DEFINE BTN0 PIN_B6
+#DEFINE BTN1 PIN_F1
+#DEFINE BTN2 PIN_B4
+#DEFINE BTN3 PIN_B7
+#DEFINE RESET PIN_G5
+
+// Mã hi?n th? 7 do?n cho các s? 0-9
+CONST UNSIGNED CHAR MA7DOAN[11]={0x3F,0x06,0x5B,0x4F,0x66,0x6D,0x7D,0x07,0x7F,0x6F};
+
+UNSIGNED INT8 L7D[8];
+UNSIGNED INT16 X;
+
+// Hàm sinh s? ng?u nhiên 0-999 không dùng Timer
+unsigned int16 getRandom()
+{
+    static unsigned int16 r = 123; // seed tinh
+    r = (r * 75 + 74) % 1000;      // LCG don gi?n
+    return r;
+}
+
+void main() 
+{
+    // B?t LED 7 do?n
+    OUTPUT_LOW(EXP_OUT_ENABLE_7DOAN);
+
+    while(TRUE)
+    {
+        X = getRandom();  // L?y s? ng?u nhiên 0-999
+
+        // Hi?n th? trên 3 LED d?u, các LED còn l?i t?t
+        L7D[0] = MA7DOAN[X % 10];        // D1
+        L7D[1] = MA7DOAN[X / 10 % 10];   // D2
+        L7D[2] = MA7DOAN[X / 100 % 10];  // D3
+        L7D[3] = 0; 
+        L7D[4] = 0; 
+        L7D[5] = 0; 
+        L7D[6] = 0; 
+        L7D[7] = 0;
+
+        WRITE_EXPANDED_OUTPUTS_7DOAN(L7D);
+
+        DELAY_MS(1000); // YC2: c?p nh?t s? m?i sau 1 giây
+    }
+}
+
