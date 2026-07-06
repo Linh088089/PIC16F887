@@ -1,5 +1,0 @@
-Compiling D:\CCS\VXL\GIAIDE\HKII(25-26)CLC\CAU2 on 03-Thg7-25 at 16:03
->>> Warning 202 "D:\CCS\VXL\GIAIDE\HKII(25-26)CLC\CAU2.c" Line 5(16,21): Variable never used:   count
-      Memory usage:   ROM=1%      RAM=2% - 2%
-      0 Errors,  1 Warnings.
-Build Successful.

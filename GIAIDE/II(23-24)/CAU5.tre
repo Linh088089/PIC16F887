@@ -1,8 +1,0 @@
-ÀÄCAU5
-   ÀÄMAIN  0/201  Ram=1
-      ÃÄ@cinit1  (Inline)  Ram=0
-      ÃÄ@cinit2  (Inline)  Ram=0
-      ÃÄ@PRINTF_LU_9600_62_63  0/89  Ram=9
-      ÃÄ@delay_ms1  0/22  Ram=1
-      ÃÄ@PRINTF_LU_9600_62_63  0/89  Ram=9
-      ÀÄ@PRINTF_LU_9600_62_63  0/89  Ram=9
